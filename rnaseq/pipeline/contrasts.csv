@@ -1,0 +1,3 @@
+contrast_id,variable,reference,target,formula,comparison
+RAP1_UNINDUCED_vs_WT,condition,WT,RAP1_UNINDUCED,,
+RAP1_IAA_30M_vs_WT,condition,WT,RAP1_IAA_30M,,

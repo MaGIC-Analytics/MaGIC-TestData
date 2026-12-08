@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0",
+  "module": "pathway",
+  "analysis_id": "PRJ042",
+  "status": "ok",
+  "status_reason": null,
+  "params": {
+    "species": "human",
+    "dbs": "hallmark,c2",
+    "rank": "stat",
+    "alpha": 0.05,
+    "lfc_threshold": 1.0,
+    "min_size": 10,
+    "max_size": 500,
+    "top_n": 20,
+    "gmt_id_type": "symbol",
+    "geneset_source": "bundled",
+    "msigdb_release": "2026.1.Hs"
+  },
+  "artifacts": [
+    {
+      "id": "pathway.gsea_table.treatedA_vs_control",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.treatedA_vs_control.gsea.tsv",
+      "section": "pathway",
+      "kind": "gsea_table",
+      "contrast_id": "treatedA_vs_control",
+      "title": "GSEA results",
+      "caption": "fgsea on the Wald statistic."
+    },
+    {
+      "id": "pathway.ora_table.treatedA_vs_control",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.treatedA_vs_control.ora.tsv",
+      "section": "pathway",
+      "kind": "ora_table",
+      "contrast_id": "treatedA_vs_control",
+      "title": "ORA results",
+      "caption": "clusterProfiler::enricher on up, down and all DEGs; the background is limited to universe genes found in at least one set."
+    },
+    {
+      "id": "pathway.gsea_curve.treatedA_vs_control.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedA_vs_control.gsea_curves.png",
+      "section": "pathway",
+      "kind": "gsea_curve",
+      "contrast_id": "treatedA_vs_control",
+      "title": "Enrichment curves",
+      "caption": "Running enrichment score of the most significant GSEA sets of treatedA_vs_control."
+    },
+    {
+      "id": "pathway.gsea_curve.treatedA_vs_control.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedA_vs_control.gsea_curves.pdf",
+      "section": "pathway",
+      "kind": "gsea_curve",
+      "contrast_id": "treatedA_vs_control",
+      "title": "Enrichment curves",
+      "caption": "Running enrichment score of the most significant GSEA sets of treatedA_vs_control."
+    },
+    {
+      "id": "pathway.gsea_dotplot.treatedA_vs_control.hallmark.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedA_vs_control.hallmark.gsea_dotplot.png",
+      "section": "pathway",
+      "kind": "gsea_dotplot",
+      "contrast_id": "treatedA_vs_control",
+      "title": "GSEA dot plot (hallmark)",
+      "caption": "Significant GSEA sets of treatedA_vs_control in hallmark."
+    },
+    {
+      "id": "pathway.gsea_dotplot.treatedA_vs_control.hallmark.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedA_vs_control.hallmark.gsea_dotplot.pdf",
+      "section": "pathway",
+      "kind": "gsea_dotplot",
+      "contrast_id": "treatedA_vs_control",
+      "title": "GSEA dot plot (hallmark)",
+      "caption": "Significant GSEA sets of treatedA_vs_control in hallmark."
+    },
+    {
+      "id": "pathway.ora_dotplot.treatedA_vs_control.hallmark.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedA_vs_control.hallmark.ora_dotplot.png",
+      "section": "pathway",
+      "kind": "ora_dotplot",
+      "contrast_id": "treatedA_vs_control",
+      "title": "ORA dot plot (hallmark)",
+      "caption": "Significant ORA sets of treatedA_vs_control in hallmark."
+    },
+    {
+      "id": "pathway.ora_dotplot.treatedA_vs_control.hallmark.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedA_vs_control.hallmark.ora_dotplot.pdf",
+      "section": "pathway",
+      "kind": "ora_dotplot",
+      "contrast_id": "treatedA_vs_control",
+      "title": "ORA dot plot (hallmark)",
+      "caption": "Significant ORA sets of treatedA_vs_control in hallmark."
+    },
+    {
+      "id": "pathway.gsea_dotplot.treatedA_vs_control.c2.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedA_vs_control.c2.gsea_dotplot.png",
+      "section": "pathway",
+      "kind": "gsea_dotplot",
+      "contrast_id": "treatedA_vs_control",
+      "title": "GSEA dot plot (c2)",
+      "caption": "Significant GSEA sets of treatedA_vs_control in c2."
+    },
+    {
+      "id": "pathway.gsea_dotplot.treatedA_vs_control.c2.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedA_vs_control.c2.gsea_dotplot.pdf",
+      "section": "pathway",
+      "kind": "gsea_dotplot",
+      "contrast_id": "treatedA_vs_control",
+      "title": "GSEA dot plot (c2)",
+      "caption": "Significant GSEA sets of treatedA_vs_control in c2."
+    },
+    {
+      "id": "pathway.ora_dotplot.treatedA_vs_control.c2.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedA_vs_control.c2.ora_dotplot.png",
+      "section": "pathway",
+      "kind": "ora_dotplot",
+      "contrast_id": "treatedA_vs_control",
+      "title": "ORA dot plot (c2)",
+      "caption": "Significant ORA sets of treatedA_vs_control in c2."
+    },
+    {
+      "id": "pathway.ora_dotplot.treatedA_vs_control.c2.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedA_vs_control.c2.ora_dotplot.pdf",
+      "section": "pathway",
+      "kind": "ora_dotplot",
+      "contrast_id": "treatedA_vs_control",
+      "title": "ORA dot plot (c2)",
+      "caption": "Significant ORA sets of treatedA_vs_control in c2."
+    },
+    {
+      "id": "pathway.gsea_table.treatedB_vs_control",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.treatedB_vs_control.gsea.tsv",
+      "section": "pathway",
+      "kind": "gsea_table",
+      "contrast_id": "treatedB_vs_control",
+      "title": "GSEA results",
+      "caption": "fgsea on the Wald statistic."
+    },
+    {
+      "id": "pathway.ora_table.treatedB_vs_control",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.treatedB_vs_control.ora.tsv",
+      "section": "pathway",
+      "kind": "ora_table",
+      "contrast_id": "treatedB_vs_control",
+      "title": "ORA results",
+      "caption": "clusterProfiler::enricher on up, down and all DEGs; the background is limited to universe genes found in at least one set."
+    },
+    {
+      "id": "pathway.gsea_curve.treatedB_vs_control.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedB_vs_control.gsea_curves.png",
+      "section": "pathway",
+      "kind": "gsea_curve",
+      "contrast_id": "treatedB_vs_control",
+      "title": "Enrichment curves",
+      "caption": "Running enrichment score of the most significant GSEA sets of treatedB_vs_control."
+    },
+    {
+      "id": "pathway.gsea_curve.treatedB_vs_control.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedB_vs_control.gsea_curves.pdf",
+      "section": "pathway",
+      "kind": "gsea_curve",
+      "contrast_id": "treatedB_vs_control",
+      "title": "Enrichment curves",
+      "caption": "Running enrichment score of the most significant GSEA sets of treatedB_vs_control."
+    },
+    {
+      "id": "pathway.gsea_dotplot.treatedB_vs_control.hallmark.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedB_vs_control.hallmark.gsea_dotplot.png",
+      "section": "pathway",
+      "kind": "gsea_dotplot",
+      "contrast_id": "treatedB_vs_control",
+      "title": "GSEA dot plot (hallmark)",
+      "caption": "Significant GSEA sets of treatedB_vs_control in hallmark."
+    },
+    {
+      "id": "pathway.gsea_dotplot.treatedB_vs_control.hallmark.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedB_vs_control.hallmark.gsea_dotplot.pdf",
+      "section": "pathway",
+      "kind": "gsea_dotplot",
+      "contrast_id": "treatedB_vs_control",
+      "title": "GSEA dot plot (hallmark)",
+      "caption": "Significant GSEA sets of treatedB_vs_control in hallmark."
+    },
+    {
+      "id": "pathway.ora_dotplot.treatedB_vs_control.hallmark.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedB_vs_control.hallmark.ora_dotplot.png",
+      "section": "pathway",
+      "kind": "ora_dotplot",
+      "contrast_id": "treatedB_vs_control",
+      "title": "ORA dot plot (hallmark)",
+      "caption": "Significant ORA sets of treatedB_vs_control in hallmark."
+    },
+    {
+      "id": "pathway.ora_dotplot.treatedB_vs_control.hallmark.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedB_vs_control.hallmark.ora_dotplot.pdf",
+      "section": "pathway",
+      "kind": "ora_dotplot",
+      "contrast_id": "treatedB_vs_control",
+      "title": "ORA dot plot (hallmark)",
+      "caption": "Significant ORA sets of treatedB_vs_control in hallmark."
+    },
+    {
+      "id": "pathway.gsea_dotplot.treatedB_vs_control.c2.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedB_vs_control.c2.gsea_dotplot.png",
+      "section": "pathway",
+      "kind": "gsea_dotplot",
+      "contrast_id": "treatedB_vs_control",
+      "title": "GSEA dot plot (c2)",
+      "caption": "Significant GSEA sets of treatedB_vs_control in c2."
+    },
+    {
+      "id": "pathway.gsea_dotplot.treatedB_vs_control.c2.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedB_vs_control.c2.gsea_dotplot.pdf",
+      "section": "pathway",
+      "kind": "gsea_dotplot",
+      "contrast_id": "treatedB_vs_control",
+      "title": "GSEA dot plot (c2)",
+      "caption": "Significant GSEA sets of treatedB_vs_control in c2."
+    },
+    {
+      "id": "pathway.ora_dotplot.treatedB_vs_control.c2.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedB_vs_control.c2.ora_dotplot.png",
+      "section": "pathway",
+      "kind": "ora_dotplot",
+      "contrast_id": "treatedB_vs_control",
+      "title": "ORA dot plot (c2)",
+      "caption": "Significant ORA sets of treatedB_vs_control in c2."
+    },
+    {
+      "id": "pathway.ora_dotplot.treatedB_vs_control.c2.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedB_vs_control.c2.ora_dotplot.pdf",
+      "section": "pathway",
+      "kind": "ora_dotplot",
+      "contrast_id": "treatedB_vs_control",
+      "title": "ORA dot plot (c2)",
+      "caption": "Significant ORA sets of treatedB_vs_control in c2."
+    }
+  ],
+  "metrics": {
+    "mapped_fraction": 0.9,
+    "contrasts": [
+      {
+        "contrast_id": "treatedA_vs_control",
+        "top_pathways": [
+          {
+            "db": "hallmark",
+            "gs_name": "HALLMARK_E2F_TARGETS",
+            "method": "gsea",
+            "direction": "up",
+            "nes": 2.31,
+            "padj": 0.0008
+          },
+          {
+            "db": "hallmark",
+            "gs_name": "HALLMARK_OXIDATIVE_PHOSPHORYLATION",
+            "method": "gsea",
+            "direction": "down",
+            "nes": -2.05,
+            "padj": 0.0024
+          },
+          {
+            "db": "c2",
+            "gs_name": "FISCHER_DREAM_TARGETS",
+            "method": "gsea",
+            "direction": "up",
+            "nes": 1.91,
+            "padj": 0.0096
+          },
+          {
+            "db": "hallmark",
+            "gs_name": "HALLMARK_FATTY_ACID_METABOLISM",
+            "method": "ora",
+            "direction": "down",
+            "nes": null,
+            "padj": 0.028
+          },
+          {
+            "db": "c2",
+            "gs_name": "PID_E2F_PATHWAY",
+            "method": "ora",
+            "direction": "up",
+            "nes": null,
+            "padj": 0.037
+          }
+        ]
+      },
+      {
+        "contrast_id": "treatedB_vs_control",
+        "top_pathways": [
+          {
+            "db": "hallmark",
+            "gs_name": "HALLMARK_G2M_CHECKPOINT",
+            "method": "gsea",
+            "direction": "up",
+            "nes": 2.12,
+            "padj": 0.004
+          },
+          {
+            "db": "c2",
+            "gs_name": "WP_CELL_CYCLE",
+            "method": "gsea",
+            "direction": "up",
+            "nes": 1.84,
+            "padj": 0.012
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": []
+}

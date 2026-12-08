@@ -1,0 +1,8 @@
+metric	value
+n_samples	6
+n_genes_input	30
+n_genes_used	30
+power	9
+power_source	fallback
+n_modules	2
+n_unassigned_genes	4

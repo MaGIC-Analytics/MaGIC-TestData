@@ -1,0 +1,663 @@
+{
+  "report_multiqc_command": "multiqc --force --config multiqc_config.yml --filename multiqc_report.html .",
+  "report_data_sources": {
+    "FastQC (raw)": {
+      "all_sections": {
+        "PRJ042_S01": "/synthetic/run/work/0a/11aa/PRJ042_S01_raw_fastqc.zip",
+        "PRJ042_S02": "/synthetic/run/work/0a/11aa/PRJ042_S02_raw_fastqc.zip",
+        "PRJ042_S03": "/synthetic/run/work/0a/11aa/PRJ042_S03_raw_fastqc.zip",
+        "PRJ042_S04": "/synthetic/run/work/0a/11aa/PRJ042_S04_raw_fastqc.zip",
+        "PRJ042_S05": "/synthetic/run/work/0a/11aa/PRJ042_S05_raw_fastqc.zip",
+        "PRJ042_S06": "/synthetic/run/work/0a/11aa/PRJ042_S06_raw_fastqc.zip"
+      }
+    },
+    "fastp": {
+      "all_sections": {
+        "PRJ042_S01": "/synthetic/run/work/1b/22bb/PRJ042_S01.fastp.json",
+        "PRJ042_S02": "/synthetic/run/work/1b/22bb/PRJ042_S02.fastp.json",
+        "PRJ042_S03": "/synthetic/run/work/1b/22bb/PRJ042_S03.fastp.json",
+        "PRJ042_S04": "/synthetic/run/work/1b/22bb/PRJ042_S04.fastp.json",
+        "PRJ042_S05": "/synthetic/run/work/1b/22bb/PRJ042_S05.fastp.json",
+        "PRJ042_S06": "/synthetic/run/work/1b/22bb/PRJ042_S06.fastp.json"
+      }
+    },
+    "FastQC (trimmed)": {
+      "all_sections": {
+        "PRJ042_S01": "/synthetic/run/work/2c/33cc/PRJ042_S01_trimmed_fastqc.zip",
+        "PRJ042_S02": "/synthetic/run/work/2c/33cc/PRJ042_S02_trimmed_fastqc.zip",
+        "PRJ042_S03": "/synthetic/run/work/2c/33cc/PRJ042_S03_trimmed_fastqc.zip",
+        "PRJ042_S04": "/synthetic/run/work/2c/33cc/PRJ042_S04_trimmed_fastqc.zip",
+        "PRJ042_S05": "/synthetic/run/work/2c/33cc/PRJ042_S05_trimmed_fastqc.zip",
+        "PRJ042_S06": "/synthetic/run/work/2c/33cc/PRJ042_S06_trimmed_fastqc.zip"
+      }
+    },
+    "STAR": {
+      "all_sections": {
+        "PRJ042_S01": "/synthetic/run/work/3d/44dd/PRJ042_S01.Log.final.out",
+        "PRJ042_S02": "/synthetic/run/work/3d/44dd/PRJ042_S02.Log.final.out",
+        "PRJ042_S03": "/synthetic/run/work/3d/44dd/PRJ042_S03.Log.final.out",
+        "PRJ042_S04": "/synthetic/run/work/3d/44dd/PRJ042_S04.Log.final.out",
+        "PRJ042_S05": "/synthetic/run/work/3d/44dd/PRJ042_S05.Log.final.out",
+        "PRJ042_S06": "/synthetic/run/work/3d/44dd/PRJ042_S06.Log.final.out"
+      }
+    },
+    "Salmon": {
+      "meta": {
+        "PRJ042_S01": "/synthetic/run/work/4e/55ee/PRJ042_S01/aux_info/meta_info.json",
+        "PRJ042_S02": "/synthetic/run/work/4e/55ee/PRJ042_S02/aux_info/meta_info.json",
+        "PRJ042_S03": "/synthetic/run/work/4e/55ee/PRJ042_S03/aux_info/meta_info.json",
+        "PRJ042_S04": "/synthetic/run/work/4e/55ee/PRJ042_S04/aux_info/meta_info.json",
+        "PRJ042_S06": "/synthetic/run/work/4e/55ee/PRJ042_S06/aux_info/meta_info.json"
+      }
+    },
+    "Samtools": {
+      "stats": {
+        "PRJ042_S01": "/synthetic/run/work/5f/66ff/PRJ042_S01.sorted.bam.stats",
+        "PRJ042_S02": "/synthetic/run/work/5f/66ff/PRJ042_S02.sorted.bam.stats",
+        "PRJ042_S03": "/synthetic/run/work/5f/66ff/PRJ042_S03.sorted.bam.stats",
+        "PRJ042_S04": "/synthetic/run/work/5f/66ff/PRJ042_S04.sorted.bam.stats",
+        "PRJ042_S05": "/synthetic/run/work/5f/66ff/PRJ042_S05.sorted.bam.stats",
+        "PRJ042_S06": "/synthetic/run/work/5f/66ff/PRJ042_S06.sorted.bam.stats"
+      }
+    },
+    "Picard": {
+      "markdups": {
+        "PRJ042_S01": "/synthetic/run/work/6a/77aa/PRJ042_S01.MarkDuplicates.metrics.txt",
+        "PRJ042_S02": "/synthetic/run/work/6a/77aa/PRJ042_S02.MarkDuplicates.metrics.txt",
+        "PRJ042_S03": "/synthetic/run/work/6a/77aa/PRJ042_S03.MarkDuplicates.metrics.txt",
+        "PRJ042_S04": "/synthetic/run/work/6a/77aa/PRJ042_S04.MarkDuplicates.metrics.txt",
+        "PRJ042_S06": "/synthetic/run/work/6a/77aa/PRJ042_S06.MarkDuplicates.metrics.txt"
+      }
+    },
+    "QualiMap": {
+      "rnaseq": {
+        "PRJ042_S01": "/synthetic/run/work/7b/88bb/PRJ042_S01/rnaseq_qc_results.txt",
+        "PRJ042_S02": "/synthetic/run/work/7b/88bb/PRJ042_S02/rnaseq_qc_results.txt",
+        "PRJ042_S03": "/synthetic/run/work/7b/88bb/PRJ042_S03/rnaseq_qc_results.txt",
+        "PRJ042_S04": "/synthetic/run/work/7b/88bb/PRJ042_S04/rnaseq_qc_results.txt",
+        "PRJ042_S05": "/synthetic/run/work/7b/88bb/PRJ042_S05/rnaseq_qc_results.txt",
+        "PRJ042_S06": "/synthetic/run/work/7b/88bb/PRJ042_S06/rnaseq_qc_results.txt"
+      }
+    },
+    "Kraken": {
+      "kraken": {
+        "PRJ042_S01": "/synthetic/run/work/8c/99cc/PRJ042_S01.kraken2.report.txt",
+        "PRJ042_S02": "/synthetic/run/work/8c/99cc/PRJ042_S02.kraken2.report.txt",
+        "PRJ042_S03": "/synthetic/run/work/8c/99cc/PRJ042_S03.kraken2.report.txt",
+        "PRJ042_S04": "/synthetic/run/work/8c/99cc/PRJ042_S04.kraken2.report.txt",
+        "PRJ042_S05": "/synthetic/run/work/8c/99cc/PRJ042_S05.kraken2.report.txt"
+      }
+    }
+  },
+  "report_general_stats_data": {
+    "fastqc_raw": {
+      "PRJ042_S01": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 101.0,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 82051282.0
+      },
+      "PRJ042_S02": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 101.0,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 73846154.0
+      },
+      "PRJ042_S03": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 101.0,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 20512821.0
+      },
+      "PRJ042_S04": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 101.0,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 11282051.0
+      },
+      "PRJ042_S05": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 101.0,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 65641026.0
+      },
+      "PRJ042_S06": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 101.0,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 69743590.0
+      },
+      "PRJ042_S07": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 101.0,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 2400.0
+      }
+    },
+    "fastp": {
+      "PRJ042_S01": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 7299040000.0,
+        "filtering_result_passed_filter_reads": 80000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.5000000609375,
+        "pct_adapter": 4.2,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S02": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 6569136000.0,
+        "filtering_result_passed_filter_reads": 72000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.499999796875,
+        "pct_adapter": 4.2,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S03": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 1824760000.0,
+        "filtering_result_passed_filter_reads": 20000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.49999768437505,
+        "pct_adapter": 4.2,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S04": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 1003618000.0,
+        "filtering_result_passed_filter_reads": 11000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.50000243750007,
+        "pct_adapter": 4.2,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S05": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 5839232000.0,
+        "filtering_result_passed_filter_reads": 64000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.49999946679688,
+        "pct_adapter": 4.2,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S06": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 6204184000.0,
+        "filtering_result_passed_filter_reads": 68000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.49999964154412,
+        "pct_adapter": 4.2,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S07": {
+        "pct_duplication": 0.0,
+        "after_filtering_q30_rate": 0.0,
+        "after_filtering_q30_bases": 0.0,
+        "filtering_result_passed_filter_reads": 0.0,
+        "after_filtering_gc_content": 0.0,
+        "pct_surviving_reads": 0.0,
+        "pct_adapter": 4.2,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      }
+    },
+    "fastqc_trimmed": {
+      "PRJ042_S01": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 98.2,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 80000000.0
+      },
+      "PRJ042_S02": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 98.2,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 72000000.0
+      },
+      "PRJ042_S03": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 98.2,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 20000000.0
+      },
+      "PRJ042_S04": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 98.2,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 11000000.0
+      },
+      "PRJ042_S05": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 98.2,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 64000000.0
+      },
+      "PRJ042_S06": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 98.2,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 68000000.0
+      }
+    },
+    "star": {
+      "PRJ042_S01": {
+        "total_reads": 40000000.0,
+        "mapped": 36880000.0,
+        "mapped_percent": 92.2,
+        "uniquely_mapped": 35280000.0,
+        "uniquely_mapped_percent": 88.2,
+        "multimapped": 1600000.0
+      },
+      "PRJ042_S02": {
+        "total_reads": 36000000.0,
+        "mapped": 29700000.0,
+        "mapped_percent": 82.5,
+        "uniquely_mapped": 28620000.0,
+        "uniquely_mapped_percent": 79.5,
+        "multimapped": 1080000.0
+      },
+      "PRJ042_S03": {
+        "total_reads": 10000000.0,
+        "mapped": 5000000.0,
+        "mapped_percent": 50.0,
+        "uniquely_mapped": 4500000.0,
+        "uniquely_mapped_percent": 45.0,
+        "multimapped": 500000.0
+      },
+      "PRJ042_S04": {
+        "total_reads": 5500000.0,
+        "mapped": 4895000.0,
+        "mapped_percent": 89.0,
+        "uniquely_mapped": 4675000.0,
+        "uniquely_mapped_percent": 85.0,
+        "multimapped": 220000.0
+      },
+      "PRJ042_S05": {
+        "total_reads": 32000000.0,
+        "uniquely_mapped": 29120000.0,
+        "uniquely_mapped_percent": 91.0
+      },
+      "PRJ042_S06": {
+        "total_reads": 34000000.0,
+        "mapped": 30000000.0,
+        "mapped_percent": 88.24,
+        "uniquely_mapped": 27200000.0,
+        "uniquely_mapped_percent": 80.0,
+        "multimapped": 2800000.0
+      }
+    },
+    "salmon": {
+      "PRJ042_S01": {
+        "percent_mapped": 81.4,
+        "num_mapped": 30020320,
+        "library_types": "ISR"
+      },
+      "PRJ042_S02": {
+        "percent_mapped": 84.0,
+        "num_mapped": 24948000,
+        "library_types": "ISR"
+      },
+      "PRJ042_S03": {
+        "percent_mapped": 50.0,
+        "num_mapped": 2500000,
+        "library_types": "ISR"
+      },
+      "PRJ042_S04": {
+        "percent_mapped": 75.0,
+        "num_mapped": 3671250,
+        "library_types": "ISR"
+      },
+      "PRJ042_S06": {
+        "percent_mapped": 45.0,
+        "num_mapped": 13500000,
+        "library_types": "ISR"
+      }
+    },
+    "samtools": {
+      "PRJ042_S01": {
+        "error_rate": 0.0031,
+        "non-primary_alignments": 2950400.0,
+        "reads_mapped": 73760000.0,
+        "reads_mapped_percent": 92.2,
+        "reads_properly_paired_percent": 90.36,
+        "reads_MQ0_percent": 2.1,
+        "raw_total_sequences": 73760000.0,
+        "flagstat_total": 73760000.0,
+        "mapped_passed": 73760000.0
+      },
+      "PRJ042_S02": {
+        "error_rate": 0.0031,
+        "non-primary_alignments": 2376000.0,
+        "reads_mapped": 59400000.0,
+        "reads_mapped_percent": 82.5,
+        "reads_properly_paired_percent": 80.85,
+        "reads_MQ0_percent": 2.1,
+        "raw_total_sequences": 59400000.0,
+        "flagstat_total": 59400000.0,
+        "mapped_passed": 59400000.0
+      },
+      "PRJ042_S03": {
+        "error_rate": 0.0031,
+        "non-primary_alignments": 400000.0,
+        "reads_mapped": 10000000.0,
+        "reads_mapped_percent": 50.0,
+        "reads_properly_paired_percent": 49.0,
+        "reads_MQ0_percent": 2.1,
+        "raw_total_sequences": 10000000.0,
+        "flagstat_total": 10000000.0,
+        "mapped_passed": 10000000.0
+      },
+      "PRJ042_S04": {
+        "error_rate": 0.0031,
+        "non-primary_alignments": 391600.0,
+        "reads_mapped": 9790000.0,
+        "reads_mapped_percent": 89.0,
+        "reads_properly_paired_percent": 87.22,
+        "reads_MQ0_percent": 2.1,
+        "raw_total_sequences": 9790000.0,
+        "flagstat_total": 9790000.0,
+        "mapped_passed": 9790000.0
+      },
+      "PRJ042_S05": {
+        "error_rate": 0.0031,
+        "non-primary_alignments": 2329600.0,
+        "reads_mapped": 58240000.0,
+        "reads_mapped_percent": 91.0,
+        "reads_properly_paired_percent": 89.18,
+        "reads_MQ0_percent": 2.1,
+        "raw_total_sequences": 58240000.0,
+        "flagstat_total": 58240000.0,
+        "mapped_passed": 58240000.0
+      },
+      "PRJ042_S06": {
+        "error_rate": 0.0031,
+        "non-primary_alignments": 2400000.0,
+        "reads_mapped": 60000000.0,
+        "reads_mapped_percent": 88.24,
+        "reads_properly_paired_percent": 86.47,
+        "reads_MQ0_percent": 2.1,
+        "raw_total_sequences": 60000000.0,
+        "flagstat_total": 60000000.0,
+        "mapped_passed": 60000000.0
+      }
+    },
+    "picard": {
+      "PRJ042_S01": {
+        "PERCENT_DUPLICATION": 0.42
+      },
+      "PRJ042_S02": {
+        "PERCENT_DUPLICATION": 0.35
+      },
+      "PRJ042_S03": {
+        "PERCENT_DUPLICATION": 0.5
+      },
+      "PRJ042_S04": {
+        "PERCENT_DUPLICATION": 0.61
+      },
+      "PRJ042_S06": {
+        "PERCENT_DUPLICATION": 0.28
+      }
+    },
+    "qualimap": {
+      "PRJ042_S01": {
+        "5_3_bias": 1.08,
+        "reads_aligned": 36880000
+      },
+      "PRJ042_S02": {
+        "5_3_bias": 1.08,
+        "reads_aligned": 29700000
+      },
+      "PRJ042_S03": {
+        "5_3_bias": 1.08,
+        "reads_aligned": 5000000
+      },
+      "PRJ042_S04": {
+        "5_3_bias": 1.08,
+        "reads_aligned": 4895000
+      },
+      "PRJ042_S05": {
+        "5_3_bias": 1.08,
+        "reads_aligned": 29120000
+      },
+      "PRJ042_S06": {
+        "5_3_bias": 1.08,
+        "reads_aligned": 30000000
+      }
+    },
+    "kraken": {
+      "PRJ042_S01": {
+        "pct_top_one": 12.4,
+        "pct_top_n": 20.1,
+        "pct_unclassified": 71.3
+      },
+      "PRJ042_S02": {
+        "pct_top_one": 6.0,
+        "pct_top_n": 10.4,
+        "pct_unclassified": 82.0
+      },
+      "PRJ042_S03": {
+        "pct_top_one": 80.0,
+        "pct_top_n": 94.0
+      },
+      "PRJ042_S04": {
+        "pct_top_one": 21.0,
+        "pct_top_n": 30.0,
+        "pct_unclassified": 65.0
+      },
+      "PRJ042_S05": {
+        "pct_top_one": 7.000000000000001,
+        "pct_top_n": 9.0,
+        "pct_unclassified": 90.0
+      }
+    }
+  },
+  "report_general_stats_headers": {
+    "fastqc_raw": {
+      "percent_duplicates": {
+        "title": "Dups",
+        "description": "% Duplicate Reads",
+        "namespace": "FastQC (raw)",
+        "suffix": "%"
+      },
+      "percent_gc": {
+        "title": "GC",
+        "description": "Average % GC Content",
+        "namespace": "FastQC (raw)",
+        "suffix": "%"
+      },
+      "total_sequences": {
+        "title": "Seqs",
+        "description": "Total Sequences",
+        "namespace": "FastQC (raw)"
+      }
+    },
+    "fastp": {
+      "pct_duplication": {
+        "title": "% Dup",
+        "description": "Duplication rate",
+        "namespace": "fastp",
+        "suffix": "%"
+      },
+      "after_filtering_q30_rate": {
+        "title": "% Q30",
+        "description": "Q30 rate after filtering",
+        "namespace": "fastp"
+      },
+      "filtering_result_passed_filter_reads": {
+        "title": "Reads After Filtering",
+        "description": "Total reads after filtering",
+        "namespace": "fastp"
+      }
+    },
+    "fastqc_trimmed": {
+      "percent_duplicates": {
+        "title": "Dups",
+        "description": "% Duplicate Reads",
+        "namespace": "FastQC (trimmed)",
+        "suffix": "%"
+      },
+      "total_sequences": {
+        "title": "Seqs",
+        "description": "Total Sequences",
+        "namespace": "FastQC (trimmed)"
+      }
+    },
+    "star": {
+      "total_reads": {
+        "title": "Total reads",
+        "description": "Number of input reads",
+        "namespace": "STAR"
+      },
+      "mapped": {
+        "title": "Aligned",
+        "description": "Mapped reads",
+        "namespace": "STAR"
+      },
+      "mapped_percent": {
+        "title": "Aligned",
+        "description": "% Mapped reads",
+        "namespace": "STAR",
+        "suffix": "%"
+      },
+      "uniquely_mapped": {
+        "title": "Uniq aligned",
+        "description": "Uniquely mapped reads",
+        "namespace": "STAR"
+      },
+      "uniquely_mapped_percent": {
+        "title": "Uniq aligned",
+        "description": "% Uniquely mapped reads",
+        "namespace": "STAR",
+        "suffix": "%"
+      },
+      "multimapped": {
+        "title": "Multimapped",
+        "description": "Multiple mapped reads",
+        "namespace": "STAR"
+      }
+    },
+    "salmon": {
+      "percent_mapped": {
+        "title": "% Aligned",
+        "description": "% Mapped reads",
+        "namespace": "Salmon",
+        "suffix": "%"
+      },
+      "num_mapped": {
+        "title": "M Aligned",
+        "description": "Mapped reads",
+        "namespace": "Salmon"
+      }
+    },
+    "samtools": {
+      "reads_mapped_percent": {
+        "title": "% Mapped",
+        "description": "% Mapped reads",
+        "namespace": "Samtools",
+        "suffix": "%"
+      },
+      "error_rate": {
+        "title": "Error rate",
+        "description": "Error rate",
+        "namespace": "Samtools"
+      }
+    },
+    "picard": {
+      "PERCENT_DUPLICATION": {
+        "title": "% Dups",
+        "description": "MarkDuplicates - Percent Duplication",
+        "namespace": "Picard"
+      }
+    },
+    "qualimap": {
+      "5_3_bias": {
+        "title": "5'-3' bias",
+        "description": "5'-3' bias",
+        "namespace": "QualiMap"
+      },
+      "reads_aligned": {
+        "title": "Aligned",
+        "description": "Reads aligned",
+        "namespace": "QualiMap"
+      }
+    },
+    "kraken": {
+      "pct_top_one": {
+        "title": "Homo sapiens",
+        "description": "Percentage of reads that were the top species over all samples (Homo sapiens)",
+        "namespace": "Kraken",
+        "suffix": "%"
+      },
+      "pct_top_n": {
+        "title": "Top 5 species",
+        "description": "Percentage of reads that were classified by one of the top-5 species (Homo sapiens, Escherichia coli, Cutibacterium acnes, Staphylococcus epidermidis, Escherichia coli <img src=x onerror=alert(1)>)",
+        "namespace": "Kraken",
+        "suffix": "%"
+      },
+      "pct_unclassified": {
+        "title": "Unclassified",
+        "description": "Percentage of reads that were unclassified",
+        "namespace": "Kraken",
+        "suffix": "%"
+      }
+    }
+  },
+  "report_creation_date": "2026-12-07, 12:00 UTC",
+  "report_plot_data": {},
+  "config_analysis_dir": [
+    "."
+  ],
+  "config_git_hash": null,
+  "config_intro_text": "Synthetic MAGIC RNA-seq QC report (test fixture).",
+  "config_report_comment": "",
+  "config_report_header_info": null,
+  "config_script_path": "/synthetic/run/opt/conda/lib/python3.12/site-packages/multiqc",
+  "config_short_version": "1.35",
+  "config_subtitle": "Synthetic fixture",
+  "config_title": "MAGIC RNA-seq",
+  "config_version": "1.35",
+  "config_output_dir": "/synthetic/run/work/9d/aadd/multiqc",
+  "config_sample_names_rename": [],
+  "config_sample_names_rename_buttons": [],
+  "config_analysis_dir_abs": [
+    "/synthetic/run/work/9d/aadd"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "module": "string_ppi",
+  "analysis_id": "PRJ042",
+  "status": "ok",
+  "status_reason": null,
+  "params": {
+    "species": "human",
+    "score": 700,
+    "top_n": 100,
+    "alpha": 0.05,
+    "lfc_threshold": 1.0,
+    "string_source": "bundled",
+    "string_version": "12.0"
+  },
+  "artifacts": [
+    {
+      "id": "string_ppi.ppi_node_table.treatedA_vs_control",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.treatedA_vs_control.string_ppi.nodes.tsv",
+      "section": "string_ppi",
+      "kind": "ppi_node_table",
+      "contrast_id": "treatedA_vs_control",
+      "title": "PPI nodes",
+      "caption": "Top DEGs mapped to STRING v12.0 (synthetic identifiers)."
+    },
+    {
+      "id": "string_ppi.ppi_edge_table.treatedA_vs_control",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.treatedA_vs_control.string_ppi.edges.tsv",
+      "section": "string_ppi",
+      "kind": "ppi_edge_table",
+      "contrast_id": "treatedA_vs_control",
+      "title": "PPI edges",
+      "caption": "STRING edges with combined score >= 700."
+    },
+    {
+      "id": "string_ppi.ppi_network.treatedA_vs_control.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedA_vs_control.string_ppi.network.png",
+      "section": "string_ppi",
+      "kind": "ppi_network",
+      "contrast_id": "treatedA_vs_control",
+      "title": "PPI network",
+      "caption": "Connected top DEGs of treatedA_vs_control, coloured by direction."
+    },
+    {
+      "id": "string_ppi.ppi_network.treatedA_vs_control.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedA_vs_control.string_ppi.network.pdf",
+      "section": "string_ppi",
+      "kind": "ppi_network",
+      "contrast_id": "treatedA_vs_control",
+      "title": "PPI network",
+      "caption": "Connected top DEGs of treatedA_vs_control, coloured by direction."
+    },
+    {
+      "id": "string_ppi.ppi_node_table.treatedB_vs_control",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.treatedB_vs_control.string_ppi.nodes.tsv",
+      "section": "string_ppi",
+      "kind": "ppi_node_table",
+      "contrast_id": "treatedB_vs_control",
+      "title": "PPI nodes",
+      "caption": "Top DEGs mapped to STRING v12.0 (synthetic identifiers)."
+    },
+    {
+      "id": "string_ppi.ppi_edge_table.treatedB_vs_control",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.treatedB_vs_control.string_ppi.edges.tsv",
+      "section": "string_ppi",
+      "kind": "ppi_edge_table",
+      "contrast_id": "treatedB_vs_control",
+      "title": "PPI edges",
+      "caption": "STRING edges with combined score >= 700."
+    },
+    {
+      "id": "string_ppi.ppi_summary_table",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.string_ppi_summary.tsv",
+      "section": "string_ppi",
+      "kind": "ppi_summary_table",
+      "contrast_id": null,
+      "title": "PPI summary",
+      "caption": "One row per contrast."
+    }
+  ],
+  "metrics": {
+    "mapped_fraction": 0.5
+  },
+  "warnings": []
+}

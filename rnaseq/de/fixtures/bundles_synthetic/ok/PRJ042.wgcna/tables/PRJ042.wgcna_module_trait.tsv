@@ -1,0 +1,5 @@
+module	trait	cor	pvalue	n_obs
+MEblue	condition_treatedA	-0.7943	0.4298	6
+MEblue	condition_treatedB	-0.0966	0.2124	6
+MEturquoise	condition_treatedA	0.3107	0.1672	6
+MEturquoise	condition_treatedB	-0.2437	0.1891	6

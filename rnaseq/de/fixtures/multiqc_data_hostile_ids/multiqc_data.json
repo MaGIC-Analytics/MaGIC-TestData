@@ -1,0 +1,1578 @@
+{
+  "report_multiqc_command": "multiqc --force --config multiqc_config.yml --filename multiqc_report.html .",
+  "report_data_sources": {
+    "FastQC (raw)": {
+      "all_sections": {
+        "PRJ042_S01": "/synthetic/run/work/0a/11aa/PRJ042_S01_raw_fastqc.zip",
+        "PRJ042_S02": "/synthetic/run/work/0a/11aa/PRJ042_S02_raw_fastqc.zip",
+        "PRJ042_S03": "/synthetic/run/work/0a/11aa/PRJ042_S03_raw_fastqc.zip",
+        "PRJ042_S04": "/synthetic/run/work/0a/11aa/PRJ042_S04_raw_fastqc.zip",
+        "PRJ042_S05": "/synthetic/run/work/0a/11aa/PRJ042_S05_raw_fastqc.zip",
+        "PRJ042_S06": "/synthetic/run/work/0a/11aa/PRJ042_S06_raw_fastqc.zip",
+        "PRJ042_S08; DROP TABLE": "/synthetic/run/work/0a/11aa/PRJ042_S08; DROP TABLE_raw_fastqc.zip"
+      }
+    },
+    "fastp": {
+      "all_sections": {
+        "PRJ042_S01": "/synthetic/run/work/1b/22bb/PRJ042_S01.fastp.json",
+        "PRJ042_S02": "/synthetic/run/work/1b/22bb/PRJ042_S02.fastp.json",
+        "PRJ042_S03": "/synthetic/run/work/1b/22bb/PRJ042_S03.fastp.json",
+        "PRJ042_S04": "/synthetic/run/work/1b/22bb/PRJ042_S04.fastp.json",
+        "PRJ042_S05": "/synthetic/run/work/1b/22bb/PRJ042_S05.fastp.json",
+        "PRJ042_S06": "/synthetic/run/work/1b/22bb/PRJ042_S06.fastp.json",
+        "PRJ042_S08; DROP TABLE": "/synthetic/run/work/1b/22bb/PRJ042_S08; DROP TABLE.fastp.json"
+      }
+    },
+    "FastQC (trimmed)": {
+      "all_sections": {
+        "PRJ042_S01": "/synthetic/run/work/2c/33cc/PRJ042_S01_trimmed_fastqc.zip",
+        "PRJ042_S02": "/synthetic/run/work/2c/33cc/PRJ042_S02_trimmed_fastqc.zip",
+        "PRJ042_S03": "/synthetic/run/work/2c/33cc/PRJ042_S03_trimmed_fastqc.zip",
+        "PRJ042_S04": "/synthetic/run/work/2c/33cc/PRJ042_S04_trimmed_fastqc.zip",
+        "PRJ042_S05": "/synthetic/run/work/2c/33cc/PRJ042_S05_trimmed_fastqc.zip",
+        "PRJ042_S06": "/synthetic/run/work/2c/33cc/PRJ042_S06_trimmed_fastqc.zip",
+        "PRJ042_S08; DROP TABLE": "/synthetic/run/work/2c/33cc/PRJ042_S08; DROP TABLE_trimmed_fastqc.zip"
+      }
+    },
+    "STAR": {
+      "all_sections": {
+        "PRJ042_S01": "/synthetic/run/work/3d/44dd/PRJ042_S01.Log.final.out",
+        "PRJ042_S02": "/synthetic/run/work/3d/44dd/PRJ042_S02.Log.final.out",
+        "PRJ042_S03": "/synthetic/run/work/3d/44dd/PRJ042_S03.Log.final.out",
+        "PRJ042_S04": "/synthetic/run/work/3d/44dd/PRJ042_S04.Log.final.out",
+        "PRJ042_S05": "/synthetic/run/work/3d/44dd/PRJ042_S05.Log.final.out",
+        "PRJ042_S06": "/synthetic/run/work/3d/44dd/PRJ042_S06.Log.final.out",
+        "PRJ042_S08; DROP TABLE": "/synthetic/run/work/3d/44dd/PRJ042_S08; DROP TABLE.Log.final.out"
+      }
+    },
+    "Salmon": {
+      "meta": {
+        "PRJ042_S01": "/synthetic/run/work/4e/55ee/PRJ042_S01/aux_info/meta_info.json",
+        "PRJ042_S02": "/synthetic/run/work/4e/55ee/PRJ042_S02/aux_info/meta_info.json",
+        "PRJ042_S03": "/synthetic/run/work/4e/55ee/PRJ042_S03/aux_info/meta_info.json",
+        "PRJ042_S04": "/synthetic/run/work/4e/55ee/PRJ042_S04/aux_info/meta_info.json",
+        "PRJ042_S06": "/synthetic/run/work/4e/55ee/PRJ042_S06/aux_info/meta_info.json",
+        "PRJ042_S08; DROP TABLE": "/synthetic/run/work/4e/55ee/PRJ042_S08; DROP TABLE/aux_info/meta_info.json"
+      }
+    },
+    "Samtools": {
+      "stats": {
+        "PRJ042_S01": "/synthetic/run/work/5f/66ff/PRJ042_S01.sorted.bam.stats",
+        "PRJ042_S02": "/synthetic/run/work/5f/66ff/PRJ042_S02.sorted.bam.stats",
+        "PRJ042_S03": "/synthetic/run/work/5f/66ff/PRJ042_S03.sorted.bam.stats",
+        "PRJ042_S04": "/synthetic/run/work/5f/66ff/PRJ042_S04.sorted.bam.stats",
+        "PRJ042_S05": "/synthetic/run/work/5f/66ff/PRJ042_S05.sorted.bam.stats",
+        "PRJ042_S06": "/synthetic/run/work/5f/66ff/PRJ042_S06.sorted.bam.stats",
+        "PRJ042_S08; DROP TABLE": "/synthetic/run/work/5f/66ff/PRJ042_S08; DROP TABLE.sorted.bam.stats"
+      }
+    },
+    "Picard": {
+      "markdups": {
+        "PRJ042_S01": "/synthetic/run/work/6a/77aa/PRJ042_S01.MarkDuplicates.metrics.txt",
+        "PRJ042_S02": "/synthetic/run/work/6a/77aa/PRJ042_S02.MarkDuplicates.metrics.txt",
+        "PRJ042_S03": "/synthetic/run/work/6a/77aa/PRJ042_S03.MarkDuplicates.metrics.txt",
+        "PRJ042_S04": "/synthetic/run/work/6a/77aa/PRJ042_S04.MarkDuplicates.metrics.txt",
+        "PRJ042_S06": "/synthetic/run/work/6a/77aa/PRJ042_S06.MarkDuplicates.metrics.txt",
+        "PRJ042_S08; DROP TABLE": "/synthetic/run/work/6a/77aa/PRJ042_S08; DROP TABLE.MarkDuplicates.metrics.txt"
+      }
+    },
+    "QualiMap": {
+      "rnaseq": {
+        "PRJ042_S01": "/synthetic/run/work/7b/88bb/PRJ042_S01/rnaseq_qc_results.txt",
+        "PRJ042_S02": "/synthetic/run/work/7b/88bb/PRJ042_S02/rnaseq_qc_results.txt",
+        "PRJ042_S03": "/synthetic/run/work/7b/88bb/PRJ042_S03/rnaseq_qc_results.txt",
+        "PRJ042_S04": "/synthetic/run/work/7b/88bb/PRJ042_S04/rnaseq_qc_results.txt",
+        "PRJ042_S05": "/synthetic/run/work/7b/88bb/PRJ042_S05/rnaseq_qc_results.txt",
+        "PRJ042_S06": "/synthetic/run/work/7b/88bb/PRJ042_S06/rnaseq_qc_results.txt",
+        "PRJ042_S08; DROP TABLE": "/synthetic/run/work/7b/88bb/PRJ042_S08; DROP TABLE/rnaseq_qc_results.txt"
+      }
+    },
+    "Kraken": {
+      "kraken": {
+        "PRJ042_S01": "/synthetic/run/work/8c/99cc/PRJ042_S01.kraken2.report.txt",
+        "PRJ042_S02": "/synthetic/run/work/8c/99cc/PRJ042_S02.kraken2.report.txt",
+        "PRJ042_S03": "/synthetic/run/work/8c/99cc/PRJ042_S03.kraken2.report.txt",
+        "PRJ042_S04": "/synthetic/run/work/8c/99cc/PRJ042_S04.kraken2.report.txt",
+        "PRJ042_S05": "/synthetic/run/work/8c/99cc/PRJ042_S05.kraken2.report.txt",
+        "PRJ042_S08; DROP TABLE": "/synthetic/run/work/8c/99cc/PRJ042_S08; DROP TABLE.kraken2.report.txt"
+      }
+    }
+  },
+  "report_general_stats_data": {
+    "fastqc_raw": {
+      "PRJ042_S01": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 101.0,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 82051282.0
+      },
+      "PRJ042_S02": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 101.0,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 73846154.0
+      },
+      "PRJ042_S03": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 101.0,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 20512821.0
+      },
+      "PRJ042_S04": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 101.0,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 11282051.0
+      },
+      "PRJ042_S05": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 101.0,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 65641026.0
+      },
+      "PRJ042_S06": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 101.0,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 69743590.0
+      },
+      "PRJ042_S08; DROP TABLE": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 101.0,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 61538462.0
+      },
+      "PRJ042_S07": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 101.0,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 2400.0
+      }
+    },
+    "fastp": {
+      "PRJ042_S01": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 7299040000.0,
+        "filtering_result_passed_filter_reads": 80000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.5000000609375,
+        "pct_adapter": 4.2,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S02": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 6569136000.0,
+        "filtering_result_passed_filter_reads": 72000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.499999796875,
+        "pct_adapter": 4.2,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S03": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 1824760000.0,
+        "filtering_result_passed_filter_reads": 20000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.49999768437505,
+        "pct_adapter": 4.2,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S04": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 1003618000.0,
+        "filtering_result_passed_filter_reads": 11000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.50000243750007,
+        "pct_adapter": 4.2,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S05": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 5839232000.0,
+        "filtering_result_passed_filter_reads": 64000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.49999946679688,
+        "pct_adapter": 4.2,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S06": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 6204184000.0,
+        "filtering_result_passed_filter_reads": 68000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.49999964154412,
+        "pct_adapter": 4.2,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S08; DROP TABLE": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 5474280000.0,
+        "filtering_result_passed_filter_reads": 60000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.49999926875,
+        "pct_adapter": 4.2,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S07": {
+        "pct_duplication": 0.0,
+        "after_filtering_q30_rate": 0.0,
+        "after_filtering_q30_bases": 0.0,
+        "filtering_result_passed_filter_reads": 0.0,
+        "after_filtering_gc_content": 0.0,
+        "pct_surviving_reads": 0.0,
+        "pct_adapter": 4.2,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      }
+    },
+    "fastqc_trimmed": {
+      "PRJ042_S01": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 98.2,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 80000000.0
+      },
+      "PRJ042_S02": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 98.2,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 72000000.0
+      },
+      "PRJ042_S03": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 98.2,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 20000000.0
+      },
+      "PRJ042_S04": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 98.2,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 11000000.0
+      },
+      "PRJ042_S05": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 98.2,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 64000000.0
+      },
+      "PRJ042_S06": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 98.2,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 68000000.0
+      },
+      "PRJ042_S08; DROP TABLE": {
+        "percent_duplicates": 21.4,
+        "percent_gc": 48.0,
+        "avg_sequence_length": 98.2,
+        "median_sequence_length": 101,
+        "percent_fails": 9.09,
+        "total_sequences": 60000000.0
+      }
+    },
+    "star": {
+      "PRJ042_S01": {
+        "total_reads": 40000000.0,
+        "mapped": 36880000.0,
+        "mapped_percent": 92.2,
+        "uniquely_mapped": 35280000.0,
+        "uniquely_mapped_percent": 88.2,
+        "multimapped": 1600000.0
+      },
+      "PRJ042_S02": {
+        "total_reads": 36000000.0,
+        "mapped": 29700000.0,
+        "mapped_percent": 82.5,
+        "uniquely_mapped": 28620000.0,
+        "uniquely_mapped_percent": 79.5,
+        "multimapped": 1080000.0
+      },
+      "PRJ042_S03": {
+        "total_reads": 10000000.0,
+        "mapped": 5000000.0,
+        "mapped_percent": 50.0,
+        "uniquely_mapped": 4500000.0,
+        "uniquely_mapped_percent": 45.0,
+        "multimapped": 500000.0
+      },
+      "PRJ042_S04": {
+        "total_reads": 5500000.0,
+        "mapped": 4895000.0,
+        "mapped_percent": 89.0,
+        "uniquely_mapped": 4675000.0,
+        "uniquely_mapped_percent": 85.0,
+        "multimapped": 220000.0
+      },
+      "PRJ042_S05": {
+        "total_reads": 32000000.0,
+        "uniquely_mapped": 29120000.0,
+        "uniquely_mapped_percent": 91.0
+      },
+      "PRJ042_S06": {
+        "total_reads": 34000000.0,
+        "mapped": 30000000.0,
+        "mapped_percent": 88.24,
+        "uniquely_mapped": 27200000.0,
+        "uniquely_mapped_percent": 80.0,
+        "multimapped": 2800000.0
+      },
+      "PRJ042_S08; DROP TABLE": {
+        "total_reads": 30000000.0,
+        "mapped": 28500000.0,
+        "mapped_percent": 95.0,
+        "uniquely_mapped": 27000000.0,
+        "uniquely_mapped_percent": 90.0,
+        "multimapped": 1500000.0
+      }
+    },
+    "salmon": {
+      "PRJ042_S01": {
+        "percent_mapped": 81.4,
+        "num_mapped": 30020320,
+        "library_types": "ISR"
+      },
+      "PRJ042_S02": {
+        "percent_mapped": 84.0,
+        "num_mapped": 24948000,
+        "library_types": "ISR"
+      },
+      "PRJ042_S03": {
+        "percent_mapped": 50.0,
+        "num_mapped": 2500000,
+        "library_types": "ISR"
+      },
+      "PRJ042_S04": {
+        "percent_mapped": 75.0,
+        "num_mapped": 3671250,
+        "library_types": "ISR"
+      },
+      "PRJ042_S06": {
+        "percent_mapped": 45.0,
+        "num_mapped": 13500000,
+        "library_types": "ISR"
+      },
+      "PRJ042_S08; DROP TABLE": {
+        "percent_mapped": 80.0,
+        "num_mapped": 22800000,
+        "library_types": "ISR"
+      }
+    },
+    "samtools": {
+      "PRJ042_S01": {
+        "error_rate": 0.0031,
+        "non-primary_alignments": 2950400.0,
+        "reads_mapped": 73760000.0,
+        "reads_mapped_percent": 92.2,
+        "reads_properly_paired_percent": 90.36,
+        "reads_MQ0_percent": 2.1,
+        "raw_total_sequences": 73760000.0,
+        "flagstat_total": 73760000.0,
+        "mapped_passed": 73760000.0
+      },
+      "PRJ042_S02": {
+        "error_rate": 0.0031,
+        "non-primary_alignments": 2376000.0,
+        "reads_mapped": 59400000.0,
+        "reads_mapped_percent": 82.5,
+        "reads_properly_paired_percent": 80.85,
+        "reads_MQ0_percent": 2.1,
+        "raw_total_sequences": 59400000.0,
+        "flagstat_total": 59400000.0,
+        "mapped_passed": 59400000.0
+      },
+      "PRJ042_S03": {
+        "error_rate": 0.0031,
+        "non-primary_alignments": 400000.0,
+        "reads_mapped": 10000000.0,
+        "reads_mapped_percent": 50.0,
+        "reads_properly_paired_percent": 49.0,
+        "reads_MQ0_percent": 2.1,
+        "raw_total_sequences": 10000000.0,
+        "flagstat_total": 10000000.0,
+        "mapped_passed": 10000000.0
+      },
+      "PRJ042_S04": {
+        "error_rate": 0.0031,
+        "non-primary_alignments": 391600.0,
+        "reads_mapped": 9790000.0,
+        "reads_mapped_percent": 89.0,
+        "reads_properly_paired_percent": 87.22,
+        "reads_MQ0_percent": 2.1,
+        "raw_total_sequences": 9790000.0,
+        "flagstat_total": 9790000.0,
+        "mapped_passed": 9790000.0
+      },
+      "PRJ042_S05": {
+        "error_rate": 0.0031,
+        "non-primary_alignments": 2329600.0,
+        "reads_mapped": 58240000.0,
+        "reads_mapped_percent": 91.0,
+        "reads_properly_paired_percent": 89.18,
+        "reads_MQ0_percent": 2.1,
+        "raw_total_sequences": 58240000.0,
+        "flagstat_total": 58240000.0,
+        "mapped_passed": 58240000.0
+      },
+      "PRJ042_S06": {
+        "error_rate": 0.0031,
+        "non-primary_alignments": 2400000.0,
+        "reads_mapped": 60000000.0,
+        "reads_mapped_percent": 88.24,
+        "reads_properly_paired_percent": 86.47,
+        "reads_MQ0_percent": 2.1,
+        "raw_total_sequences": 60000000.0,
+        "flagstat_total": 60000000.0,
+        "mapped_passed": 60000000.0
+      },
+      "PRJ042_S08; DROP TABLE": {
+        "error_rate": 0.0031,
+        "non-primary_alignments": 2280000.0,
+        "reads_mapped": 57000000.0,
+        "reads_mapped_percent": 95.0,
+        "reads_properly_paired_percent": 93.1,
+        "reads_MQ0_percent": 2.1,
+        "raw_total_sequences": 57000000.0,
+        "flagstat_total": 57000000.0,
+        "mapped_passed": 57000000.0
+      }
+    },
+    "picard": {
+      "PRJ042_S01": {
+        "PERCENT_DUPLICATION": 0.42
+      },
+      "PRJ042_S02": {
+        "PERCENT_DUPLICATION": 0.35
+      },
+      "PRJ042_S03": {
+        "PERCENT_DUPLICATION": 0.5
+      },
+      "PRJ042_S04": {
+        "PERCENT_DUPLICATION": 0.61
+      },
+      "PRJ042_S06": {
+        "PERCENT_DUPLICATION": 0.28
+      },
+      "PRJ042_S08; DROP TABLE": {
+        "PERCENT_DUPLICATION": 0.3
+      }
+    },
+    "qualimap": {
+      "PRJ042_S01": {
+        "5_3_bias": 1.08,
+        "reads_aligned": 36880000
+      },
+      "PRJ042_S02": {
+        "5_3_bias": 1.08,
+        "reads_aligned": 29700000
+      },
+      "PRJ042_S03": {
+        "5_3_bias": 1.08,
+        "reads_aligned": 5000000
+      },
+      "PRJ042_S04": {
+        "5_3_bias": 1.08,
+        "reads_aligned": 4895000
+      },
+      "PRJ042_S05": {
+        "5_3_bias": 1.08,
+        "reads_aligned": 29120000
+      },
+      "PRJ042_S06": {
+        "5_3_bias": 1.08,
+        "reads_aligned": 30000000
+      },
+      "PRJ042_S08; DROP TABLE": {
+        "5_3_bias": 1.08,
+        "reads_aligned": 28500000
+      }
+    },
+    "kraken": {
+      "PRJ042_S01": {
+        "pct_top_one": 12.4,
+        "pct_top_n": 20.1,
+        "pct_unclassified": 71.3
+      },
+      "PRJ042_S02": {
+        "pct_top_one": 6.0,
+        "pct_top_n": 10.4,
+        "pct_unclassified": 82.0
+      },
+      "PRJ042_S03": {
+        "pct_top_one": 80.0,
+        "pct_top_n": 94.0
+      },
+      "PRJ042_S04": {
+        "pct_top_one": 21.0,
+        "pct_top_n": 30.0,
+        "pct_unclassified": 65.0
+      },
+      "PRJ042_S05": {
+        "pct_top_one": 7.000000000000001,
+        "pct_top_n": 9.0,
+        "pct_unclassified": 90.0
+      },
+      "PRJ042_S08; DROP TABLE": {
+        "pct_top_one": 15.0,
+        "pct_top_n": 17.0,
+        "pct_unclassified": 70.0
+      }
+    }
+  },
+  "report_general_stats_headers": {
+    "fastqc_raw": {
+      "percent_duplicates": {
+        "title": "Dups",
+        "description": "% Duplicate Reads",
+        "namespace": "FastQC (raw)",
+        "suffix": "%"
+      },
+      "percent_gc": {
+        "title": "GC",
+        "description": "Average % GC Content",
+        "namespace": "FastQC (raw)",
+        "suffix": "%"
+      },
+      "total_sequences": {
+        "title": "Seqs",
+        "description": "Total Sequences",
+        "namespace": "FastQC (raw)"
+      }
+    },
+    "fastp": {
+      "pct_duplication": {
+        "title": "% Dup",
+        "description": "Duplication rate",
+        "namespace": "fastp",
+        "suffix": "%"
+      },
+      "after_filtering_q30_rate": {
+        "title": "% Q30",
+        "description": "Q30 rate after filtering",
+        "namespace": "fastp"
+      },
+      "filtering_result_passed_filter_reads": {
+        "title": "Reads After Filtering",
+        "description": "Total reads after filtering",
+        "namespace": "fastp"
+      }
+    },
+    "fastqc_trimmed": {
+      "percent_duplicates": {
+        "title": "Dups",
+        "description": "% Duplicate Reads",
+        "namespace": "FastQC (trimmed)",
+        "suffix": "%"
+      },
+      "total_sequences": {
+        "title": "Seqs",
+        "description": "Total Sequences",
+        "namespace": "FastQC (trimmed)"
+      }
+    },
+    "star": {
+      "total_reads": {
+        "title": "Total reads",
+        "description": "Number of input reads",
+        "namespace": "STAR"
+      },
+      "mapped": {
+        "title": "Aligned",
+        "description": "Mapped reads",
+        "namespace": "STAR"
+      },
+      "mapped_percent": {
+        "title": "Aligned",
+        "description": "% Mapped reads",
+        "namespace": "STAR",
+        "suffix": "%"
+      },
+      "uniquely_mapped": {
+        "title": "Uniq aligned",
+        "description": "Uniquely mapped reads",
+        "namespace": "STAR"
+      },
+      "uniquely_mapped_percent": {
+        "title": "Uniq aligned",
+        "description": "% Uniquely mapped reads",
+        "namespace": "STAR",
+        "suffix": "%"
+      },
+      "multimapped": {
+        "title": "Multimapped",
+        "description": "Multiple mapped reads",
+        "namespace": "STAR"
+      }
+    },
+    "salmon": {
+      "percent_mapped": {
+        "title": "% Aligned",
+        "description": "% Mapped reads",
+        "namespace": "Salmon",
+        "suffix": "%"
+      },
+      "num_mapped": {
+        "title": "M Aligned",
+        "description": "Mapped reads",
+        "namespace": "Salmon"
+      }
+    },
+    "samtools": {
+      "reads_mapped_percent": {
+        "title": "% Mapped",
+        "description": "% Mapped reads",
+        "namespace": "Samtools",
+        "suffix": "%"
+      },
+      "error_rate": {
+        "title": "Error rate",
+        "description": "Error rate",
+        "namespace": "Samtools"
+      }
+    },
+    "picard": {
+      "PERCENT_DUPLICATION": {
+        "title": "% Dups",
+        "description": "MarkDuplicates - Percent Duplication",
+        "namespace": "Picard"
+      }
+    },
+    "qualimap": {
+      "5_3_bias": {
+        "title": "5'-3' bias",
+        "description": "5'-3' bias",
+        "namespace": "QualiMap"
+      },
+      "reads_aligned": {
+        "title": "Aligned",
+        "description": "Reads aligned",
+        "namespace": "QualiMap"
+      }
+    },
+    "kraken": {
+      "pct_top_one": {
+        "title": "Homo sapiens",
+        "description": "Percentage of reads that were the top species over all samples (Homo sapiens)",
+        "namespace": "Kraken",
+        "suffix": "%"
+      },
+      "pct_top_n": {
+        "title": "Top 5 species",
+        "description": "Percentage of reads that were classified by one of the top-5 species (Homo sapiens, Escherichia coli, Cutibacterium acnes, Staphylococcus epidermidis, Escherichia coli <img src=x onerror=alert(1)>)",
+        "namespace": "Kraken",
+        "suffix": "%"
+      },
+      "pct_unclassified": {
+        "title": "Unclassified",
+        "description": "Percentage of reads that were unclassified",
+        "namespace": "Kraken",
+        "suffix": "%"
+      }
+    }
+  },
+  "report_creation_date": "2026-12-07, 12:00 UTC",
+  "report_plot_data": {},
+  "config_analysis_dir": [
+    "."
+  ],
+  "config_git_hash": null,
+  "config_intro_text": "Synthetic MAGIC RNA-seq QC report (test fixture).",
+  "config_report_comment": "",
+  "config_report_header_info": null,
+  "config_script_path": "/synthetic/run/opt/conda/lib/python3.12/site-packages/multiqc",
+  "config_short_version": "1.35",
+  "config_subtitle": "Synthetic fixture",
+  "config_title": "MAGIC RNA-seq",
+  "config_version": "1.35",
+  "config_output_dir": "/synthetic/run/work/9d/aadd/multiqc",
+  "config_sample_names_rename": [],
+  "config_sample_names_rename_buttons": [],
+  "config_analysis_dir_abs": [
+    "/synthetic/run/work/9d/aadd"
+  ],
+  "report_saved_raw_data": {
+    "multiqc_fastp": {
+      "PRJ042_S01": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 7299040000.0,
+        "filtering_result_passed_filter_reads": 80000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.5000000609375,
+        "pct_adapter": 4.2,
+        "before_filtering_total_reads": 82051282,
+        "filtering_result_low_quality_reads": 2051282.0,
+        "filtering_result_too_short_reads": 0.0,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S02": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 6569136000.0,
+        "filtering_result_passed_filter_reads": 72000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.499999796875,
+        "pct_adapter": 4.2,
+        "before_filtering_total_reads": 73846154,
+        "filtering_result_low_quality_reads": 1846154.0,
+        "filtering_result_too_short_reads": 0.0,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S03": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 1824760000.0,
+        "filtering_result_passed_filter_reads": 20000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.49999768437505,
+        "pct_adapter": 4.2,
+        "before_filtering_total_reads": 20512821,
+        "filtering_result_low_quality_reads": 512821.0,
+        "filtering_result_too_short_reads": 0.0,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S04": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 1003618000.0,
+        "filtering_result_passed_filter_reads": 11000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.50000243750007,
+        "pct_adapter": 4.2,
+        "before_filtering_total_reads": 11282051,
+        "filtering_result_low_quality_reads": 282051.0,
+        "filtering_result_too_short_reads": 0.0,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S05": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 5839232000.0,
+        "filtering_result_passed_filter_reads": 64000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.49999946679688,
+        "pct_adapter": 4.2,
+        "before_filtering_total_reads": 65641026,
+        "filtering_result_low_quality_reads": 1641026.0,
+        "filtering_result_too_short_reads": 0.0,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S06": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 6204184000.0,
+        "filtering_result_passed_filter_reads": 68000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.49999964154412,
+        "pct_adapter": 4.2,
+        "before_filtering_total_reads": 69743590,
+        "filtering_result_low_quality_reads": 1743590.0,
+        "filtering_result_too_short_reads": 0.0,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S08; DROP TABLE": {
+        "pct_duplication": 18.5,
+        "after_filtering_q30_rate": 0.931,
+        "after_filtering_q30_bases": 5474280000.0,
+        "filtering_result_passed_filter_reads": 60000000.0,
+        "after_filtering_gc_content": 0.482,
+        "pct_surviving_reads": 97.49999926875,
+        "pct_adapter": 4.2,
+        "before_filtering_total_reads": 61538462,
+        "filtering_result_low_quality_reads": 1538462.0,
+        "filtering_result_too_short_reads": 0.0,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      },
+      "PRJ042_S07": {
+        "pct_duplication": 0.0,
+        "after_filtering_q30_rate": 0.0,
+        "after_filtering_q30_bases": 0.0,
+        "filtering_result_passed_filter_reads": 0.0,
+        "after_filtering_gc_content": 0.0,
+        "pct_surviving_reads": 0.0,
+        "pct_adapter": 4.2,
+        "before_filtering_total_reads": 2400,
+        "filtering_result_low_quality_reads": 2400.0,
+        "filtering_result_too_short_reads": 0.0,
+        "before_filtering_read1_mean_length": 101.0,
+        "before_filtering_read2_mean_length": 101.0
+      }
+    },
+    "multiqc_star": {
+      "PRJ042_S01": {
+        "total_reads": 40000000.0,
+        "avg_input_read_length": 202.0,
+        "uniquely_mapped": 35280000.0,
+        "uniquely_mapped_percent": 88.2,
+        "avg_mapped_read_length": 200.4,
+        "num_splices": 10936800.0,
+        "num_annotated_splices": 10584000.0,
+        "mismatch_rate": 0.27,
+        "deletion_rate": 0.01,
+        "insertion_rate": 0.01,
+        "multimapped": 1600000.0,
+        "multimapped_percent": 4.0,
+        "multimapped_toomany": 0.0,
+        "multimapped_toomany_percent": 0.0,
+        "unmapped_mismatches_percent": 0.0,
+        "unmapped_tooshort_percent": 6.24,
+        "unmapped_other_percent": 1.56,
+        "unmapped_mismatches": 0,
+        "unmapped_tooshort": 2496000,
+        "unmapped_other": 624000,
+        "mapped_percent": 92.2,
+        "mapped": 36880000.0
+      },
+      "PRJ042_S02": {
+        "total_reads": 36000000.0,
+        "avg_input_read_length": 202.0,
+        "uniquely_mapped": 28620000.0,
+        "uniquely_mapped_percent": 79.5,
+        "avg_mapped_read_length": 200.4,
+        "num_splices": 8872200.0,
+        "num_annotated_splices": 8586000.0,
+        "mismatch_rate": 0.27,
+        "deletion_rate": 0.01,
+        "insertion_rate": 0.01,
+        "multimapped": 1080000.0,
+        "multimapped_percent": 3.0,
+        "multimapped_toomany": 0.0,
+        "multimapped_toomany_percent": 0.0,
+        "unmapped_mismatches_percent": 0.0,
+        "unmapped_tooshort_percent": 14.0,
+        "unmapped_other_percent": 3.5,
+        "unmapped_mismatches": 0,
+        "unmapped_tooshort": 5040000,
+        "unmapped_other": 1260000,
+        "mapped_percent": 82.5,
+        "mapped": 29700000.0
+      },
+      "PRJ042_S03": {
+        "total_reads": 10000000.0,
+        "avg_input_read_length": 202.0,
+        "uniquely_mapped": 4500000.0,
+        "uniquely_mapped_percent": 45.0,
+        "avg_mapped_read_length": 200.4,
+        "num_splices": 1395000.0,
+        "num_annotated_splices": 1350000.0,
+        "mismatch_rate": 0.27,
+        "deletion_rate": 0.01,
+        "insertion_rate": 0.01,
+        "multimapped": 500000.0,
+        "multimapped_percent": 5.0,
+        "multimapped_toomany": 0.0,
+        "multimapped_toomany_percent": 0.0,
+        "unmapped_mismatches_percent": 0.0,
+        "unmapped_tooshort_percent": 40.0,
+        "unmapped_other_percent": 10.0,
+        "unmapped_mismatches": 0,
+        "unmapped_tooshort": 4000000,
+        "unmapped_other": 1000000,
+        "mapped_percent": 50.0,
+        "mapped": 5000000.0
+      },
+      "PRJ042_S04": {
+        "total_reads": 5500000.0,
+        "avg_input_read_length": 202.0,
+        "uniquely_mapped": 4675000.0,
+        "uniquely_mapped_percent": 85.0,
+        "avg_mapped_read_length": 200.4,
+        "num_splices": 1449250.0,
+        "num_annotated_splices": 1402500.0,
+        "mismatch_rate": 0.27,
+        "deletion_rate": 0.01,
+        "insertion_rate": 0.01,
+        "multimapped": 220000.0,
+        "multimapped_percent": 4.0,
+        "multimapped_toomany": 0.0,
+        "multimapped_toomany_percent": 0.0,
+        "unmapped_mismatches_percent": 0.0,
+        "unmapped_tooshort_percent": 8.8,
+        "unmapped_other_percent": 2.2,
+        "unmapped_mismatches": 0,
+        "unmapped_tooshort": 484000,
+        "unmapped_other": 121000,
+        "mapped_percent": 89.0,
+        "mapped": 4895000.0
+      },
+      "PRJ042_S05": {
+        "total_reads": 32000000.0,
+        "avg_input_read_length": 202.0,
+        "uniquely_mapped": 29120000.0,
+        "uniquely_mapped_percent": 91.0,
+        "avg_mapped_read_length": 200.4,
+        "num_splices": 9027200.0,
+        "num_annotated_splices": 8736000.0,
+        "mismatch_rate": 0.27,
+        "deletion_rate": 0.01,
+        "insertion_rate": 0.01,
+        "unmapped_mismatches_percent": 0.0,
+        "unmapped_tooshort_percent": 7.2,
+        "unmapped_other_percent": 1.8
+      },
+      "PRJ042_S06": {
+        "total_reads": 34000000.0,
+        "avg_input_read_length": 202.0,
+        "uniquely_mapped": 27200000.0,
+        "uniquely_mapped_percent": 80.0,
+        "avg_mapped_read_length": 200.4,
+        "num_splices": 8432000.0,
+        "num_annotated_splices": 8160000.0,
+        "mismatch_rate": 0.27,
+        "deletion_rate": 0.01,
+        "insertion_rate": 0.01,
+        "multimapped": 2800000.0,
+        "multimapped_percent": 8.24,
+        "multimapped_toomany": 0.0,
+        "multimapped_toomany_percent": 0.0,
+        "unmapped_mismatches_percent": 0.0,
+        "unmapped_tooshort_percent": 9.41,
+        "unmapped_other_percent": 2.35,
+        "unmapped_mismatches": 0,
+        "unmapped_tooshort": 3200680,
+        "unmapped_other": 799320,
+        "mapped_percent": 88.24,
+        "mapped": 30000000.0
+      },
+      "PRJ042_S08; DROP TABLE": {
+        "total_reads": 30000000.0,
+        "avg_input_read_length": 202.0,
+        "uniquely_mapped": 27000000.0,
+        "uniquely_mapped_percent": 90.0,
+        "avg_mapped_read_length": 200.4,
+        "num_splices": 8370000.0,
+        "num_annotated_splices": 8100000.0,
+        "mismatch_rate": 0.27,
+        "deletion_rate": 0.01,
+        "insertion_rate": 0.01,
+        "multimapped": 1500000.0,
+        "multimapped_percent": 5.0,
+        "multimapped_toomany": 0.0,
+        "multimapped_toomany_percent": 0.0,
+        "unmapped_mismatches_percent": 0.0,
+        "unmapped_tooshort_percent": 4.0,
+        "unmapped_other_percent": 1.0,
+        "unmapped_mismatches": 0,
+        "unmapped_tooshort": 1200000,
+        "unmapped_other": 300000,
+        "mapped_percent": 95.0,
+        "mapped": 28500000.0
+      }
+    },
+    "multiqc_salmon": {
+      "PRJ042_S01": {
+        "salmon_version": "2.11.0",
+        "library_types": "ISR",
+        "num_processed": 36880000,
+        "num_mapped": 30020320,
+        "num_decoy_fragments": 0,
+        "percent_mapped": 81.4,
+        "frag_length_mean": 251.3,
+        "frag_length_sd": 64.2
+      },
+      "PRJ042_S02": {
+        "salmon_version": "2.11.0",
+        "library_types": "ISR",
+        "num_processed": 29700000,
+        "num_mapped": 24948000,
+        "num_decoy_fragments": 0,
+        "percent_mapped": 84.0,
+        "frag_length_mean": 251.3,
+        "frag_length_sd": 64.2
+      },
+      "PRJ042_S03": {
+        "salmon_version": "2.11.0",
+        "library_types": "ISR",
+        "num_processed": 5000000,
+        "num_mapped": 2500000,
+        "num_decoy_fragments": 0,
+        "percent_mapped": 50.0,
+        "frag_length_mean": 251.3,
+        "frag_length_sd": 64.2
+      },
+      "PRJ042_S04": {
+        "salmon_version": "2.11.0",
+        "library_types": "ISR",
+        "num_processed": 4895000,
+        "num_mapped": 3671250,
+        "num_decoy_fragments": 0,
+        "percent_mapped": 75.0,
+        "frag_length_mean": 251.3,
+        "frag_length_sd": 64.2
+      },
+      "PRJ042_S06": {
+        "salmon_version": "2.11.0",
+        "library_types": "ISR",
+        "num_processed": 30000000,
+        "num_mapped": 13500000,
+        "num_decoy_fragments": 0,
+        "percent_mapped": 45.0,
+        "frag_length_mean": 251.3,
+        "frag_length_sd": 64.2
+      },
+      "PRJ042_S08; DROP TABLE": {
+        "salmon_version": "2.11.0",
+        "library_types": "ISR",
+        "num_processed": 28500000,
+        "num_mapped": 22800000,
+        "num_decoy_fragments": 0,
+        "percent_mapped": 80.0,
+        "frag_length_mean": 251.3,
+        "frag_length_sd": 64.2
+      }
+    },
+    "multiqc_picard_dups": {
+      "PRJ042_S01": {
+        "LIBRARY": "Unknown Library",
+        "UNPAIRED_READS_EXAMINED": 0.0,
+        "READ_PAIRS_EXAMINED": 36880000.0,
+        "SECONDARY_OR_SUPPLEMENTARY_RDS": 1475200.0,
+        "UNMAPPED_READS": 0.0,
+        "UNPAIRED_READ_DUPLICATES": 0.0,
+        "READ_PAIR_DUPLICATES": 15489600.0,
+        "READ_PAIR_OPTICAL_DUPLICATES": 0.0,
+        "PERCENT_DUPLICATION": 0.42,
+        "ESTIMATED_LIBRARY_SIZE": 62696000.0
+      },
+      "PRJ042_S02": {
+        "LIBRARY": "Unknown Library",
+        "UNPAIRED_READS_EXAMINED": 0.0,
+        "READ_PAIRS_EXAMINED": 29700000.0,
+        "SECONDARY_OR_SUPPLEMENTARY_RDS": 1188000.0,
+        "UNMAPPED_READS": 0.0,
+        "UNPAIRED_READ_DUPLICATES": 0.0,
+        "READ_PAIR_DUPLICATES": 10395000.0,
+        "READ_PAIR_OPTICAL_DUPLICATES": 0.0,
+        "PERCENT_DUPLICATION": 0.35,
+        "ESTIMATED_LIBRARY_SIZE": 50490000.0
+      },
+      "PRJ042_S03": {
+        "LIBRARY": "Unknown Library",
+        "UNPAIRED_READS_EXAMINED": 0.0,
+        "READ_PAIRS_EXAMINED": 5000000.0,
+        "SECONDARY_OR_SUPPLEMENTARY_RDS": 200000.0,
+        "UNMAPPED_READS": 0.0,
+        "UNPAIRED_READ_DUPLICATES": 0.0,
+        "READ_PAIR_DUPLICATES": 2500000.0,
+        "READ_PAIR_OPTICAL_DUPLICATES": 0.0,
+        "PERCENT_DUPLICATION": 0.5,
+        "ESTIMATED_LIBRARY_SIZE": 8500000.0
+      },
+      "PRJ042_S04": {
+        "LIBRARY": "Unknown Library",
+        "UNPAIRED_READS_EXAMINED": 0.0,
+        "READ_PAIRS_EXAMINED": 4895000.0,
+        "SECONDARY_OR_SUPPLEMENTARY_RDS": 195800.0,
+        "UNMAPPED_READS": 0.0,
+        "UNPAIRED_READ_DUPLICATES": 0.0,
+        "READ_PAIR_DUPLICATES": 2985950.0,
+        "READ_PAIR_OPTICAL_DUPLICATES": 0.0,
+        "PERCENT_DUPLICATION": 0.61,
+        "ESTIMATED_LIBRARY_SIZE": 8321500.0
+      },
+      "PRJ042_S06": {
+        "LIBRARY": "Unknown Library",
+        "UNPAIRED_READS_EXAMINED": 0.0,
+        "READ_PAIRS_EXAMINED": 30000000.0,
+        "SECONDARY_OR_SUPPLEMENTARY_RDS": 1200000.0,
+        "UNMAPPED_READS": 0.0,
+        "UNPAIRED_READ_DUPLICATES": 0.0,
+        "READ_PAIR_DUPLICATES": 8400000.0,
+        "READ_PAIR_OPTICAL_DUPLICATES": 0.0,
+        "PERCENT_DUPLICATION": 0.28,
+        "ESTIMATED_LIBRARY_SIZE": 51000000.0
+      },
+      "PRJ042_S08; DROP TABLE": {
+        "LIBRARY": "Unknown Library",
+        "UNPAIRED_READS_EXAMINED": 0.0,
+        "READ_PAIRS_EXAMINED": 28500000.0,
+        "SECONDARY_OR_SUPPLEMENTARY_RDS": 1140000.0,
+        "UNMAPPED_READS": 0.0,
+        "UNPAIRED_READ_DUPLICATES": 0.0,
+        "READ_PAIR_DUPLICATES": 8550000.0,
+        "READ_PAIR_OPTICAL_DUPLICATES": 0.0,
+        "PERCENT_DUPLICATION": 0.3,
+        "ESTIMATED_LIBRARY_SIZE": 48450000.0
+      }
+    },
+    "multiqc_rseqc_infer_experiment": {
+      "PRJ042_S01": {
+        "pe_sense": 0.0213,
+        "pe_antisense": 0.9581,
+        "failed": 0.0206
+      },
+      "PRJ042_S02": {
+        "pe_sense": 0.0213,
+        "pe_antisense": 0.9581,
+        "failed": 0.0206
+      },
+      "PRJ042_S03": {
+        "pe_sense": 0.0213,
+        "pe_antisense": 0.9581,
+        "failed": 0.0206
+      },
+      "PRJ042_S04": {
+        "pe_sense": 0.0213,
+        "pe_antisense": 0.9581,
+        "failed": 0.0206
+      },
+      "PRJ042_S05": {
+        "pe_sense": 0.0213,
+        "pe_antisense": 0.9581,
+        "failed": 0.0206
+      },
+      "PRJ042_S06": {
+        "pe_sense": 0.0213,
+        "pe_antisense": 0.9581,
+        "failed": 0.0206
+      },
+      "PRJ042_S08; DROP TABLE": {
+        "pe_sense": 0.0213,
+        "pe_antisense": 0.9581,
+        "failed": 0.0206
+      }
+    },
+    "qualimap_rnaseq_genome_results": {
+      "PRJ042_S01": {
+        "bam_file": "/synthetic/run/work/5e/7a91/PRJ042_S01.markdup.sorted.bam",
+        "reads_aligned": 36880000,
+        "total_alignments": 39830400,
+        "non_unique_alignments": 2950400,
+        "reads_aligned_genes": 31716800,
+        "ambiguous_alignments": 737600,
+        "not_aligned": 0,
+        "5_3_bias": 1.08,
+        "exonic": 28766400,
+        "intronic": 5532000,
+        "intergenic": 2581600
+      },
+      "PRJ042_S02": {
+        "bam_file": "/synthetic/run/work/5e/7a91/PRJ042_S02.markdup.sorted.bam",
+        "reads_aligned": 29700000,
+        "total_alignments": 32076000,
+        "non_unique_alignments": 2376000,
+        "reads_aligned_genes": 25542000,
+        "ambiguous_alignments": 594000,
+        "not_aligned": 0,
+        "5_3_bias": 1.08,
+        "exonic": 23166000,
+        "intronic": 4455000,
+        "intergenic": 2079000
+      },
+      "PRJ042_S03": {
+        "bam_file": "/synthetic/run/work/5e/7a91/PRJ042_S03.markdup.sorted.bam",
+        "reads_aligned": 5000000,
+        "total_alignments": 5400000,
+        "non_unique_alignments": 400000,
+        "reads_aligned_genes": 4300000,
+        "ambiguous_alignments": 100000,
+        "not_aligned": 0,
+        "5_3_bias": 1.08,
+        "exonic": 3900000,
+        "intronic": 750000,
+        "intergenic": 350000
+      },
+      "PRJ042_S04": {
+        "bam_file": "/synthetic/run/work/5e/7a91/PRJ042_S04.markdup.sorted.bam",
+        "reads_aligned": 4895000,
+        "total_alignments": 5286600,
+        "non_unique_alignments": 391600,
+        "reads_aligned_genes": 4209700,
+        "ambiguous_alignments": 97900,
+        "not_aligned": 0,
+        "5_3_bias": 1.08,
+        "exonic": 3818100,
+        "intronic": 734250,
+        "intergenic": 342650
+      },
+      "PRJ042_S05": {
+        "bam_file": "/synthetic/run/work/5e/7a91/PRJ042_S05.markdup.sorted.bam",
+        "reads_aligned": 29120000,
+        "total_alignments": 31449600,
+        "non_unique_alignments": 2329600,
+        "reads_aligned_genes": 25043200,
+        "ambiguous_alignments": 582400,
+        "not_aligned": 0,
+        "5_3_bias": 1.08,
+        "exonic": 22713600,
+        "intronic": 4368000,
+        "intergenic": 2038400
+      },
+      "PRJ042_S06": {
+        "bam_file": "/synthetic/run/work/5e/7a91/PRJ042_S06.markdup.sorted.bam",
+        "reads_aligned": 30000000,
+        "total_alignments": 32400000,
+        "non_unique_alignments": 2400000,
+        "reads_aligned_genes": 25800000,
+        "ambiguous_alignments": 600000,
+        "not_aligned": 0,
+        "5_3_bias": 1.08,
+        "exonic": 23400000,
+        "intronic": 4500000,
+        "intergenic": 2100000
+      },
+      "PRJ042_S08; DROP TABLE": {
+        "bam_file": "/synthetic/run/work/5e/7a91/PRJ042_S08; DROP TABLE.markdup.sorted.bam",
+        "reads_aligned": 28500000,
+        "total_alignments": 30780000,
+        "non_unique_alignments": 2280000,
+        "reads_aligned_genes": 24510000,
+        "ambiguous_alignments": 570000,
+        "not_aligned": 0,
+        "5_3_bias": 1.08,
+        "exonic": 22230000,
+        "intronic": 4275000,
+        "intergenic": 1995000
+      }
+    },
+    "multiqc_kraken": {
+      "PRJ042_S01": {
+        "U": {
+          "unclassified": 713000
+        },
+        "R": {
+          "root": 287000
+        },
+        "D": {
+          "Eukaryota": 131000,
+          "Bacteria": 78500
+        },
+        "K": {
+          "Metazoa": 124500,
+          "Fungi": 6500
+        },
+        "P": {
+          "Chordata": 124500,
+          "Pseudomonadota": 40500,
+          "Actinomycetota": 25500,
+          "Bacillota": 12500,
+          "Ascomycota": 6500
+        },
+        "C": {
+          "Mammalia": 124500,
+          "Gammaproteobacteria": 40500,
+          "Actinomycetes": 25500,
+          "Bacilli": 12500,
+          "Saccharomycetes": 6500
+        },
+        "O": {
+          "Primates": 124500,
+          "Enterobacterales": 40500,
+          "Propionibacteriales": 25500,
+          "Bacillales": 12500,
+          "Saccharomycetales": 6500
+        },
+        "F": {
+          "Hominidae": 124500,
+          "Enterobacteriaceae": 40500,
+          "Propionibacteriaceae": 25500,
+          "Staphylococcaceae": 12500,
+          "Saccharomycetaceae": 6500
+        },
+        "G": {
+          "Homo": 124500,
+          "Escherichia": 40500,
+          "Cutibacterium": 25500,
+          "Staphylococcus": 12500,
+          "Saccharomyces": 6500
+        },
+        "S": {
+          "Homo sapiens": 124000,
+          "Escherichia coli": 40000,
+          "Cutibacterium acnes": 25000,
+          "Staphylococcus epidermidis": 12000,
+          "Saccharomyces cerevisiae": 6000
+        }
+      },
+      "PRJ042_S02": {
+        "U": {
+          "unclassified": 820000
+        },
+        "R": {
+          "root": 180000
+        },
+        "D": {
+          "Bacteria": 64500,
+          "Eukaryota": 62000
+        },
+        "K": {
+          "Metazoa": 60500,
+          "Fungi": 1500
+        },
+        "P": {
+          "Chordata": 60500,
+          "Pseudomonadota": 30500,
+          "Bacillota": 21000,
+          "Actinomycetota": 9500,
+          "Bacteroidota": 3500,
+          "Ascomycota": 1500
+        },
+        "C": {
+          "Mammalia": 60500,
+          "Gammaproteobacteria": 30500,
+          "Clostridia": 15500,
+          "Actinomycetes": 9500,
+          "Bacilli": 5500,
+          "Bacteroidia": 3500,
+          "Saccharomycetes": 1500
+        },
+        "O": {
+          "Primates": 60500,
+          "Enterobacterales": 30500,
+          "Eubacteriales": 15500,
+          "Propionibacteriales": 9500,
+          "Bacillales": 5500,
+          "Bacteroidales": 3500,
+          "Saccharomycetales": 1500
+        },
+        "F": {
+          "Hominidae": 60500,
+          "Enterobacteriaceae": 30500,
+          "Lachnospiraceae": 15500,
+          "Propionibacteriaceae": 9500,
+          "Staphylococcaceae": 5500,
+          "Bacteroidaceae": 3500,
+          "Saccharomycetaceae": 1500
+        },
+        "G": {
+          "Homo": 60500,
+          "Escherichia": 30500,
+          "Lachnoclostridium": 15500,
+          "Cutibacterium": 9500,
+          "Staphylococcus": 5500,
+          "Bacteroides": 3500,
+          "Saccharomyces": 1500
+        },
+        "S": {
+          "Homo sapiens": 60000,
+          "Escherichia coli <img src=x onerror=alert(1)>": 30000,
+          "[Clostridium] scindens": 15000,
+          "Cutibacterium acnes": 9000,
+          "Staphylococcus epidermidis": 5000,
+          "Bacteroides fragilis": 3000,
+          "Saccharomyces cerevisiae": 1000
+        }
+      },
+      "PRJ042_S03": {
+        "R": {
+          "root": 500000
+        },
+        "D": {
+          "Eukaryota": 400500,
+          "Bacteria": 71000
+        },
+        "K": {
+          "Metazoa": 400500
+        },
+        "P": {
+          "Chordata": 400500,
+          "Pseudomonadota": 50500,
+          "Actinomycetota": 20500
+        },
+        "C": {
+          "Mammalia": 400500,
+          "Gammaproteobacteria": 50500,
+          "Actinomycetes": 20500
+        },
+        "O": {
+          "Primates": 400500,
+          "Enterobacterales": 50500,
+          "Propionibacteriales": 20500
+        },
+        "F": {
+          "Hominidae": 400500,
+          "Enterobacteriaceae": 50500,
+          "Propionibacteriaceae": 20500
+        },
+        "G": {
+          "Homo": 400500,
+          "Escherichia": 50500,
+          "Cutibacterium": 20500
+        },
+        "S": {
+          "Homo sapiens": 400000,
+          "Escherichia coli": 50000,
+          "Cutibacterium acnes": 20000
+        }
+      },
+      "PRJ042_S04": {
+        "U": {
+          "unclassified": 650000
+        },
+        "R": {
+          "root": 350000
+        },
+        "D": {
+          "Eukaryota": 210500,
+          "Bacteria": 91000
+        },
+        "K": {
+          "Metazoa": 210500
+        },
+        "P": {
+          "Chordata": 210500,
+          "Pseudomonadota": 60500,
+          "Bacillota": 30500
+        },
+        "C": {
+          "Mammalia": 210500,
+          "Gammaproteobacteria": 60500,
+          "Bacilli": 30500
+        },
+        "O": {
+          "Primates": 210500,
+          "Enterobacterales": 60500,
+          "Bacillales": 30500
+        },
+        "F": {
+          "Hominidae": 210500,
+          "Enterobacteriaceae": 60500,
+          "Staphylococcaceae": 30500
+        },
+        "G": {
+          "Homo": 210500,
+          "Escherichia": 60500,
+          "Staphylococcus": 30500
+        },
+        "S": {
+          "Homo sapiens": 210000,
+          "Escherichia coli": 60000,
+          "Staphylococcus epidermidis": 30000
+        }
+      },
+      "PRJ042_S05": {
+        "U": {
+          "unclassified": 900000
+        },
+        "R": {
+          "root": 100000
+        },
+        "D": {
+          "Eukaryota": 70500,
+          "Bacteria": 21000
+        },
+        "K": {
+          "Metazoa": 70500
+        },
+        "P": {
+          "Chordata": 70500,
+          "Actinomycetota": 12500,
+          "Pseudomonadota": 8500
+        },
+        "C": {
+          "Mammalia": 70500,
+          "Actinomycetes": 12500,
+          "Gammaproteobacteria": 8500
+        },
+        "O": {
+          "Primates": 70500,
+          "Propionibacteriales": 12500,
+          "Enterobacterales": 8500
+        },
+        "F": {
+          "Hominidae": 70500,
+          "Propionibacteriaceae": 12500,
+          "Enterobacteriaceae": 8500
+        },
+        "G": {
+          "Homo": 70500,
+          "Cutibacterium": 12500,
+          "Escherichia": 8500
+        },
+        "S": {
+          "Homo sapiens": 70000,
+          "Cutibacterium acnes": 12000,
+          "Escherichia coli": 8000
+        }
+      },
+      "PRJ042_S08; DROP TABLE": {
+        "U": {
+          "unclassified": 700000
+        },
+        "R": {
+          "root": 300000
+        },
+        "D": {
+          "Eukaryota": 150500,
+          "Bacteria": 20500
+        },
+        "K": {
+          "Metazoa": 150500
+        },
+        "P": {
+          "Chordata": 150500,
+          "Pseudomonadota": 20500
+        },
+        "C": {
+          "Mammalia": 150500,
+          "Gammaproteobacteria": 20500
+        },
+        "O": {
+          "Primates": 150500,
+          "Enterobacterales": 20500
+        },
+        "F": {
+          "Hominidae": 150500,
+          "Enterobacteriaceae": 20500
+        },
+        "G": {
+          "Homo": 150500,
+          "Escherichia": 20500
+        },
+        "S": {
+          "Homo sapiens": 150000,
+          "Escherichia coli": 20000
+        }
+      }
+    }
+  }
+}

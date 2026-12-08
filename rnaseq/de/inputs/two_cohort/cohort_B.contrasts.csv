@@ -1,0 +1,2 @@
+contrast_id,variable,reference,target,formula,comparison
+drug_vs_vehicle,condition,vehicle,drug,,

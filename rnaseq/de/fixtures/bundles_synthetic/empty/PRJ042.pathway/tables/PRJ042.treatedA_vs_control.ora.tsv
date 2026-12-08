@@ -1,0 +1,7 @@
+contrast_id	db	direction	gs_name	n_overlap	n_query	set_size	n_universe	fold_enrichment	pvalue	padj	genes
+treatedA_vs_control	c2	down	WP_ELECTRON_TRANSPORT_CHAIN	1	3	10	27	0.9	0.29	0.5	TOYGENE7
+treatedA_vs_control	c2	up	PID_E2F_PATHWAY	2	4	10	27	1.35	0.24	0.43	TOYGENE2,TOYGENE4
+treatedA_vs_control	hallmark	all	HALLMARK_E2F_TARGETS	3	7	12	27	0.9643	0.14	0.29	TOYGENE1,TOYGENE2,TOYGENE3
+treatedA_vs_control	hallmark	down	HALLMARK_OXIDATIVE_PHOSPHORYLATION	2	3	11	27	1.6364	0.09	0.22	TOYGENE5,TOYGENE6
+treatedA_vs_control	hallmark	down	HALLMARK_FATTY_ACID_METABOLISM	2	3	10	27	1.8	0.19	0.36	TOYGENE6,TOYGENE7
+treatedA_vs_control	hallmark	up	HALLMARK_E2F_TARGETS	3	4	12	27	1.6875	0.04	0.15	TOYGENE1,TOYGENE2,TOYGENE3

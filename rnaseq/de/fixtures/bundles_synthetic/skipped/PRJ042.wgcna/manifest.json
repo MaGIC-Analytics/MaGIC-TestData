@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "module": "wgcna",
+  "analysis_id": "PRJ042",
+  "status": "skipped",
+  "status_reason": "too_few_samples",
+  "params": {
+    "min_samples": 12,
+    "top_var_genes": 5000,
+    "traits": null,
+    "network_type": "signed hybrid",
+    "min_module_size": 30,
+    "merge_cut_height": 0.25,
+    "rsquared_cut": 0.85
+  },
+  "artifacts": [],
+  "metrics": {
+    "n_samples": 6,
+    "n_genes": 30
+  },
+  "warnings": []
+}

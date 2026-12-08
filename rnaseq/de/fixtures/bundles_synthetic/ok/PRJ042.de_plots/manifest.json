@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0",
+  "module": "de_plots",
+  "analysis_id": "PRJ042",
+  "status": "ok",
+  "status_reason": null,
+  "params": {
+    "alpha": 0.05,
+    "lfc_threshold": 1.0,
+    "top_n": 20,
+    "color_by": "condition",
+    "n_requested_genes": 0
+  },
+  "artifacts": [
+    {
+      "id": "de_plots.pca.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.pca.png",
+      "section": "eda",
+      "kind": "pca",
+      "contrast_id": null,
+      "title": "PCA",
+      "caption": "First two principal components of the VST matrix, coloured by condition."
+    },
+    {
+      "id": "de_plots.pca.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.pca.pdf",
+      "section": "eda",
+      "kind": "pca",
+      "contrast_id": null,
+      "title": "PCA",
+      "caption": "First two principal components of the VST matrix, coloured by condition."
+    },
+    {
+      "id": "de_plots.sample_distance.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.sample_distance.png",
+      "section": "eda",
+      "kind": "sample_distance",
+      "contrast_id": null,
+      "title": "Sample distances",
+      "caption": "Euclidean distances between samples on the VST matrix."
+    },
+    {
+      "id": "de_plots.sample_distance.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.sample_distance.pdf",
+      "section": "eda",
+      "kind": "sample_distance",
+      "contrast_id": null,
+      "title": "Sample distances",
+      "caption": "Euclidean distances between samples on the VST matrix."
+    },
+    {
+      "id": "de_plots.volcano.treatedA_vs_control.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedA_vs_control.volcano.png",
+      "section": "contrast",
+      "kind": "volcano",
+      "contrast_id": "treatedA_vs_control",
+      "title": "Volcano plot",
+      "caption": "Unshrunk log2 fold change against -log10 padj for treatedA_vs_control."
+    },
+    {
+      "id": "de_plots.volcano.treatedA_vs_control.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedA_vs_control.volcano.pdf",
+      "section": "contrast",
+      "kind": "volcano",
+      "contrast_id": "treatedA_vs_control",
+      "title": "Volcano plot",
+      "caption": "Unshrunk log2 fold change against -log10 padj for treatedA_vs_control."
+    },
+    {
+      "id": "de_plots.top_deg_heatmap.treatedA_vs_control.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedA_vs_control.top_deg_heatmap.png",
+      "section": "contrast",
+      "kind": "top_deg_heatmap",
+      "contrast_id": "treatedA_vs_control",
+      "title": "Top DEGs",
+      "caption": "Row-scaled VST values of the top DEGs of treatedA_vs_control."
+    },
+    {
+      "id": "de_plots.top_deg_heatmap.treatedA_vs_control.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedA_vs_control.top_deg_heatmap.pdf",
+      "section": "contrast",
+      "kind": "top_deg_heatmap",
+      "contrast_id": "treatedA_vs_control",
+      "title": "Top DEGs",
+      "caption": "Row-scaled VST values of the top DEGs of treatedA_vs_control."
+    },
+    {
+      "id": "de_plots.gene_expression.treatedA_vs_control.top_p1.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedA_vs_control.gene_expression.top.p1.png",
+      "section": "contrast",
+      "kind": "gene_expression",
+      "contrast_id": "treatedA_vs_control",
+      "title": "Top DEG expression",
+      "caption": "Normalized counts of the top DEGs of treatedA_vs_control, page 1."
+    },
+    {
+      "id": "de_plots.gene_expression.treatedA_vs_control.top_p1.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedA_vs_control.gene_expression.top.p1.pdf",
+      "section": "contrast",
+      "kind": "gene_expression",
+      "contrast_id": "treatedA_vs_control",
+      "title": "Top DEG expression",
+      "caption": "Normalized counts of the top DEGs of treatedA_vs_control, page 1."
+    },
+    {
+      "id": "de_plots.volcano.treatedB_vs_control.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedB_vs_control.volcano.png",
+      "section": "contrast",
+      "kind": "volcano",
+      "contrast_id": "treatedB_vs_control",
+      "title": "Volcano plot",
+      "caption": "Unshrunk log2 fold change against -log10 padj for treatedB_vs_control."
+    },
+    {
+      "id": "de_plots.volcano.treatedB_vs_control.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedB_vs_control.volcano.pdf",
+      "section": "contrast",
+      "kind": "volcano",
+      "contrast_id": "treatedB_vs_control",
+      "title": "Volcano plot",
+      "caption": "Unshrunk log2 fold change against -log10 padj for treatedB_vs_control."
+    },
+    {
+      "id": "de_plots.top_deg_heatmap.treatedB_vs_control.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedB_vs_control.top_deg_heatmap.png",
+      "section": "contrast",
+      "kind": "top_deg_heatmap",
+      "contrast_id": "treatedB_vs_control",
+      "title": "Top DEGs",
+      "caption": "Row-scaled VST values of the top DEGs of treatedB_vs_control."
+    },
+    {
+      "id": "de_plots.top_deg_heatmap.treatedB_vs_control.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedB_vs_control.top_deg_heatmap.pdf",
+      "section": "contrast",
+      "kind": "top_deg_heatmap",
+      "contrast_id": "treatedB_vs_control",
+      "title": "Top DEGs",
+      "caption": "Row-scaled VST values of the top DEGs of treatedB_vs_control."
+    },
+    {
+      "id": "de_plots.gene_expression.treatedB_vs_control.top_p1.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.treatedB_vs_control.gene_expression.top.p1.png",
+      "section": "contrast",
+      "kind": "gene_expression",
+      "contrast_id": "treatedB_vs_control",
+      "title": "Top DEG expression",
+      "caption": "Normalized counts of the top DEGs of treatedB_vs_control, page 1."
+    },
+    {
+      "id": "de_plots.gene_expression.treatedB_vs_control.top_p1.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.treatedB_vs_control.gene_expression.top.p1.pdf",
+      "section": "contrast",
+      "kind": "gene_expression",
+      "contrast_id": "treatedB_vs_control",
+      "title": "Top DEG expression",
+      "caption": "Normalized counts of the top DEGs of treatedB_vs_control, page 1."
+    },
+    {
+      "id": "de_plots.venn.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.venn.png",
+      "section": "multi_contrast",
+      "kind": "venn",
+      "contrast_id": null,
+      "title": "DEG overlap (Venn)",
+      "caption": "Overlap of the DEG sets of all contrasts."
+    },
+    {
+      "id": "de_plots.venn.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.venn.pdf",
+      "section": "multi_contrast",
+      "kind": "venn",
+      "contrast_id": null,
+      "title": "DEG overlap (Venn)",
+      "caption": "Overlap of the DEG sets of all contrasts."
+    },
+    {
+      "id": "de_plots.upset.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.upset.png",
+      "section": "multi_contrast",
+      "kind": "upset",
+      "contrast_id": null,
+      "title": "DEG overlap (UpSet)",
+      "caption": "Intersections of the DEG sets of all contrasts."
+    },
+    {
+      "id": "de_plots.upset.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.upset.pdf",
+      "section": "multi_contrast",
+      "kind": "upset",
+      "contrast_id": null,
+      "title": "DEG overlap (UpSet)",
+      "caption": "Intersections of the DEG sets of all contrasts."
+    }
+  ],
+  "metrics": {
+    "n_samples": 6,
+    "n_genes": 30
+  },
+  "warnings": []
+}

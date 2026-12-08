@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "module": "de_plots",
+  "analysis_id": "PRJ042",
+  "status": "ok",
+  "status_reason": null,
+  "params": {
+    "alpha": 0.05,
+    "lfc_threshold": 1.0,
+    "top_n": 20,
+    "color_by": "condition",
+    "n_requested_genes": 0
+  },
+  "artifacts": [
+    {
+      "id": "de_plots.pca.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.pca.png",
+      "section": "eda",
+      "kind": "pca",
+      "contrast_id": null,
+      "title": "PCA",
+      "caption": "First two principal components of the VST matrix, coloured by condition."
+    },
+    {
+      "id": "de_plots.pca.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.pca.pdf",
+      "section": "eda",
+      "kind": "pca",
+      "contrast_id": null,
+      "title": "PCA",
+      "caption": "First two principal components of the VST matrix, coloured by condition."
+    },
+    {
+      "id": "de_plots.sample_distance.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.sample_distance.png",
+      "section": "eda",
+      "kind": "sample_distance",
+      "contrast_id": null,
+      "title": "Sample distances",
+      "caption": "Euclidean distances between samples on the VST matrix."
+    },
+    {
+      "id": "de_plots.sample_distance.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.sample_distance.pdf",
+      "section": "eda",
+      "kind": "sample_distance",
+      "contrast_id": null,
+      "title": "Sample distances",
+      "caption": "Euclidean distances between samples on the VST matrix."
+    }
+  ],
+  "metrics": {
+    "n_samples": 4,
+    "n_genes": 30
+  },
+  "warnings": []
+}

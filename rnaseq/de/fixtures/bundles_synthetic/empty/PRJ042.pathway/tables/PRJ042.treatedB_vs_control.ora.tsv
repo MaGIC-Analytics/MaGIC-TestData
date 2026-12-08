@@ -1,0 +1,5 @@
+contrast_id	db	direction	gs_name	n_overlap	n_query	set_size	n_universe	fold_enrichment	pvalue	padj	genes
+treatedB_vs_control	c2	all	WP_CELL_CYCLE	2	6	13	27	0.6923	0.19	0.36	TOYGENE8,TOYGENE10
+treatedB_vs_control	c2	up	WP_CELL_CYCLE	2	4	13	27	1.0385	0.14	0.29	TOYGENE8,TOYGENE10
+treatedB_vs_control	hallmark	down	HALLMARK_ADIPOGENESIS	1	2	10	27	1.35	0.09	0.22	TOYGENE11
+treatedB_vs_control	hallmark	up	HALLMARK_G2M_CHECKPOINT	2	4	12	27	1.125	0.04	0.15	TOYGENE8,TOYGENE9

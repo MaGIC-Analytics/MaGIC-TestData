@@ -1,1 +1,24 @@
 # MaGIC-TestData
+
+Small test fixtures and samplesheet manifests for the MAGIC Nextflow modules and pipelines.
+
+Rules (see also `CLAUDE.md`):
+
+- Public or synthetic data only, with opaque sample IDs (`PRJ042_S01`). No internal or
+  client-derived samples, even subsampled.
+- No file over 10 MB. Full-size validation data stays outside git and is referenced only by
+  manifests (`manifests/hpc_full/`).
+- Prefer upstream fixtures (`nf-core/test-datasets`) and read them by URL; add a file here only
+  when upstream has nothing suitable.
+- Every fixture documents its public accession (or "synthetic") and its exact derivation.
+
+Consumers read this repository through one variable, `MAGIC_TESTDATA_BASE`: the absolute path of
+a local checkout, with no trailing slash. The `nfx` wrapper sets it to the sibling checkout in
+the workspace; CI checks this repository out beside the code and sets it to that path.
+
+## Index
+
+| Path | Used by | Documentation |
+|---|---|---|
+| `rnaseq/de/` | `magic-modules` tests of the downstream modules (`TXIMPORT`, `DESEQ2`, `DE_PLOTS`, `PATHWAY`, `GSVA`, `WGCNA`, `STRING_PPI`, `QUARTO_REPORT`, `SUMMARY_JSON`) and the `DIFFERENTIAL_ANALYSIS` subworkflow | [`rnaseq/de/README.md`](rnaseq/de/README.md) |
+| `rnaseq/pipeline/` | `magic-rnaseq` pipeline tests (samplesheets, metadata, contrasts, toy references) | [`rnaseq/pipeline/README.md`](rnaseq/pipeline/README.md) |

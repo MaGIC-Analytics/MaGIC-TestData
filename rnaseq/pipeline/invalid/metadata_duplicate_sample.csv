@@ -1,0 +1,7 @@
+sample,condition,batch,layout
+PRJ001_S01,WT,b1,paired
+PRJ001_S02,WT,b2,paired
+PRJ001_S03,RAP1_UNINDUCED,b1,single
+PRJ001_S04,RAP1_UNINDUCED,b2,single
+PRJ001_S05,RAP1_IAA_30M,b1,paired
+PRJ001_S05,RAP1_IAA_30M,b1,paired

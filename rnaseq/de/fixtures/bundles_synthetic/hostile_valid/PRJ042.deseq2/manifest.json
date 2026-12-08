@@ -1,0 +1,392 @@
+{
+  "schema_version": "1.0",
+  "module": "deseq2",
+  "analysis_id": "PRJ042",
+  "status": "ok",
+  "status_reason": null,
+  "params": {
+    "alpha": 0.05,
+    "lfc_threshold": 1.0,
+    "shrink": "ashr",
+    "batch_col": null,
+    "min_count": 10,
+    "min_samples": 2,
+    "min_replicates": 2,
+    "allow_missing_samples": false,
+    "input_type": "counts"
+  },
+  "artifacts": [
+    {
+      "id": "deseq2.de_table.treatedA_vs_control",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.treatedA_vs_control.deseq2.results.tsv",
+      "section": "contrast",
+      "kind": "de_table",
+      "contrast_id": "treatedA_vs_control",
+      "title": "Differential expression: treatedA_vs_control",
+      "caption": "DESeq2 Wald test, treatedA against control; log2FoldChange_shrunk by ashr. 4 up, 3 down at padj < 0.05 and |log2FC| >= 1."
+    },
+    {
+      "id": "deseq2.de_table.treatedB_vs_control",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.treatedB_vs_control.deseq2.results.tsv",
+      "section": "contrast",
+      "kind": "de_table",
+      "contrast_id": "treatedB_vs_control",
+      "title": "Differential expression: treatedB_vs_control",
+      "caption": "DESeq2 Wald test, treatedB against control; log2FoldChange_shrunk by ashr. 4 up, 2 down at padj < 0.05 and |log2FC| >= 1."
+    },
+    {
+      "id": "deseq2.normalized_counts",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.normalized_counts.tsv",
+      "section": "eda",
+      "kind": "normalized_counts",
+      "contrast_id": null,
+      "title": "Normalized counts",
+      "caption": "Counts divided by DESeq2 size factors."
+    },
+    {
+      "id": "deseq2.vst",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.vst.tsv",
+      "section": "eda",
+      "kind": "vst",
+      "contrast_id": null,
+      "title": "Variance-stabilised expression",
+      "caption": "varianceStabilizingTransformation (fewer than 1000 genes), blind = FALSE."
+    },
+    {
+      "id": "deseq2.sample_metadata",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.sample_metadata.tsv",
+      "section": "eda",
+      "kind": "sample_metadata",
+      "contrast_id": null,
+      "title": "Sample metadata",
+      "caption": "Metadata rows used, in matrix column order."
+    },
+    {
+      "id": "deseq2.size_factors",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.size_factors.tsv",
+      "section": "eda",
+      "kind": "size_factors",
+      "contrast_id": null,
+      "title": "Size factors",
+      "caption": "DESeq2 median-of-ratios size factors."
+    },
+    {
+      "id": "deseq2.contrasts_resolved",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.contrasts.resolved.tsv",
+      "section": "multi_contrast",
+      "kind": "contrasts_resolved",
+      "contrast_id": null,
+      "title": "Resolved contrasts",
+      "caption": "One row per input contrast row, in input order."
+    },
+    {
+      "id": "deseq2.de_summary",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.de_summary.tsv",
+      "section": "multi_contrast",
+      "kind": "de_summary",
+      "contrast_id": null,
+      "title": "DE summary",
+      "caption": "Tested contrasts only."
+    }
+  ],
+  "metrics": {
+    "n_samples": 6,
+    "n_genes": 30,
+    "contrasts": [
+      {
+        "contrast_id": "treatedA_vs_control",
+        "n_tested": 30,
+        "n_up": 4,
+        "n_down": 3,
+        "alpha": 0.05,
+        "lfc_threshold": 1.0
+      },
+      {
+        "contrast_id": "treatedB_vs_control",
+        "n_tested": 30,
+        "n_up": 4,
+        "n_down": 2,
+        "alpha": 0.05,
+        "lfc_threshold": 1.0
+      }
+    ],
+    "replicate_correlation": [
+      {
+        "group": "ctrl <b>grp</b>",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g02",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g03",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g04",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g05",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g06",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g07",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g08",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g09",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g10",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g11",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g12",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g13",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g14",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g15",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g16",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g17",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g18",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g19",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g20",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g21",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g22",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g23",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g24",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g25",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g26",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g27",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g28",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g29",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g30",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g31",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g32",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g33",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g34",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g35",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g36",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g37",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g38",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g39",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g40",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g41",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g42",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g43",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g44",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g45",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g46",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g47",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g48",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g49",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g50",
+        "n": 2,
+        "min_spearman": 0.95
+      },
+      {
+        "group": "g51",
+        "n": 2,
+        "min_spearman": 0.95
+      }
+    ]
+  },
+  "warnings": [
+    "low_replication:treatedA_vs_control",
+    "low_replication:treatedB_vs_control",
+    "vst_small_matrix_fallback"
+  ]
+}

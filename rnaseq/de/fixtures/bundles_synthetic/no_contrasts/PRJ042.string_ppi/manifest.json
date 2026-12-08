@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "module": "string_ppi",
+  "analysis_id": "PRJ042",
+  "status": "skipped",
+  "status_reason": "no_contrasts",
+  "params": {
+    "species": "human",
+    "score": 700,
+    "top_n": 100,
+    "alpha": 0.05,
+    "lfc_threshold": 1.0,
+    "string_source": "bundled",
+    "string_version": "12.0"
+  },
+  "artifacts": [],
+  "metrics": {
+    "mapped_fraction": null
+  },
+  "warnings": []
+}

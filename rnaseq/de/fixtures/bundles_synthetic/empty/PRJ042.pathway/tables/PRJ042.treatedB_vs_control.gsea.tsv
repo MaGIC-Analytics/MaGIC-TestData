@@ -1,0 +1,5 @@
+contrast_id	db	gs_name	size	es	nes	pvalue	padj	direction	leading_edge
+treatedB_vs_control	c2	WP_CELL_CYCLE	13	0.26	0.74	0.11	0.28	up	TOYGENE8,TOYGENE10
+treatedB_vs_control	c2	FISCHER_DREAM_TARGETS	14	0.07	0.2	0.15	0.36	up	TOYGENE1
+treatedB_vs_control	hallmark	HALLMARK_G2M_CHECKPOINT	12	0.31	0.85	0.03	0.12	up	TOYGENE8,TOYGENE9,TOYGENE10
+treatedB_vs_control	hallmark	HALLMARK_HYPOXIA	10	0.08	0.24	0.07	0.2	up	TOYGENE20

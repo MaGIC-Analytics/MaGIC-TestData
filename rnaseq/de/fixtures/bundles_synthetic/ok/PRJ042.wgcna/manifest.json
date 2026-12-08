@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "module": "wgcna",
+  "analysis_id": "PRJ042",
+  "status": "ok",
+  "status_reason": null,
+  "params": {
+    "min_samples": 6,
+    "top_var_genes": 5000,
+    "traits": null,
+    "network_type": "signed hybrid",
+    "min_module_size": 30,
+    "merge_cut_height": 0.25,
+    "rsquared_cut": 0.85
+  },
+  "artifacts": [
+    {
+      "id": "wgcna.soft_threshold_table",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.wgcna_soft_threshold.tsv",
+      "section": "wgcna",
+      "kind": "soft_threshold_table",
+      "contrast_id": null,
+      "title": "Soft-threshold fit",
+      "caption": "Signed scale-free topology fit per power."
+    },
+    {
+      "id": "wgcna.module_eigengene_table",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.wgcna_module_eigengenes.tsv",
+      "section": "wgcna",
+      "kind": "module_eigengene_table",
+      "contrast_id": null,
+      "title": "Module eigengenes",
+      "caption": "First principal component of each module."
+    },
+    {
+      "id": "wgcna.module_membership_table",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.wgcna_module_membership.tsv",
+      "section": "wgcna",
+      "kind": "module_membership_table",
+      "contrast_id": null,
+      "title": "Module membership",
+      "caption": "kME of every gene used; grey means unassigned."
+    },
+    {
+      "id": "wgcna.module_trait_table",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.wgcna_module_trait.tsv",
+      "section": "wgcna",
+      "kind": "module_trait_table",
+      "contrast_id": null,
+      "title": "Module-trait correlation",
+      "caption": "Pearson correlation of eigengenes with 0/1 trait indicators."
+    },
+    {
+      "id": "wgcna.wgcna_summary_table",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.wgcna_summary.tsv",
+      "section": "wgcna",
+      "kind": "wgcna_summary_table",
+      "contrast_id": null,
+      "title": "WGCNA summary",
+      "caption": "Network construction summary."
+    },
+    {
+      "id": "wgcna.soft_threshold.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.wgcna_soft_threshold.png",
+      "section": "wgcna",
+      "kind": "soft_threshold",
+      "contrast_id": null,
+      "title": "Soft threshold",
+      "caption": "Scale-free fit and mean connectivity per power; the chosen power is marked."
+    },
+    {
+      "id": "wgcna.soft_threshold.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.wgcna_soft_threshold.pdf",
+      "section": "wgcna",
+      "kind": "soft_threshold",
+      "contrast_id": null,
+      "title": "Soft threshold",
+      "caption": "Scale-free fit and mean connectivity per power; the chosen power is marked."
+    },
+    {
+      "id": "wgcna.module_trait_heatmap.png",
+      "type": "plot",
+      "format": "png",
+      "path": "plots/PRJ042.wgcna_module_trait.png",
+      "section": "wgcna",
+      "kind": "module_trait_heatmap",
+      "contrast_id": null,
+      "title": "Module-trait heatmap",
+      "caption": "Correlation and p-value of each module eigengene with each trait."
+    },
+    {
+      "id": "wgcna.module_trait_heatmap.pdf",
+      "type": "plot",
+      "format": "pdf",
+      "path": "plots/PRJ042.wgcna_module_trait.pdf",
+      "section": "wgcna",
+      "kind": "module_trait_heatmap",
+      "contrast_id": null,
+      "title": "Module-trait heatmap",
+      "caption": "Correlation and p-value of each module eigengene with each trait."
+    }
+  ],
+  "metrics": {
+    "n_samples": 6,
+    "n_genes": 30
+  },
+  "warnings": [
+    "soft_threshold_fallback:9"
+  ]
+}

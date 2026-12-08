@@ -1,0 +1,6 @@
+contrast_id	db	gs_name	size	es	nes	pvalue	padj	direction	leading_edge
+treatedA_vs_control	c2	FISCHER_DREAM_TARGETS	14	0.28	0.76	0.15	0.36	up	TOYGENE1,TOYGENE4
+treatedA_vs_control	c2	WP_ELECTRON_TRANSPORT_CHAIN	10	-0.16	-0.41	0.19	0.44	down	TOYGENE7
+treatedA_vs_control	hallmark	HALLMARK_E2F_TARGETS	12	0.32	0.92	0.03	0.12	up	TOYGENE1,TOYGENE2,TOYGENE3
+treatedA_vs_control	hallmark	HALLMARK_OXIDATIVE_PHOSPHORYLATION	11	-0.3	-0.82	0.07	0.2	down	TOYGENE5,TOYGENE6
+treatedA_vs_control	hallmark	HALLMARK_HYPOXIA	10	0.13	0.35	0.11	0.28	up	TOYGENE20

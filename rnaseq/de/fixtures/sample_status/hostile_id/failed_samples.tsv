@@ -1,0 +1,3 @@
+sample	stage	reason
+PRJ042_S07	trimming	no_reads
+PRJ042_S08; DROP TABLE	filtering	no_reads

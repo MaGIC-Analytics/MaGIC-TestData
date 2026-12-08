@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "module": "pathway",
+  "analysis_id": "PRJ042",
+  "status": "empty",
+  "status_reason": "no_enriched_sets",
+  "params": {
+    "species": "human",
+    "dbs": "hallmark,c2",
+    "rank": "stat",
+    "alpha": 0.05,
+    "lfc_threshold": 1.0,
+    "min_size": 10,
+    "max_size": 500,
+    "top_n": 20,
+    "gmt_id_type": "symbol",
+    "geneset_source": "bundled",
+    "msigdb_release": "2026.1.Hs"
+  },
+  "artifacts": [
+    {
+      "id": "pathway.gsea_table.treatedA_vs_control",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.treatedA_vs_control.gsea.tsv",
+      "section": "pathway",
+      "kind": "gsea_table",
+      "contrast_id": "treatedA_vs_control",
+      "title": "GSEA results",
+      "caption": "fgsea on the Wald statistic."
+    },
+    {
+      "id": "pathway.ora_table.treatedA_vs_control",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.treatedA_vs_control.ora.tsv",
+      "section": "pathway",
+      "kind": "ora_table",
+      "contrast_id": "treatedA_vs_control",
+      "title": "ORA results",
+      "caption": "clusterProfiler::enricher on up, down and all DEGs; the background is limited to universe genes found in at least one set."
+    },
+    {
+      "id": "pathway.gsea_table.treatedB_vs_control",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.treatedB_vs_control.gsea.tsv",
+      "section": "pathway",
+      "kind": "gsea_table",
+      "contrast_id": "treatedB_vs_control",
+      "title": "GSEA results",
+      "caption": "fgsea on the Wald statistic."
+    },
+    {
+      "id": "pathway.ora_table.treatedB_vs_control",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.treatedB_vs_control.ora.tsv",
+      "section": "pathway",
+      "kind": "ora_table",
+      "contrast_id": "treatedB_vs_control",
+      "title": "ORA results",
+      "caption": "clusterProfiler::enricher on up, down and all DEGs; the background is limited to universe genes found in at least one set."
+    }
+  ],
+  "metrics": {
+    "mapped_fraction": 0.9,
+    "contrasts": [
+      {
+        "contrast_id": "treatedA_vs_control",
+        "top_pathways": []
+      },
+      {
+        "contrast_id": "treatedB_vs_control",
+        "top_pathways": []
+      }
+    ]
+  },
+  "warnings": []
+}
