@@ -237,13 +237,15 @@ section `eda`, kind `samples_removed`, `contrast_id` null (PLAN.md 14.11 item 2)
 
 At the PLAN.md 14.10 item 4 defaults (replicate Spearman pass 0.9, warn 0.8); the summary's
 `min_spearman` is the lowest non-null group value (PLAN.md 14.11 item 14). A `deseq2` bundle
-with status `ok` or `empty` maps to `de.status` `ok` (PLAN.md 14.9 item 7).
+with status `ok` maps to `de.status` `ok`; with status `empty` it maps to `de.status` `empty` with
+`de.status_reason` set to the bundle's `status_reason` (PLAN.md 14.13 item 8, which replaces the
+earlier "empty maps to ok" rule).
 
 | Set | `de.status` | `de.replicate_correlation` | `de.skipped_contrasts` (from `contrast_skipped_*`) | `de.warnings` | Report warning box names (from `samples_removed.tsv`) |
 |---|---|---|---|---|---|
 | `ok/` | `ok` | `min_spearman` 0.91, `flag` `pass` | none | `low_replication:treatedA_vs_control`, `low_replication:treatedB_vs_control`, `vst_small_matrix_fallback` | none |
 | `de_warnings/` | `ok` | 0.88, `warn` | `treatedB_vs_control` | the six codes above, in that order | `PRJ042_S07` |
-| `no_contrasts/` | `ok` (status `empty` still maps to `ok`) | 0.72, `fail` | `treatedA_vs_control`, `treatedB_vs_control` | the four codes above, in that order | `PRJ042_S04`, `PRJ042_S06` |
+| `no_contrasts/` | `empty`, `status_reason` `no_contrasts_testable` | 0.72, `fail` | `treatedA_vs_control`, `treatedB_vs_control` | the four codes above, in that order | `PRJ042_S04`, `PRJ042_S06` |
 
 ### hostile_valid/ and hostile_invalid/
 

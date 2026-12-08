@@ -1,0 +1,4 @@
+contrast_id	variable	reference	target	formula	comparison	resolved_formula	resolved_as	shrinkage_used	note
+hND6_vs_mCherry	condition	mCherry	hND6	NA	NA	~batch + condition	contrast	ashr	NA
+hND6_vs_mCherry_unadjusted	condition	mCherry	hND6	~ condition	NA	~condition	contrast	ashr	NA
+batch_effect	batch	b1	b2	~ batch + condition	NA	~batch + condition	contrast	ashr	NA

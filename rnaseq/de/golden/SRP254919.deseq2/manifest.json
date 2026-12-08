@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "module": "deseq2",
+  "analysis_id": "SRP254919",
+  "status": "ok",
+  "status_reason": null,
+  "params": {
+    "alpha": 0.05,
+    "lfc_threshold": 1,
+    "shrink": "ashr",
+    "batch_col": "batch",
+    "min_count": 10,
+    "min_samples": 3,
+    "min_replicates": 2,
+    "allow_missing_samples": false,
+    "input_type": "counts"
+  },
+  "artifacts": [
+    {
+      "id": "deseq2.de_table.hND6_vs_mCherry",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/SRP254919.hND6_vs_mCherry.deseq2.results.tsv",
+      "section": "contrast",
+      "kind": "de_table",
+      "contrast_id": "hND6_vs_mCherry",
+      "title": "Differential expression: hND6_vs_mCherry",
+      "caption": "DESeq2 Wald test, hND6 against mCherry (condition), design ~batch + condition; log2FoldChange_shrunk by ashr. 4 up, 0 down at padj < 0.05 and |log2FC| >= 1."
+    },
+    {
+      "id": "deseq2.de_table.hND6_vs_mCherry_unadjusted",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/SRP254919.hND6_vs_mCherry_unadjusted.deseq2.results.tsv",
+      "section": "contrast",
+      "kind": "de_table",
+      "contrast_id": "hND6_vs_mCherry_unadjusted",
+      "title": "Differential expression: hND6_vs_mCherry_unadjusted",
+      "caption": "DESeq2 Wald test, hND6 against mCherry (condition), design ~condition; log2FoldChange_shrunk by ashr. 4 up, 0 down at padj < 0.05 and |log2FC| >= 1."
+    },
+    {
+      "id": "deseq2.de_table.batch_effect",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/SRP254919.batch_effect.deseq2.results.tsv",
+      "section": "contrast",
+      "kind": "de_table",
+      "contrast_id": "batch_effect",
+      "title": "Differential expression: batch_effect",
+      "caption": "DESeq2 Wald test, b2 against b1 (batch), design ~batch + condition; log2FoldChange_shrunk by ashr. 0 up, 1 down at padj < 0.05 and |log2FC| >= 1."
+    },
+    {
+      "id": "deseq2.normalized_counts",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/SRP254919.normalized_counts.tsv",
+      "section": "eda",
+      "kind": "normalized_counts",
+      "contrast_id": null,
+      "title": "Normalized counts",
+      "caption": "Counts divided by DESeq2 size factors; genes passing the filter."
+    },
+    {
+      "id": "deseq2.vst",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/SRP254919.vst.tsv",
+      "section": "eda",
+      "kind": "vst",
+      "contrast_id": null,
+      "title": "Variance-stabilised expression",
+      "caption": "varianceStabilizingTransformation (fewer than 1000 genes with mean normalized count above 5), blind = FALSE, design ~batch + condition."
+    },
+    {
+      "id": "deseq2.vst_batch_corrected",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/SRP254919.vst_batch_corrected.tsv",
+      "section": "eda",
+      "kind": "vst_batch_corrected",
+      "contrast_id": null,
+      "title": "Batch-corrected VST",
+      "caption": "limma::removeBatchEffect on the vst table, batch = batch, protected design ~condition. For exploration and plots only; never used for testing."
+    },
+    {
+      "id": "deseq2.sample_metadata",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/SRP254919.sample_metadata.tsv",
+      "section": "eda",
+      "kind": "sample_metadata",
+      "contrast_id": null,
+      "title": "Sample metadata",
+      "caption": "Metadata rows used, in matrix column order."
+    },
+    {
+      "id": "deseq2.size_factors",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/SRP254919.size_factors.tsv",
+      "section": "eda",
+      "kind": "size_factors",
+      "contrast_id": null,
+      "title": "Size factors",
+      "caption": "DESeq2 median-of-ratios size factors."
+    },
+    {
+      "id": "deseq2.dds",
+      "type": "data",
+      "format": "rds",
+      "path": "SRP254919.dds.rds",
+      "section": "eda",
+      "kind": "dds",
+      "contrast_id": null,
+      "title": "DESeq2 object",
+      "caption": "DESeqDataSet of the primary fit, design ~batch + condition."
+    },
+    {
+      "id": "deseq2.contrasts_resolved",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/SRP254919.contrasts.resolved.tsv",
+      "section": "multi_contrast",
+      "kind": "contrasts_resolved",
+      "contrast_id": null,
+      "title": "Resolved contrasts",
+      "caption": "One row per input contrast row, in input order."
+    },
+    {
+      "id": "deseq2.de_summary",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/SRP254919.de_summary.tsv",
+      "section": "multi_contrast",
+      "kind": "de_summary",
+      "contrast_id": null,
+      "title": "DE summary",
+      "caption": "Tested contrasts only."
+    }
+  ],
+  "metrics": {
+    "n_samples": 6,
+    "n_genes": 1000,
+    "contrasts": [
+      {
+        "contrast_id": "hND6_vs_mCherry",
+        "n_tested": 691,
+        "n_up": 4,
+        "n_down": 0,
+        "alpha": 0.05,
+        "lfc_threshold": 1
+      },
+      {
+        "contrast_id": "hND6_vs_mCherry_unadjusted",
+        "n_tested": 691,
+        "n_up": 4,
+        "n_down": 0,
+        "alpha": 0.05,
+        "lfc_threshold": 1
+      },
+      {
+        "contrast_id": "batch_effect",
+        "n_tested": 691,
+        "n_up": 0,
+        "n_down": 1,
+        "alpha": 0.05,
+        "lfc_threshold": 1
+      }
+    ],
+    "replicate_correlation": [
+      {
+        "group": "hND6",
+        "n": 3,
+        "min_spearman": 0.704045875375741
+      },
+      {
+        "group": "mCherry",
+        "n": 3,
+        "min_spearman": 0.66005598164592
+      }
+    ]
+  },
+  "warnings": ["vst_small_matrix_fallback"]
+}

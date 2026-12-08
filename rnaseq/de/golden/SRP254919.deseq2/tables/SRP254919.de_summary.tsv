@@ -1,0 +1,4 @@
+contrast_id	n_tested	n_up	n_down	alpha	lfc_threshold
+hND6_vs_mCherry	691	4	0	0.05	1
+hND6_vs_mCherry_unadjusted	691	4	0	0.05	1
+batch_effect	691	0	1	0.05	1

@@ -1,0 +1,4 @@
+contrast_id,variable,reference,target,formula,comparison
+hND6_vs_mCherry,condition,mCherry,hND6,,
+hND6_vs_mCherry_unadjusted,condition,mCherry,hND6,~ condition,
+batch_effect,batch,b1,b2,~ batch + condition,
