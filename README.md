@@ -20,5 +20,5 @@ the workspace; CI checks this repository out beside the code and sets it to that
 
 | Path | Used by | Documentation |
 |---|---|---|
-| `rnaseq/de/` | `magic-modules` tests of the downstream modules (`TXIMPORT`, `DESEQ2`, `DE_PLOTS`, `PATHWAY`, `GSVA`, `WGCNA`, `STRING_PPI`, `QUARTO_REPORT`, `SUMMARY_JSON`) and the `DIFFERENTIAL_ANALYSIS` subworkflow | [`rnaseq/de/README.md`](rnaseq/de/README.md) |
+| `rnaseq/de/` | `magic-modules` tests of the downstream modules (`TXIMPORT`, `DESEQ2`, `DE_PLOTS`, `PATHWAY`, `GSVA`, `WGCNA`, `STRING_PPI`, `QUARTO_REPORT`) and the `DIFFERENTIAL_ANALYSIS` subworkflow; the MultiQC and sample-status fixtures also serve the `magic-rnaseq` local module `SUMMARY_JSON` (`modules/local/summary_json`) | [`rnaseq/de/README.md`](rnaseq/de/README.md) |
 | `rnaseq/pipeline/` | `magic-rnaseq` pipeline tests (samplesheets, metadata, contrasts, toy references) | [`rnaseq/pipeline/README.md`](rnaseq/pipeline/README.md) |

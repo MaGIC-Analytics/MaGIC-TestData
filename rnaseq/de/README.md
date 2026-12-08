@@ -2,7 +2,9 @@
 
 Inputs, synthetic bundles, synthetic MultiQC data and sample-status files for the
 `magic-modules` tests of `TXIMPORT`, `DESEQ2`, `DE_PLOTS`, `PATHWAY`, `GSVA`, `WGCNA`,
-`STRING_PPI`, `QUARTO_REPORT`, `SUMMARY_JSON` and the `DIFFERENTIAL_ANALYSIS` subworkflow
+`STRING_PPI`, `QUARTO_REPORT` and the `DIFFERENTIAL_ANALYSIS` subworkflow, and for the tests of
+`SUMMARY_JSON`, which is a local module of `magic-rnaseq` (`modules/local/summary_json`, schema
+`assets/summary.schema.json`; PLAN.md 14.14 item 1)
 (magic-rnaseq v1.0 build, PLAN.md sections 6, 9 and 14). Tests read them through
 `params.magic_testdata_base` (`MAGIC_TESTDATA_BASE`), e.g.
 `params.magic_testdata_base + '/rnaseq/de/inputs/SRP254919.metadata.csv'`. How tests use them:
@@ -199,7 +201,15 @@ error). Examples: the six bundles of `ok/`; `ok/PRJ042.deseq2` + `skipped/PRJ042
 | `PRJ042.string_ppi` | node and edge tables and network figure for `treatedA_vs_control`; for `treatedB_vs_control` (summary status `no_edges`: three mapped DEGs, no edge at score 700) a node table (`TOYGENE1`, `TOYGENE8`, `TOYGENE11`, degree 0) and a header-only edge table, no network figure; summary table; node values, DEG counts and the summary are derived from the `ok/PRJ042.deseq2` tables and one gene-level mapping; `mapped_fraction` 0.5 (6 mapped of 12 distinct selected DEGs pooled over both contrasts, PLAN.md 14.8 item 1 and the task 06 brief); `params` `species` `human`, `score` 700, `string_source` `bundled`, `string_version` `12.0` |
 
 `msigdb_release` (`2026.1.Hs`) and `string_version` (`12.0`) are synthetic stand-ins for the
-strings the real modules read from the `magic-r-enrich` image. The `replicate_correlation`
+strings the real modules read from the `magic-r-enrich` image.
+
+Every synthetic pathway bundle (`ok/`, `empty/`, `no_contrasts/`, `hostile_valid/`,
+`hostile_invalid/`) records `"ora_min_degs": 0` in `params`, after `top_n` as `PATHWAY` writes it.
+The real module's default is 25 (PLAN.md 14.14 item 2): an ORA list is tested only when its
+`n_query` reaches the minimum, and a skipped list gets an `ora_skipped_few_degs` warning. The
+synthetic ORA lists have 1 to 7 genes, so the bundles are stated at 0, the setting under which the
+module tests every list and writes no skip warning; this keeps the tables and warnings as they
+are. The `replicate_correlation`
 values are fixed numbers, not computed from the synthetic tables.
 
 ### de_warnings/ and no_contrasts/

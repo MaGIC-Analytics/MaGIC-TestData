@@ -548,7 +548,10 @@ def de_plots_bundle(files, set_name, n_samples, contrasts):
 def pathway_params():
     return collections.OrderedDict([
         ("species", "human"), ("dbs", "hallmark,c2"), ("rank", "stat"), ("alpha", ALPHA), ("lfc_threshold", LFC),
-        ("min_size", 10), ("max_size", 500), ("top_n", 20), ("gmt_id_type", "symbol"),
+        ("min_size", 10), ("max_size", 500), ("top_n", 20),
+        # ora_min_degs 0: the synthetic ORA lists are smaller than the module's default 25
+        # (PLAN.md 14.14 item 2); at 0 every list is tested and no ora_skipped_few_degs warning is due
+        ("ora_min_degs", 0), ("gmt_id_type", "symbol"),
         ("geneset_source", "bundled"), ("msigdb_release", MSIGDB_RELEASE)])
 
 

@@ -13,6 +13,7 @@
     "min_size": 10,
     "max_size": 500,
     "top_n": 20,
+    "ora_min_degs": 0,
     "gmt_id_type": "symbol",
     "geneset_source": "bundled",
     "msigdb_release": "2026.1.Hs"
