@@ -77,22 +77,24 @@ uniquely_mapped_percent / 100)` exactly, and `uniquely_mapped + multimapped <= t
 `report_data_sources` either), so no section that holds a summary metric key contains it, and
 PLAN.md 14.9 item 9 keeps it out of the summary unless `sample_status` names it.
 
-## Expected `magic_summary.json` values (default thresholds; only task 07 can confirm them)
+## Expected `magic_summary.json` values (default thresholds; confirmed by the SUMMARY_JSON tests)
 
-Thresholds (PLAN.md 14.10 item 4 with 14.12 item 1): unique mapping pass 80 / warn 50;
-`aligned_reads` pass 30000000 / warn 5000000; Salmon mapping pass 75 / warn 50; replicate
-Spearman pass 0.9 / warn 0.8. `pass` at or above the pass value, `warn` at or above the warn
-value, `fail` below. The summary's `thresholds` object lists all eight values. `qc_status` is
-the worst flag in the order `fail > warn > na > pass` (PLAN.md 14.9 item 6).
+Thresholds (PLAN.md 14.10 item 4 with 14.12 item 1, and 14.16 item 10): unique mapping pass 80 /
+warn 50; `aligned_reads` pass 30000000 / warn 5000000; replicate Spearman pass 0.9 / warn 0.8.
+`pass` at or above the pass value, `warn` at or above the warn value, `fail` below. The summary's
+`thresholds` object lists these six values. `qc_status` is the worst flag in the order
+`fail > warn > na > pass` (PLAN.md 14.9 item 6). Since PLAN.md 14.16 item 10 there is no
+`quantification` flag and no `salmon_mapped_pct`: the fixture's Salmon values are still present
+but no longer read.
 
-| Sample | `uniquely_mapped_pct` | `aligned_reads` | `salmon_mapped_pct` | `duplication_pct` | alignment | read_depth | quantification | `qc_status` | depth flag a consumer would wrongly get from `total_reads` / fastp count |
-|---|---|---|---|---|---|---|---|---|---|
-| `PRJ042_S01` | 88.2 | 36880000 | 81.4 | 42.0 | pass | pass | pass | pass | pass / pass |
-| `PRJ042_S02` | 79.5 | 29700000 | 84.0 | 35.0 | warn | **warn** | pass | warn | **pass / pass** |
-| `PRJ042_S03` | 45.0 | 5000000 | 50.0 | 50.0 | fail | warn (boundary) | warn (boundary) | fail | warn / warn |
-| `PRJ042_S04` | 85.0 | 4895000 | 75.0 | 61.0 | pass | **fail** | pass (boundary) | fail | **warn / warn** |
-| `PRJ042_S05` | 91.0 | `null` | `null` | `null` | pass | na | na | na | pass / pass |
-| `PRJ042_S06` | 80.0 | 30000000 | 45.0 | 28.0 | pass (boundary) | pass (boundary) | fail | fail | pass / pass |
+| Sample | `uniquely_mapped_pct` | `aligned_reads` | `duplication_pct` | alignment | read_depth | `qc_status` | depth flag a consumer would wrongly get from `total_reads` / fastp count |
+|---|---|---|---|---|---|---|---|
+| `PRJ042_S01` | 88.2 | 36880000 | 42.0 | pass | pass | pass | pass / pass |
+| `PRJ042_S02` | 79.5 | 29700000 | 35.0 | warn | **warn** | warn | **pass / pass** |
+| `PRJ042_S03` | 45.0 | 5000000 | 50.0 | fail | warn (boundary) | fail | warn / warn |
+| `PRJ042_S04` | 85.0 | 4895000 | 61.0 | pass | **fail** | fail | **warn / warn** |
+| `PRJ042_S05` | 91.0 | `null` | `null` | pass | na | na | pass / pass |
+| `PRJ042_S06` | 80.0 | 30000000 | 28.0 | pass (boundary) | pass (boundary) | pass | pass / pass |
 
 Further decoy: `uniquely_mapped` alone would give `PRJ042_S03` `fail` (correct: `warn`) and
 `PRJ042_S06` `warn` (correct: `pass`); treating `PRJ042_S05`'s missing `multimapped` as 0 would
@@ -103,15 +105,24 @@ Counters:
 
 | `sample_status` input | `sample_count` | `n_pass` | `n_warn` | `n_fail` | `n_na` | `n_dropped` | other |
 |---|---|---|---|---|---|---|---|
-| absent, or `none_dropped` | 6 | 1 | 1 | 3 | 1 | 0 | `PRJ042_S07` is in no metric section (14.9 item 9) |
-| `one_dropped` | 7 | 1 | 1 | 4 | 1 | 1 | `PRJ042_S07`: `pipeline_status` `dropped_no_reads`, `qc_status` `fail`, `uniquely_mapped_pct`, `aligned_reads`, `salmon_mapped_pct`, `duplication_pct` all `null`, flags `alignment`, `read_depth`, `quantification` all `na` (PLAN.md 14.11 items 5 and 20, 14.12 item 1); Kraken `no_data` |
-| `hostile_id` | 7 | 1 | 1 | 4 | 1 | 1 | as `one_dropped`, plus `omitted.sample_ids` 1 |
+| absent, or `none_dropped` | 6 | 2 | 1 | 2 | 1 | 0 | `PRJ042_S07` is in no metric section (14.9 item 9) |
+| `one_dropped` | 7 | 2 | 1 | 3 | 1 | 1 | `PRJ042_S07`: `pipeline_status` `dropped_no_reads`, `qc_status` `fail`, `uniquely_mapped_pct`, `aligned_reads`, `duplication_pct` all `null`, flags `alignment` and `read_depth` both `na` (PLAN.md 14.11 items 5 and 20, 14.12 item 1); Kraken `no_data` |
+| `hostile_id` | 7 | 2 | 1 | 3 | 1 | 1 | as `one_dropped`, plus `omitted.sample_ids` 1 |
 
 With `multiqc_data_hostile_ids/` the extra sample `PRJ042_S08; DROP TABLE` fails the ID pattern
 and is dropped and counted in `omitted.sample_ids`.
 
-Kraken (PLAN.md 14.9 item 8; top hits use the first populated rank of `S, G, F, O, C, P, K, D`,
-`pct = count / (unclassified + root) * 100`):
+Kraken. **Since PLAN.md 14.16 item 17 (task 11c) the summary no longer reads these Kraken data.**
+Its Kraken block (`status`, `reads_screened`, `unclassified_pct`, and `top_hits` with
+`pct_screened` and `pct_library`) comes only from the Kraken screening table that the pipeline's
+`KRAKEN_SCREEN_TABLE` module gives MultiQC (`report_saved_raw_data`, the table whose rows carry
+`reads_screened`). This fixture holds no such table, so a summary built from it reports every
+sample's Kraken block as `no_data` with null values and no top hits (`not_run` only for
+`multiqc_data_no_kraken/`), and no taxon name is read (`omitted.names_replaced` 0). The SUMMARY_JSON
+tests derive a screening table from this fixture's counts (magic-rnaseq,
+`modules/local/summary_json/tests/fixtures/README.md`). The table below is the earlier reading
+(PLAN.md 14.9 item 8; top hits from the first populated rank of `S, G, F, O, C, P, K, D`,
+`pct = count / (unclassified + root) * 100`), kept as a description of the counts:
 
 | Sample | `status` | `unclassified_pct` | `top_hits` (rank `S`) |
 |---|---|---|---|
@@ -122,8 +133,6 @@ Kraken (PLAN.md 14.9 item 8; top hits use the first populated rank of `S, G, F, 
 | `PRJ042_S05` | `ok` | 90.0 | `Homo sapiens` 7.0, `Cutibacterium acnes` 1.2, `Escherichia coli` 0.8 |
 | `PRJ042_S06` | `no_data` | `null` | `[]` |
 
-`omitted.names_replaced` is 1 for the main fixture (only the `<img` taxon). With
-`multiqc_data_no_kraken/` every sample is `not_run`. With `multiqc_data_no_raw/` the taxon
-counts (`multiqc_kraken`) are absent while the Kraken general statistics remain: **open in
-PLAN.md** is what `top_hits` become then (inputs: `pct_top_one`, `pct_top_n`, `pct_unclassified`
-per sample, no taxon names); task 07 decides.
+Under that earlier reading `omitted.names_replaced` was 1 for the main fixture (only the `<img`
+taxon). With `multiqc_data_no_kraken/` every sample is `not_run`. With `multiqc_data_no_raw/`
+the Kraken general statistics remain without a screening table: every sample is `no_data`.
