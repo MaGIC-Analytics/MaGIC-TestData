@@ -1,0 +1,13 @@
+sample,condition,cell_line
+AW_S01,untreated,CL1
+AW_S02,dex,CL1
+AW_S03,alb,CL1
+AW_S04,alb_dex,CL1
+AW_S05,untreated,CL2
+AW_S06,dex,CL2
+AW_S09,untreated,CL3
+AW_S10,dex,CL3
+AW_S12,alb_dex,CL3
+AW_S13,untreated,CL4
+AW_S14,dex,CL4
+AW_S16,alb_dex,CL4

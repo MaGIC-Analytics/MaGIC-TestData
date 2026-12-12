@@ -1,0 +1,13 @@
+sample,fastq_1,fastq_2,strandedness
+AW_S01,__FASTQ_DIR__/SRR1039508_1.fastq.gz,__FASTQ_DIR__/SRR1039508_2.fastq.gz,auto
+AW_S02,__FASTQ_DIR__/SRR1039509_1.fastq.gz,__FASTQ_DIR__/SRR1039509_2.fastq.gz,auto
+AW_S03,__FASTQ_DIR__/SRR1039510_1.fastq.gz,__FASTQ_DIR__/SRR1039510_2.fastq.gz,auto
+AW_S04,__FASTQ_DIR__/SRR1039511_1.fastq.gz,__FASTQ_DIR__/SRR1039511_2.fastq.gz,auto
+AW_S05,__FASTQ_DIR__/SRR1039512_1.fastq.gz,__FASTQ_DIR__/SRR1039512_2.fastq.gz,auto
+AW_S06,__FASTQ_DIR__/SRR1039513_1.fastq.gz,__FASTQ_DIR__/SRR1039513_2.fastq.gz,auto
+AW_S09,__FASTQ_DIR__/SRR1039516_1.fastq.gz,__FASTQ_DIR__/SRR1039516_2.fastq.gz,auto
+AW_S10,__FASTQ_DIR__/SRR1039517_1.fastq.gz,__FASTQ_DIR__/SRR1039517_2.fastq.gz,auto
+AW_S12,__FASTQ_DIR__/SRR1039519_1.fastq.gz,__FASTQ_DIR__/SRR1039519_2.fastq.gz,auto
+AW_S13,__FASTQ_DIR__/SRR1039520_1.fastq.gz,__FASTQ_DIR__/SRR1039520_2.fastq.gz,auto
+AW_S14,__FASTQ_DIR__/SRR1039521_1.fastq.gz,__FASTQ_DIR__/SRR1039521_2.fastq.gz,auto
+AW_S16,__FASTQ_DIR__/SRR1039523_1.fastq.gz,__FASTQ_DIR__/SRR1039523_2.fastq.gz,auto

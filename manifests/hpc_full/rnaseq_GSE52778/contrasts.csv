@@ -1,0 +1,7 @@
+contrast_id,variable,reference,target,formula
+alb_vs_untreated,condition,untreated,alb,
+dex_vs_untreated,condition,untreated,dex,
+alb_dex_vs_untreated,condition,untreated,alb_dex,
+alb_vs_untreated_nobatch,condition,untreated,alb,~ condition
+dex_vs_untreated_nobatch,condition,untreated,dex,~ condition
+alb_dex_vs_untreated_nobatch,condition,untreated,alb_dex,~ condition
