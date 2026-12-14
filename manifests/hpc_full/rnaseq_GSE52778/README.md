@@ -13,7 +13,7 @@ No sequence data is kept here; the FASTQ files are the ENA files of the 12 runs,
 
 | File | Content |
 |---|---|
-| `samplesheet.csv` | the pipeline samplesheet: 12 samples, `fastq_1` and `fastq_2` of each run, strandedness `auto`. Every FASTQ path starts with the placeholder `__FASTQ_DIR__`, the directory that holds the 24 files; replace it before use (the runbook has the command) |
+| `samplesheet.csv` | the pipeline samplesheet: 12 samples, `fastq_1` and `fastq_2` of each run, strandedness `auto`. Every FASTQ path starts with the placeholder `__FASTQ_DIR__`, the directory that holds the 24 files; replace it before use, e.g. `sed 's#__FASTQ_DIR__#/path/to/fastq#' samplesheet.csv > samplesheet.local.csv` |
 | `metadata.csv` | `sample`, `condition` (`untreated`, `alb`, `dex`, `alb_dex`), `cell_line` (`CL1` to `CL4`) |
 | `contrasts.csv` | three contrasts against `untreated` (`alb_vs_untreated`, `dex_vs_untreated`, `alb_dex_vs_untreated`), each also as a `<contrast_id>_nobatch` row whose `formula` is `~ condition`; run with `--batch_col cell_line`, the plain rows use `~ cell_line + condition` |
 | `genes_of_interest.txt` | seven genes for `--genes_of_interest` |

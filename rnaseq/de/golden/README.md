@@ -1,9 +1,9 @@
-# rnaseq/de/golden: real DESEQ2 bundle (task 03)
+# rnaseq/de/golden: real DESEQ2 bundle
 
 `SRP254919.deseq2/` is the unmodified bundle written by the `magic-modules` `DESEQ2` module
-(`modules/magic/deseq2/`) on public mouse data. Tasks 04 to 07 (`DE_PLOTS`, `PATHWAY`, `GSVA`,
-`WGCNA`, `STRING_PPI`, `QUARTO_REPORT`, `SUMMARY_JSON`) test against it with
-`meta.id = 'SRP254919'` (PLAN.md 14.4 item 3, 14.6 item 7).
+(`modules/magic/deseq2/`) on public mouse data. The tests of `DE_PLOTS`, `PATHWAY`, `GSVA`,
+`WGCNA`, `STRING_PPI`, `QUARTO_REPORT` and `SUMMARY_JSON` run against it with
+`meta.id = 'SRP254919'`.
 
 ## Source
 
@@ -12,7 +12,7 @@
   `https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/mus_musculus/rnaseq_expression/SRP254919.salmon.merged.gene_counts.top1000cov.tsv`
   (nf-core/test-datasets; 6 samples `SRX8042381` to `SRX8042386`, 1000 genes, estimated counts,
   rounded by the module on this counts-only branch).
-- Metadata: `../inputs/two_factor.metadata.csv` (task 02): `condition` is the upstream
+- Metadata: `../inputs/two_factor.metadata.csv`: `condition` is the upstream
   `treatment` (`mCherry` for `SRX8042381` to `SRX8042383`, `hND6` for `SRX8042384` to
   `SRX8042386`). **The `batch` column is synthetic** (`b1`: `SRX8042381`, `SRX8042382`,
   `SRX8042384`; `b2`: `SRX8042383`, `SRX8042385`, `SRX8042386`); it is not a property of the study.
@@ -40,7 +40,7 @@ copy mode, to `--outdir`. Docker runs with `-u $(id -u):$(id -g)`.
 WS=/path/to/workspace     # the directory that holds magic-testdata, magic-modules and magic-containers
 NFX="$WS/magic-containers/containers/magic-devtools/nfx"
 rm -rf "$WS/magic-testdata/rnaseq/de/golden/SRP254919.deseq2"
-mkdir -p "$WS/.nfx-home/task_03_golden_run" && cd "$WS/.nfx-home/task_03_golden_run"
+mkdir -p "$WS/.nfx-home/golden_run" && cd "$WS/.nfx-home/golden_run"   # any directory inside $WS; nfx refuses one outside
 "$NFX" nextflow run "$WS/magic-testdata/rnaseq/de/golden/regenerate/main.nf" \
     -c "$WS/magic-testdata/rnaseq/de/golden/regenerate/nextflow.config" \
     --outdir "$WS/magic-testdata/rnaseq/de/golden"
@@ -102,8 +102,8 @@ DEG rule: `padj < 0.05` and `|log2FoldChange| >= 1` (unshrunk estimate); `up` is
 - `metrics.replicate_correlation` (first contrast's variable, `condition`; lowest pairwise
   Spearman correlation on `normalized_counts.tsv`):
   `hND6` n 3, `min_spearman` 0.704045875375741; `mCherry` n 3, `min_spearman` 0.66005598164592.
-  (Both are below the 0.8 warn bar of PLAN.md 14.10 item 4, so a summary built from this bundle
-  flags the replicate correlation `fail`. This is real data, only 1000 high-variance genes.)
+  (Both are below the summary's default warn threshold of 0.8, so a summary built from this
+  bundle flags the replicate correlation `fail`. This is real data, only 1000 high-variance genes.)
 - `metrics`: `n_samples` 6, `n_genes` 1000.
 
 ## Conventions for consumers
@@ -116,7 +116,7 @@ DEG rule: `padj < 0.05` and `|log2FoldChange| >= 1` (unshrunk estimate); `up` is
   padj, log2FoldChange_shrunk`, sorted by `padj` (NA last) then `gene_id`.
 - `resolved_formula` is R's deparse of the formula: no space after `~` (`~batch + condition`).
 - The contrast ID is recovered from a DE table name by removing `.deseq2.results.tsv` and then
-  `SRP254919.` (PLAN.md 14.6 item 7).
+  `SRP254919.` (the `meta.id` prefix).
 - **Numbers change slightly between image builds** (BLAS, package rebuilds). Consumers must not
   snapshot md5 sums of these files; assert on structure (headers, row counts, gene ID sets,
   manifest fields) instead.

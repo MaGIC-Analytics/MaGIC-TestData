@@ -1,8 +1,8 @@
 # MaGIC-TestData
 
-Small test fixtures and samplesheet manifests for the MAGIC Nextflow modules and pipelines.
+Small test fixtures and samplesheet manifests for the MaGIC Nextflow modules and pipelines.
 
-Rules (see also `CLAUDE.md`):
+Rules:
 
 - Public or synthetic data only, with opaque sample IDs (`PRJ042_S01`). No internal or
   client-derived samples, even subsampled.

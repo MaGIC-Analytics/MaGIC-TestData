@@ -1,5 +1,5 @@
 // Regenerates the golden DESEQ2 bundle magic-testdata/rnaseq/de/golden/SRP254919.deseq2/
-// (task 03; see ../README.md). Includes DESEQ2 from the sibling magic-modules checkout, so it
+// (see ../README.md). Includes DESEQ2 from the sibling magic-modules checkout, so it
 // assumes the workspace layout <workspace>/magic-testdata and <workspace>/magic-modules.
 
 include { DESEQ2 } from '../../../../../magic-modules/modules/magic/deseq2/main.nf'

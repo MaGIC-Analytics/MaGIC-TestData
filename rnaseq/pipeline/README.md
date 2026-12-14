@@ -39,7 +39,7 @@ The library is reverse-stranded (upstream declares `reverse`).
 
 | File | Content |
 |---|---|
-| `samplesheet.csv` | 7 rows, 5 samples (table above), header `sample,fastq_1,fastq_2,strandedness`. Mirrors upstream `samplesheet_test.csv`. `PRJ001_S01` is `auto`, so the Salmon index is always built (PLAN.md 5.6, 14.5 item 10). |
+| `samplesheet.csv` | 7 rows, 5 samples (table above), header `sample,fastq_1,fastq_2,strandedness`. Mirrors upstream `samplesheet_test.csv`. `PRJ001_S01` is `auto`, so the Salmon index is always built (strandedness inference runs Salmon). |
 | `samplesheet_strandedness.csv` | 2 rows, both `auto`: `PRJ001_REV` must resolve to `reverse`, `PRJ001_FWD` (same files, mates swapped) must resolve to `forward`. |
 | `metadata.csv` | `sample,condition,batch,layout`. Conditions: `WT` (S01, S02), `RAP1_UNINDUCED` (S03, S04), `RAP1_IAA_30M` (S05), from the upstream sample names. `batch` and `layout` are **synthetic** (see below). |
 | `contrasts.csv` | `RAP1_UNINDUCED_vs_WT` and `RAP1_IAA_30M_vs_WT`, both on `condition` with reference `WT`; `formula` and `comparison` empty. |
@@ -95,14 +95,14 @@ The CSV files were written by hand from the tables above.
 | File | What it breaks | Expected failure |
 |---|---|---|
 | `samplesheet_bad_id.csv` | sample ID `PRJ001 S01` contains a space | samplesheet schema |
-| `samplesheet_inconsistent.csv` | `PRJ001_S01` has a paired and a single-end row; `PRJ001_S04` has rows with `reverse` and `forward` | start-up check (rule 7) |
+| `samplesheet_inconsistent.csv` | `PRJ001_S01` has a paired and a single-end row; `PRJ001_S04` has rows with `reverse` and `forward` | start-up check: all rows of a sample must agree on layout and strandedness |
 | `metadata_missing_sample.csv` | `metadata.csv` without `PRJ001_S05` | start-up check: sample missing from `--metadata` |
 | `metadata_extra_sample.csv` | `metadata.csv` plus `PRJ001_S99` | start-up check: sample not present in `--input` |
 | `metadata_duplicate_sample.csv` | `metadata.csv` with the `PRJ001_S05` row repeated, identical values | metadata schema (`uniqueEntries` on `sample`): a repeated sample ID stops the run |
 | `contrasts_bad_id.csv` | contrast ID with spaces | contrasts schema |
 | `contrasts_bad_formula.csv` | `formula` `~ log(condition)` (a function call) | contrasts schema (`formula` pattern) |
-| `contrasts_unknown_column.csv` | `formula` `~ genotype + condition`; `genotype` is not a metadata column | start-up check (rule 8) |
-| `contrasts_numeric_formula.csv` | `formula` `~ 0 + condition`; the numeric term `0` is not a metadata column | start-up check (rule 8): formulas hold only metadata column names and `~ + * :` |
+| `contrasts_unknown_column.csv` | `formula` `~ genotype + condition`; `genotype` is not a metadata column | start-up check: formula terms must be metadata columns |
+| `contrasts_numeric_formula.csv` | `formula` `~ 0 + condition`; the numeric term `0` is not a metadata column | start-up check: formulas hold only metadata column names and `~ + * :` |
 
 ## Kraken2 + Bracken test database
 

@@ -4,21 +4,20 @@ Inputs, synthetic bundles, synthetic MultiQC data and sample-status files for th
 `magic-modules` tests of `TXIMPORT`, `DESEQ2`, `DE_PLOTS`, `PATHWAY`, `GSVA`, `WGCNA`,
 `STRING_PPI`, `QUARTO_REPORT` and the `DIFFERENTIAL_ANALYSIS` subworkflow, and for the tests of
 `SUMMARY_JSON`, which is a local module of `magic-rnaseq` (`modules/local/summary_json`, schema
-`assets/summary.schema.json`; PLAN.md 14.14 item 1)
-(magic-rnaseq v1.0 build, PLAN.md sections 6, 9 and 14). Tests read them through
+`assets/summary.schema.json`). Tests read them through
 `params.magic_testdata_base` (`MAGIC_TESTDATA_BASE`), e.g.
 `params.magic_testdata_base + '/rnaseq/de/inputs/SRP254919.metadata.csv'`. How tests use them:
 `magic-modules/tests/README.md`.
 
 ```text
 rnaseq/de/
-  README.md                      this file (task 02)
-  scripts/make_de_fixtures.py    derivation of everything under inputs/ and fixtures/ (task 02)
-  inputs/                        metadata, contrasts, cohort matrices, human toy DE table (task 02)
-  fixtures/bundles_synthetic/    synthetic module bundles, seven sets (task 02)
-  fixtures/multiqc_data*/        synthetic MultiQC 1.35 data, four variants (task 02; own README)
-  fixtures/sample_status/        failed_samples.tsv variants (task 02)
-  golden/                        real DESEQ2 bundle (task 03; documented in golden/README.md)
+  README.md                      this file
+  scripts/make_de_fixtures.py    derivation of everything under inputs/ and fixtures/
+  inputs/                        metadata, contrasts, cohort matrices, human toy DE table
+  fixtures/bundles_synthetic/    synthetic module bundles, seven sets
+  fixtures/multiqc_data*/        synthetic MultiQC 1.35 data, four variants (own README)
+  fixtures/sample_status/        failed_samples.tsv variants
+  golden/                        real DESEQ2 bundle (documented in golden/README.md)
 ```
 
 ## Derivation
@@ -61,28 +60,29 @@ and `SRX8042384` to `SRX8042386` `treatment = hND6`, each with `sample_number` `
 
 Licences and attribution: the SRP254919 files come from nf-core/test-datasets (see that
 repository's licence; data from the public GEO series GSE147920). The gene symbols in the human toy table come from the MSigDB
-v2026.1 Hallmark collection and the MSigDB Human Ensembl chip (Broad Institute); licence wording
-**to be confirmed against `ATTRIBUTION.md` from task 01** (the `magic-r-enrich` image). Everything
-else here is synthetic.
+v2026.1 Hallmark collection and the MSigDB Human Ensembl chip (Broad Institute); MSigDB 2026.1
+is licensed CC BY 4.0, as recorded with citation and licence text in `ATTRIBUTION.md` of the
+`magic-r-enrich` image (`magic-containers`). Everything else here is synthetic.
 
 ## inputs/
 
-Metadata and contrasts tables are comma-separated with a header (PLAN.md 5.2); count matrices
-follow PLAN.md 6.1.
+Metadata and contrasts tables are comma-separated with a header (contrasts header
+`contrast_id,variable,reference,target,formula,comparison`); count matrices are tab-separated
+with `gene_id`, `gene_name` and then one column per sample, in sorted order.
 
 | File | Source | Derivation | Serves |
 |---|---|---|---|
-| `SRP254919.metadata.csv` | SRP254919 samplesheet | columns `sample,condition,sample_number`; `condition` is the upstream `treatment`, `sample_number` copied; other columns dropped | `DESEQ2` counts branch, `DE_PLOTS`, `PATHWAY`, `GSVA`, `WGCNA`, `STRING_PPI` (PLAN.md 9) |
+| `SRP254919.metadata.csv` | SRP254919 samplesheet | columns `sample,condition,sample_number`; `condition` is the upstream `treatment`, `sample_number` copied; other columns dropped | `DESEQ2` counts branch, `DE_PLOTS`, `PATHWAY`, `GSVA`, `WGCNA`, `STRING_PPI` |
 | `SRP254919.contrasts.csv` | synthetic | one row `hND6_vs_mCherry,condition,mCherry,hND6,,` | same |
-| `two_factor.metadata.csv` | SRP254919 samplesheet plus a **synthetic** `batch` | `sample,condition,batch`; batch `SRX8042381 b1`, `SRX8042382 b1`, `SRX8042383 b2`, `SRX8042384 b1`, `SRX8042385 b2`, `SRX8042386 b2` | multi-factor and interaction designs, PLAN.md 6.4 rules 1 to 6 and 9; the golden bundle (task 03) |
+| `two_factor.metadata.csv` | SRP254919 samplesheet plus a **synthetic** `batch` | `sample,condition,batch`; batch `SRX8042381 b1`, `SRX8042382 b1`, `SRX8042383 b2`, `SRX8042384 b1`, `SRX8042385 b2`, `SRX8042386 b2` | multi-factor and interaction designs of `DESEQ2` (rows below); the golden bundle |
 | `two_factor.contrasts.csv` | synthetic | the five rows below | same |
-| `two_cohort/cohort_A.counts.tsv` | SRP254919 counts | data rows 1 to 700; columns `SRX8042381..6` renamed `PRJ042_S01..S06` in that order; values unchanged | two-cohort meta-isolation test (task 11) |
+| `two_cohort/cohort_A.counts.tsv` | SRP254919 counts | data rows 1 to 700; columns `SRX8042381..6` renamed `PRJ042_S01..S06` in that order; values unchanged | two-cohort meta-isolation test of `DIFFERENTIAL_ANALYSIS` |
 | `two_cohort/cohort_A.metadata.csv` | synthetic | `PRJ042_S01..S03` `control`, `PRJ042_S04..S06` `treated` | same |
 | `two_cohort/cohort_A.contrasts.csv` | synthetic | `treated_vs_control,condition,control,treated,,` | same |
 | `two_cohort/cohort_B.counts.tsv` | SRP254919 counts | data rows 501 to 1000 (500 genes, 200 shared with cohort A); columns renamed in **reverse** order (`SRX8042386` to `PRJ043_S01` ... `SRX8042381` to `PRJ043_S06`), then sorted by sample ID | same |
 | `two_cohort/cohort_B.metadata.csv` | synthetic | `PRJ043_S01..S03` `vehicle`, `PRJ043_S04..S06` `drug` | same |
 | `two_cohort/cohort_B.contrasts.csv` | synthetic | `drug_vs_vehicle,condition,vehicle,drug,,` | same |
-| `human_toy.treated_vs_control.deseq2.results.tsv` | synthetic, with MSigDB v2026.1 symbols | see below | human tables through `PATHWAY` and `STRING_PPI` (PLAN.md 9) |
+| `human_toy.treated_vs_control.deseq2.results.tsv` | synthetic, with MSigDB v2026.1 symbols | see below | human tables through `PATHWAY` and `STRING_PPI` |
 
 Rows of `two_factor.contrasts.csv`, in order:
 
@@ -95,40 +95,40 @@ hND6_in_b2,condition,mCherry,hND6,~ batch * condition,conditionhND6 + batchb2.co
 ```
 
 The batch cells are 2, 1, 1, 2, so `~ batch + condition` and `~ batch * condition` are both
-full rank with residual degrees of freedom, and batch is not confounded with condition (rule 9).
-Row 1 exercises the default design (rule 1); rows 2 and 3 share one explicit formula (rule 2:
-fitted once); row 4 names a coefficient (rules 5 and 8); row 5 is a limma-style string (rule 5,
-and rule 6 because it is not a single coefficient).
+full rank with residual degrees of freedom, and batch is not confounded with condition.
+Row 1 exercises the default design (empty `formula`); rows 2 and 3 share one explicit formula,
+which `DESEQ2` fits once; row 4 names a model coefficient in `comparison`; row 5 is a
+limma-style expression over the model-matrix columns, which is not a single coefficient (so
+`--shrink apeglm` falls back to `ashr` for it).
 
 Why cohort B is reversed and relabelled: the cohorts differ in sample IDs, level names,
 contrast ID, gene set (700 against 500 genes) and, for the 200 shared genes, the sign of the
 fold change (cohort B's `drug` samples are the upstream `mCherry` samples), which gives several
-independent ways to prove meta isolation. That DESeq2 fits the 500-gene cohort B matrix is
-**unverified** until task 11 runs it.
+independent ways to prove meta isolation. The `DIFFERENTIAL_ANALYSIS` tests fit both cohorts,
+the 500-gene cohort B matrix included.
 
-### Watch items for task 03
+### Rows 4 and 5
 
 - Row 5 (`hND6_in_b2`) is deliberately spelled with the
   `make.names(colnames(model.matrix(~ batch * condition)))` names, in which the main effect is
   `conditionhND6`. `DESeq2::resultsNames(dds)` calls the same main effect
   `condition_hND6_vs_mCherry`, so row 5 is not a sum of `resultsNames` entries and must not be
-  resolved against them: PLAN.md 6.4 rule 5 (and 14.6 item 1) says a `comparison` that is not
-  itself a `resultsNames` entry is evaluated by `limma::makeContrasts` over the `make.names`
-  model-matrix columns. Expected `resolved_as`: `numeric_contrast`.
+  resolved against them: `DESEQ2` evaluates a `comparison` that is not itself a `resultsNames`
+  entry with `limma::makeContrasts` over the `make.names` model-matrix columns. Expected
+  `resolved_as`: `numeric_contrast`.
 - Row 4 (`interaction_coef`): the interaction term is spelled `batchb2.conditionhND6` in both
   naming schemes, which is why it takes the coefficient branch. Expected `resolved_as`:
   `coefficient`.
-- Both `comparison` strings follow these conventions but are **unverified until task 03 runs
-  DESeq2**; task 03 reports the outcome (its completion report, item 4) for the user to record
-  here.
+- The `DESEQ2` tests in `magic-modules` confirm both `resolved_as` values.
 
 ### Human toy table
 
 `human_toy.treated_vs_control.deseq2.results.tsv` (this name only; there is no unsuffixed
 `human_toy.deseq2.results.tsv`). A consumer run with `meta.id = 'human_toy'` recovers the
-contrast ID `treated_vs_control` by PLAN.md 14.6 item 7. Tab-separated, columns exactly
+contrast ID `treated_vs_control` by removing `.deseq2.results.tsv` and then the `<meta.id>.`
+prefix from the file name. Tab-separated, columns exactly
 `gene_id, gene_name, baseMean, log2FoldChange, lfcSE, stat, pvalue, padj, log2FoldChange_shrunk`
-(PLAN.md 6.5), `NA` as `NA`, sorted by `padj` then `gene_id` with `NA` last. 386 rows.
+(the `DESEQ2` results table), `NA` as `NA`, sorted by `padj` then `gene_id` with `NA` last. 386 rows.
 
 A symbol is *usable* when its only ID in the chip file starts with `ENSG` and that ID maps back
 to exactly one symbol. (This is the stricter of the two readings of "maps it to exactly one ID
@@ -155,7 +155,7 @@ p-value of `stat`; `padj` is Benjamini-Hochberg over the rows whose `padj` is no
 row (81 rows); the script asserts this.
 
 That this table produces the intended enrichment (E2F targets up, oxidative phosphorylation
-down) with the bundled gene sets is **unverified until task 05 runs it**.
+down) with the bundled gene sets is asserted by the `PATHWAY` tests in `magic-modules`.
 
 ## fixtures/bundles_synthetic/
 
@@ -166,21 +166,24 @@ samples `PRJ042_S01` to `PRJ042_S06`; conditions `control` (S01, S02), `treatedA
 genes `TOYG00000000001` to `TOYG00000000030` named `TOYGENE1` to `TOYGENE30`. Tables are tiny
 (at most 31 lines); PNG files are real 16 x 16 images and PDF files real one-page documents.
 
-Kinds, file names and artifact ids follow the module briefs (tasks 03 to 06) and PLAN.md 14.7
-(items 4, 8 and 9) and 14.11 (items 2 and 4): pathway dot plots are two separate figures,
+Kinds, file names and artifact ids follow what the `magic-modules` modules write: pathway dot
+plots are two separate figures,
 `gsea_dotplot` and `ora_dotplot`, per contrast and database; `de_plots` gene-expression pages
 use ids `de_plots.gene_expression.<contrast_id>.top_p1.png|pdf` and files
-`plots/PRJ042.<contrast_id>.gene_expression.top.p1.png|pdf`. Every `deseq2` bundle's `warnings`
-follow the order of PLAN.md 14.11 item 13. `metrics.replicate_correlation` groups are in
-C-locale order.
+`plots/PRJ042.<contrast_id>.gene_expression.top.p1.png|pdf`. Every `deseq2` bundle lists its
+`warnings` in the order `DESEQ2` writes them: sample removal (`samples_missing_from_matrix`,
+`design_unfittable_after_drop`), then `contrast_skipped_*` and `low_replication` in contrast
+order, `batch_*`, `dispersion_fit_fallback`, `vst_small_matrix_fallback`, `vst_log2_fallback`,
+then `apeglm_fallback_ashr` and `no_degs` in contrast order. `metrics.replicate_correlation`
+groups are in C-locale order.
 
 | Set | Bundles | Validator verdict | Purpose |
 |---|---|---|---|
 | `ok/` | all six module keys, `status: ok` | valid | report and summary happy path |
 | `skipped/` | `PRJ042.wgcna`: `skipped` / `too_few_samples`, no artifacts, `n_samples` 6, `n_genes` 30, `params.min_samples` 12 | valid | skipped path |
 | `empty/` | `PRJ042.pathway`: `empty` / `no_enriched_sets`; per contrast the GSEA and ORA tables of the tested sets (none significant), no plots; `top_pathways: []` for both contrasts | valid | empty path |
-| `de_warnings/` | `PRJ042.deseq2`: `ok`; `treatedA_vs_control` tested, `treatedB_vs_control` skipped; `PRJ042_S07` removed; small-matrix fallbacks | valid | PLAN.md 14.10 items 2, 3, 5; 14.11 items 2, 13 |
-| `no_contrasts/` | `PRJ042.deseq2` `empty` / `no_contrasts_testable`; `PRJ042.de_plots` `ok`, EDA figures only; `PRJ042.pathway` and `PRJ042.string_ppi` `skipped` / `no_contrasts` | valid | PLAN.md 14.10 item 2, last bullets |
+| `de_warnings/` | `PRJ042.deseq2`: `ok`; `treatedA_vs_control` tested, `treatedB_vs_control` skipped; `PRJ042_S07` removed; small-matrix fallbacks | valid | skipped contrast, removed sample, fallback warnings and their order |
+| `no_contrasts/` | `PRJ042.deseq2` `empty` / `no_contrasts_testable`; `PRJ042.de_plots` `ok`, EDA figures only; `PRJ042.pathway` and `PRJ042.string_ppi` `skipped` / `no_contrasts` | valid | no testable contrast: `empty` DE bundle, downstream bundles `skipped` |
 | `hostile_valid/` | `PRJ042.pathway`, `PRJ042.deseq2` (below) | valid | consumers must escape, cap and sanitise |
 | `hostile_invalid/` | `PRJ042.deseq2`, `PRJ042.pathway` (below) | **invalid, by design** | `SUMMARY_JSON` drop-and-count tests; validator negative cases |
 
@@ -193,19 +196,19 @@ error). Examples: the six bundles of `ok/`; `ok/PRJ042.deseq2` + `skipped/PRJ042
 
 | Bundle | Content |
 |---|---|
-| `PRJ042.deseq2` | two results tables (30 rows each; `treatedA_vs_control` 4 up / 3 down, `treatedB_vs_control` 4 up / 2 down), `normalized_counts`, `vst`, `sample_metadata`, `size_factors`, `contrasts_resolved` (both rows `contrast`, `~condition`, `ashr`), `de_summary`; no `samples_removed`, no `.rds` (the Python standard library cannot write one; the golden bundle has it). `n_samples` 6, `n_genes` 30. `replicate_correlation`: `control` n 2 0.97, `treatedA` n 2 0.93, `treatedB` n 2 0.91. `warnings`: `low_replication:treatedA_vs_control`, `low_replication:treatedB_vs_control`, `vst_small_matrix_fallback`. `params`: `alpha`, `lfc_threshold`, `shrink`, `batch_col` (null), `min_count`, `min_samples`, `min_replicates`, `allow_missing_samples`, `input_type` (task 03 brief 4.3) |
+| `PRJ042.deseq2` | two results tables (30 rows each; `treatedA_vs_control` 4 up / 3 down, `treatedB_vs_control` 4 up / 2 down), `normalized_counts`, `vst`, `sample_metadata`, `size_factors`, `contrasts_resolved` (both rows `contrast`, `~condition`, `ashr`), `de_summary`; no `samples_removed`, no `.rds` (the Python standard library cannot write one; the golden bundle has it). `n_samples` 6, `n_genes` 30. `replicate_correlation`: `control` n 2 0.97, `treatedA` n 2 0.93, `treatedB` n 2 0.91. `warnings`: `low_replication:treatedA_vs_control`, `low_replication:treatedB_vs_control`, `vst_small_matrix_fallback`. `params`: `alpha`, `lfc_threshold`, `shrink`, `batch_col` (null), `min_count`, `min_samples`, `min_replicates`, `allow_missing_samples`, `input_type` |
 | `PRJ042.de_plots` | PNG + PDF of `pca`, `sample_distance`, per contrast `volcano`, `top_deg_heatmap`, `gene_expression` (page 1), and `venn`, `upset`; `metrics` exactly `n_samples` 6, `n_genes` 30; `warnings: []` |
 | `PRJ042.pathway` | per contrast `gsea.tsv` and `ora.tsv` (both databases in one table), `gsea_curves` figure, and per database (`hallmark`, `c2`) a `gsea_dotplot` and an `ora_dotplot` figure; `mapped_fraction` 0.9; `top_pathways`: five for `treatedA_vs_control` (three `gsea`, two `ora`), two for `treatedB_vs_control`; `params` include `"dbs": "hallmark,c2"` (one string), `"geneset_source": "bundled"`, `"msigdb_release": "2026.1.Hs"` |
 | `PRJ042.gsva` | `hallmark` score table, summary table, `hallmark` heatmap; `n_samples` 6, `n_genes` 30, `mapped_fraction` 0.9; `params` `species`, `dbs` `hallmark`, `method` `gsva`, `kcdf`, sizes, `geneset_source` `bundled`, `msigdb_release` |
 | `PRJ042.wgcna` | soft-threshold, eigengene, membership, module-trait and summary tables (`power_source` `fallback`, `power` 9); `soft_threshold` and `module_trait_heatmap` figures; `params.min_samples` 6; `warnings`: `soft_threshold_fallback:9` |
-| `PRJ042.string_ppi` | node and edge tables and network figure for `treatedA_vs_control`; for `treatedB_vs_control` (summary status `no_edges`: three mapped DEGs, no edge at score 700) a node table (`TOYGENE1`, `TOYGENE8`, `TOYGENE11`, degree 0) and a header-only edge table, no network figure; summary table; node values, DEG counts and the summary are derived from the `ok/PRJ042.deseq2` tables and one gene-level mapping; `mapped_fraction` 0.5 (6 mapped of 12 distinct selected DEGs pooled over both contrasts, PLAN.md 14.8 item 1 and the task 06 brief); `params` `species` `human`, `score` 700, `string_source` `bundled`, `string_version` `12.0` |
+| `PRJ042.string_ppi` | node and edge tables and network figure for `treatedA_vs_control`; for `treatedB_vs_control` (summary status `no_edges`: three mapped DEGs, no edge at score 700) a node table (`TOYGENE1`, `TOYGENE8`, `TOYGENE11`, degree 0) and a header-only edge table, no network figure; summary table; node values, DEG counts and the summary are derived from the `ok/PRJ042.deseq2` tables and one gene-level mapping; `mapped_fraction` 0.5 (6 mapped of 12 distinct selected DEGs pooled over both contrasts); `params` `species` `human`, `score` 700, `string_source` `bundled`, `string_version` `12.0` |
 
 `msigdb_release` (`2026.1.Hs`) and `string_version` (`12.0`) are synthetic stand-ins for the
 strings the real modules read from the `magic-r-enrich` image.
 
 Every synthetic pathway bundle (`ok/`, `empty/`, `no_contrasts/`, `hostile_valid/`,
 `hostile_invalid/`) records `"ora_min_degs": 0` in `params`, after `top_n` as `PATHWAY` writes it.
-The real module's default is 25 (PLAN.md 14.14 item 2): an ORA list is tested only when its
+The real module's default is 25: an ORA list is tested only when its
 `n_query` reaches the minimum, and a skipped list gets an `ora_skipped_few_degs` warning. The
 synthetic ORA lists have 1 to 7 genes, so the bundles are stated at 0, the setting under which the
 module tests every list and writes no skip warning; this keeps the tables and warnings as they
@@ -216,9 +219,9 @@ values are fixed numbers, not computed from the synthetic tables.
 
 A skipped contrast appears in neither `metrics.contrasts` nor `de_summary.tsv`; it is carried
 only by `resolved_as = skipped` in the resolved contrasts table and by its `contrast_skipped_*`
-warning (PLAN.md 14.11 item 12). Removed samples are listed in `tables/PRJ042.samples_removed.tsv`
+warning. Removed samples are listed in `tables/PRJ042.samples_removed.tsv`
 (one column `sample`, C-locale order), artifact id `deseq2.samples_removed`, type `table`,
-section `eda`, kind `samples_removed`, `contrast_id` null (PLAN.md 14.11 item 2).
+section `eda`, kind `samples_removed`, `contrast_id` null.
 
 - `de_warnings/PRJ042.deseq2`: metadata of seven samples, `control` S01, S02, S06; `treatedA`
   S03, S04; `treatedB` S05, S07. `PRJ042_S07` has no matrix column, so `treatedB` keeps one
@@ -243,13 +246,12 @@ section `eda`, kind `samples_removed`, `contrast_id` null (PLAN.md 14.11 item 2)
   `no_contrasts`, no artifacts, `mapped_fraction` null, `metrics.contrasts` `[]` (pathway),
   `warnings: []`, `params` as in `ok/` (the source is reported even when no table is read).
 
-### Expected summary-side values (only task 07 can confirm them)
+### Expected summary-side values (confirmed by the SUMMARY_JSON tests)
 
-At the PLAN.md 14.10 item 4 defaults (replicate Spearman pass 0.9, warn 0.8); the summary's
-`min_spearman` is the lowest non-null group value (PLAN.md 14.11 item 14). A `deseq2` bundle
+At the default thresholds (replicate Spearman pass 0.9, warn 0.8); the summary's
+`min_spearman` is the lowest non-null group value. A `deseq2` bundle
 with status `ok` maps to `de.status` `ok`; with status `empty` it maps to `de.status` `empty` with
-`de.status_reason` set to the bundle's `status_reason` (PLAN.md 14.13 item 8, which replaces the
-earlier "empty maps to ok" rule).
+`de.status_reason` set to the bundle's `status_reason`.
 
 | Set | `de.status` | `de.replicate_correlation` | `de.skipped_contrasts` (from `contrast_skipped_*`) | `de.warnings` | Report warning box names (from `samples_removed.tsv`) |
 |---|---|---|---|---|---|
@@ -262,7 +264,7 @@ earlier "empty maps to ok" rule).
 | Bundle | What it carries | Rule broken / field to sanitise |
 |---|---|---|
 | `hostile_valid/PRJ042.pathway` | the `ok/` bundle with `HALLMARK_E2F_TARGETS` renamed `<script>alert(1)</script>` and `FISCHER_DREAM_TARGETS` renamed to a 130-character name in `treatedA_vs_control` (tables and `top_pathways`); the GSEA table captions end with HTML markup (`<b>`, a `javascript:` link, an `<img onerror>`); `warnings` holds `note:it's a "quoted" `backtick` detail` | valid; the report must escape names, captions and warning details; the summary replaces both names (`name_<n>`: the first fails the character pattern, the second the 120-character limit) and counts them in `omitted.names_replaced` |
-| `hostile_valid/PRJ042.deseq2` | the `ok/` bundle with `replicate_correlation` replaced by 51 groups (`n` 2, `min_spearman` 0.95): `ctrl <b>grp</b>` first, then `g02` to `g51` (C-locale order) | valid; the summary keeps at most 50 groups and drops group names that fail the ID pattern (PLAN.md 14.10 item 5); the report escapes the name |
+| `hostile_valid/PRJ042.deseq2` | the `ok/` bundle with `replicate_correlation` replaced by 51 groups (`n` 2, `min_spearman` 0.95): `ctrl <b>grp</b>` first, then `g02` to `g51` (C-locale order) | valid; the summary keeps at most 50 groups and drops group names that fail the ID pattern; the report escapes the name |
 | `hostile_invalid/PRJ042.deseq2` | the `ok/` bundle with `metrics.contrasts[1].contrast_id` = `bad id;rm -rf` | `E_SCHEMA` at `/metrics/contrasts/1/contrast_id` only |
 | `hostile_invalid/PRJ042.pathway` | the `ok/` bundle with seven distinct, sorted `top_pathways` for `treatedA_vs_control` | `E_SCHEMA` at `/metrics/contrasts/0/top_pathways` (more than 5) only |
 
@@ -275,7 +277,7 @@ input of `SUMMARY_JSON`: `multiqc_data/`, `multiqc_data_no_raw/`, `multiqc_data_
 
 ## fixtures/sample_status/
 
-The pipeline's `pipeline_info/failed_samples.tsv` (PLAN.md 14.10 item 1), input `sample_status`
+The pipeline's `pipeline_info/failed_samples.tsv`, input `sample_status`
 of `SUMMARY_JSON`: tab-separated, header `sample`, `stage`, `reason` (`stage` `trimming` or
 `filtering`; `reason` `no_reads`), `\n` line endings. Pass the file, not the directory.
 
@@ -287,36 +289,32 @@ of `SUMMARY_JSON`: tab-separated, header `sample`, `stage`, `reason` (`stage` `t
 
 ## golden/
 
-The real `DESEQ2` bundle `golden/SRP254919.deseq2/` belongs to task 03, which documents it in
-`golden/README.md`.
+The real `DESEQ2` bundle `golden/SRP254919.deseq2/` is documented in `golden/README.md`.
 
-## Decisions on bundle content (user, 2026-12-08)
+## Notes on bundle content
 
-Both bundles below were first built to the letter of the task 02 brief and then changed, on the
-user's decision, to match what the real modules write.
+Both bundles below match what the real modules write.
 
-- `empty/PRJ042.pathway`: like a real `PATHWAY` run that ends `empty` / `no_enriched_sets`
-  (task 05 brief), it lists per contrast `tables/PRJ042.<contrast_id>.gsea.tsv` (kind
+- `empty/PRJ042.pathway`: like a real `PATHWAY` run that ends `empty` / `no_enriched_sets`,
+  it lists per contrast `tables/PRJ042.<contrast_id>.gsea.tsv` (kind
   `gsea_table`, id `pathway.gsea_table.<contrast_id>`) and `tables/PRJ042.<contrast_id>.ora.tsv`
   (kind `ora_table`, id `pathway.ora_table.<contrast_id>`) with every tested set and no set at
   `padj < 0.05` (the `ok/` sets with weaker statistics), and no plot: dot plots and enrichment
   curves are drawn only for significant sets. `top_pathways` is `[]` for both contrasts,
   `mapped_fraction` 0.9. Consumers: the summary is unchanged (`top_pathways` `[]`); the report
   receives four embeddable tables for this bundle; whether an `empty` bundle's tables are
-  embedded or only its status line is shown is task 07's choice (PLAN.md 7.6).
-- `ok/PRJ042.string_ppi`: like a real `STRING_PPI` run (task 06 brief), the `no_edges` contrast
+  embedded or only its status line is shown is up to `QUARTO_REPORT`.
+- `ok/PRJ042.string_ppi`: like a real `STRING_PPI` run, the `no_edges` contrast
   `treatedB_vs_control` has a node table (three mapped DEGs, `TOYGENE1` and `TOYGENE8` up,
   `TOYGENE11` down, degree 0, values from the `ok/PRJ042.deseq2` `treatedB_vs_control` table;
   `TOYGENE1` is a DEG of both contrasts and maps in both) and a header-only
   edge table (`string_ppi.ppi_node_table.treatedB_vs_control`,
-  `string_ppi.ppi_edge_table.treatedB_vs_control`), and no network figure. The `ok/` set
-  therefore has two more embeddable tables than before; the summary is unchanged
-  (`optional_modules.string_ppi` `ok`).
-- Consistency corrections (2026-12-08): `ok/PRJ042.string_ppi` `metrics.mapped_fraction` is 0.5
-  (was 0.8, which the bundle's own tables contradict); the `treatedA_vs_control` node values are
-  taken from the `ok/PRJ042.deseq2` table (directions and degrees unchanged); every ORA table's
-  `n_universe` is 27 (was 28, more than the 27 genes that `mapped_fraction` 0.9 of 30 allows).
+  `string_ppi.ppi_edge_table.treatedB_vs_control`), and no network figure. These two tables are
+  embeddable in the report; the summary reads only `optional_modules.string_ppi` `ok`.
+- Consistency: `ok/PRJ042.string_ppi` `metrics.mapped_fraction` is 0.5, as the bundle's own
+  tables give; the `treatedA_vs_control` node values are taken from the `ok/PRJ042.deseq2`
+  table; every ORA table's `n_universe` is 27 (`mapped_fraction` 0.9 of 30 genes).
   Every metric a manifest states and its own tables can derive agrees, except in the deliberately
-  hostile bundles and the `replicate_correlation` values: those are fixed by the task 02 brief to
+  hostile bundles and the `replicate_correlation` values: those are fixed numbers chosen to
   give the `pass`, `warn` and `fail` flags, while a Spearman computation on the synthetic
   `normalized_counts.tsv` tables gives about 0.98 to 0.99 for every group.

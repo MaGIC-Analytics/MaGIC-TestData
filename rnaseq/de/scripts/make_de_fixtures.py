@@ -18,9 +18,12 @@ and the derivation must be re-examined):
     SRP254919 counts and samplesheet  nf-core/test-datasets (modules branch), GEO GSE147920
     MSigDB v2026.1 Hallmark symbols GMT and the Human Ensembl chip (chip is never committed)
 
---check also asserts: the deseq2 warning order of PLAN.md 14.11 item 13, C-locale order of
-every replicate_correlation list, the QC threshold coverage and depth decoys of the MultiQC
-fixture (PLAN.md 14.10 item 4, 14.12 item 1), and the input-table rules of the brief.
+--check also asserts: the order in which DESEQ2 writes its warnings (sample removal, then the
+per-contrast skip and low-replication warnings in contrast order, batch, the fit and VST
+fallbacks, then the per-contrast apeglm and no-DEG warnings), C-locale order of every
+replicate_correlation list, the QC threshold coverage and depth decoys of the MultiQC fixture,
+and the input-table rules (ID and column-name patterns, contrasts header, sorted sample
+columns, cohort gene counts).
 """
 
 import argparse
@@ -278,7 +281,7 @@ def cohort_counts(header, rows, rename):
 
 
 def human_toy(src):
-    """Synthetic human DE table (brief of task 02, section 4.8)."""
+    """Synthetic human DE table (rnaseq/de/README.md, "Human toy table")."""
     sym2ids = collections.defaultdict(set)
     id2syms = collections.defaultdict(set)
     with open(src["chip"], encoding="utf-8") as handle:
@@ -549,8 +552,8 @@ def pathway_params():
     return collections.OrderedDict([
         ("species", "human"), ("dbs", "hallmark,c2"), ("rank", "stat"), ("alpha", ALPHA), ("lfc_threshold", LFC),
         ("min_size", 10), ("max_size", 500), ("top_n", 20),
-        # ora_min_degs 0: the synthetic ORA lists are smaller than the module's default 25
-        # (PLAN.md 14.14 item 2); at 0 every list is tested and no ora_skipped_few_degs warning is due
+        # ora_min_degs 0: the synthetic ORA lists are smaller than the module's default 25;
+        # at 0 every list is tested and no ora_skipped_few_degs warning is due
         ("ora_min_degs", 0), ("gmt_id_type", "symbol"),
         ("geneset_source", "bundled"), ("msigdb_release", MSIGDB_RELEASE)])
 
@@ -596,7 +599,8 @@ PATHWAY_RESULTS = {
 
 
 def top_pathways(results):
-    """PLAN.md 14.7 item 6 and the task 05 rule: significant GSEA rows and up/down ORA rows."""
+    """Significant GSEA rows and up/down ORA rows; per set the lowest padj (GSEA before ORA on a
+    tie); the first five by padj, then database and set name."""
     best = {}
     for row in results["gsea"]:
         db, name, _, _, nes, _, padj, _ = row
@@ -778,7 +782,7 @@ def string_bundle(files, set_name):
     """Tables derived from the ok/PRJ042.deseq2 results: DEGs (padj < alpha, |log2FC| >= lfc, all
     selected since top_n 100 exceeds them), the gene-level mapping above, edges at score >= 700
     between mapped selected genes; mapped_fraction over distinct selected gene_ids pooled across
-    contrasts (PLAN.md 14.8 item 1, task 06 brief)."""
+    contrasts."""
     b = Bundle(files, set_name, "string_ppi", string_params())
     names = dict(GENES)
     normalized = matrix(SAMPLES, OK_CONDITIONS)
@@ -846,7 +850,7 @@ def build_bundles(files):
     b.manifest["metrics"] = collections.OrderedDict([("n_samples", 6), ("n_genes", 30)])
     b.write()
 
-    # empty/: PATHWAY with no enriched set: tables of the tested sets, no plots (user, 2026-12-08)
+    # empty/: PATHWAY with no enriched set: tables of the tested sets, no plots, as a real run writes it
     pathway_bundle(files, "empty", nonsignificant(PATHWAY_RESULTS), status="empty",
                    status_reason="no_enriched_sets").write()
 
@@ -1437,7 +1441,7 @@ def check_bundles(root, problems):
             ids = [r[0] for r in rows]
             ranks = [warning_rank(w, ids) for w in m["warnings"]]
             if ranks != sorted(ranks) or (99,) in ranks:
-                problems.append("%s: warnings not in PLAN.md 14.11 item 13 order: %s" % (rel, m["warnings"]))
+                problems.append("%s: warnings not in DESEQ2 order: %s" % (rel, m["warnings"]))
             for w in m["warnings"]:
                 if w.startswith("contrast_skipped_"):
                     cid = w.split(":", 1)[1]
