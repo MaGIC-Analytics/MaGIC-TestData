@@ -34,5 +34,5 @@ checked against the workstation copies used for the comparison run (24 of 24 equ
   genome key `GRCh38` of `magic-configs` (`--genome GRCh38`). Contaminant screen: Kraken2
   Standard-16 database `k2_standard_16_GB_20261022`, `--bracken_read_length 50`.
 - Pipeline: `magic-rnaseq` commit `50f67d728a71bbb2f84c19535cbcde73832c1d03`.
-- How to run, check and copy back: `magic-rnaseq/docs/hpc_validation.md` in
-  [MaGIC-RNAseq](https://github.com/MaGIC-Analytics/MaGIC-RNAseq).
+- How to run, check and copy back: the validation runbook, which is kept with the validation
+  records and not in a repository.
