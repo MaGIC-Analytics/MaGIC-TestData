@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.1",
+  "module": "mock_r_anndata",
+  "analysis_id": "PRJ042",
+  "status": "ok",
+  "status_reason": null,
+  "params": {
+    "source_module": "mock_py_gpu"
+  },
+  "artifacts": [
+    {
+      "id": "mock_r_anndata.cluster_means",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042.cluster_means.tsv",
+      "section": "single_cell",
+      "kind": "cluster_means",
+      "contrast_id": null,
+      "title": "Mean count per gene and cluster",
+      "caption": "Read from the AnnData checkpoint of the Python stage with anndataR."
+    }
+  ],
+  "metrics": {
+    "n_cells": 60,
+    "n_genes": 12
+  },
+  "warnings": []
+}

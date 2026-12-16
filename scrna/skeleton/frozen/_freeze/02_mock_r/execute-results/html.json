@@ -1,0 +1,17 @@
+{
+  "hash": "b166f64126809ba652d8c7b57856a0fd",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: R stage\nengine: knitr\njupyter:\n  jupytext:\n    text_representation:\n      extension: .qmd\n      format_name: quarto\n  kernelspec:\n    display_name: MaGIC R single-cell (magic-r-sc-base)\n    language: R\n    name: magic-r-sc-base\n---\n\nThis stage reads its parameters file, loads the table of its own bundle and the AnnData checkpoint of the Python stage through their manifests, and draws the figure from the data.\n\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\np <- yaml::read_yaml(\"02_mock_r.params.yml\")\nartifact <- function(key, kind) {\n  manifest <- jsonlite::fromJSON(file.path(p$bundles[[key]], \"manifest.json\"), simplifyVector = FALSE)\n  file.path(p$bundles[[key]], Filter(function(a) a$kind == kind, manifest$artifacts)[[1]]$path)\n}\nmeans <- read.delim(artifact(\"mock_r_anndata\", \"cluster_means\"))\nadata <- anndataR::read_h5ad(artifact(\"mock_py_gpu\", \"checkpoint\"), as = \"InMemoryAnnData\")\ncat(\"MAGIC-STAGE-CELLS\", adata$n_obs(), \"\\n\")\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\nMAGIC-STAGE-CELLS 60 \n```\n\n\n:::\n:::\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(ggplot2)\nggplot(means, aes(gene, mean_count, fill = cluster)) +\n  geom_col(position = \"dodge\") +\n  theme(axis.text.x = element_text(angle = 90, vjust = 0.5))\n```\n\n::: {.cell-output-display}\n![Mean count per gene and cluster](02_mock_r_files/figure-html/fig-means-1.png){#fig-means width=384}\n:::\n:::\n\n\n## Extend this analysis\n\nEdit the cell below or add cells after it; they run on the same kernel.\n\n\n::: {.cell}\n\n```{.r .cell-code}\nsummary(means)\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\n   cluster              gene             mean_count    \n Length:36          Length:36          Min.   :0.6500  \n Class :character   Class :character   1st Qu.:0.9375  \n Mode  :character   Mode  :character   Median :1.1750  \n                                       Mean   :1.9569  \n                                       3rd Qu.:3.3375  \n                                       Max.   :4.4500  \n```\n\n\n:::\n:::\n\n",
+    "supporting": [
+      "02_mock_r_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

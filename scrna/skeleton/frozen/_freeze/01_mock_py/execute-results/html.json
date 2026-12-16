@@ -1,0 +1,12 @@
+{
+  "hash": "ae24657163695575cff9f048358a405b",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: Python stage\njupyter:\n  jupytext:\n    text_representation:\n      extension: .qmd\n      format_name: quarto\n  kernelspec:\n    display_name: MaGIC Python GPU (magic-py-gpu-base)\n    language: python\n    name: magic-py-gpu-base\n---\n\nThis stage reads its parameters file, finds the AnnData checkpoint of its bundle through the bundle manifest, loads it and draws the embedding from the data.\n\n\n::: {#load .cell execution_count=2}\n``` {.python .cell-code}\nimport json\nfrom pathlib import Path\n\nimport anndata as ad\nimport matplotlib.pyplot as plt\nimport yaml\n\nwith open(\"01_mock_py.params.yml\") as fh:\n    p = yaml.safe_load(fh)\nbundle = Path(p[\"bundles\"][\"mock_py_gpu\"])\nmanifest = json.loads((bundle / \"manifest.json\").read_text())\ncheckpoint = next(a for a in manifest[\"artifacts\"] if a[\"kind\"] == \"checkpoint\")\nadata = ad.read_h5ad(bundle / checkpoint[\"path\"])\nprint(\"MAGIC-STAGE-CELLS\", adata.n_obs)\n```\n\n::: {.cell-output .cell-output-stdout}\n```\nMAGIC-STAGE-CELLS 60\n```\n:::\n:::\n\n\n::: {#cell-fig-embedding .cell execution_count=3}\n``` {.python .cell-code}\nfig, ax = plt.subplots(figsize=(4, 3), dpi=60)\nfor name, idx in adata.obs.groupby(\"cluster\", observed=True).indices.items():\n    xy = adata.obsm[\"X_umap\"][idx]\n    ax.scatter(xy[:, 0], xy[:, 1], s=12, label=name)\nax.legend()\nplt.show()\n```\n\n::: {.cell-output .cell-output-display}\n![Embedding of the cells coloured by cluster](01_mock_py_files/figure-html/fig-embedding-output-1.png){#fig-embedding width=216 height=164}\n:::\n:::\n\n\n## Extend this analysis\n\nEdit the cell below or add cells after it; they run on the same kernel.\n\n::: {#cell-extend-example .cell execution_count=4}\n``` {.python .cell-code}\nadata.obs[\"cluster\"].value_counts()\n```\n\n::: {#extend-example .cell-output .cell-output-display execution_count=4}\n```\ncluster\nc1    20\nc2    20\nc3    20\nName: count, dtype: int64\n```\n:::\n:::\n\n\n",
+    "supporting": [
+      "01_mock_py_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}
