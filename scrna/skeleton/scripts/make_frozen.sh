@@ -8,7 +8,8 @@
 #   <scratch>/frozen_render/secondary/notebooks/               <stage>.qmd, <stage>.params.yml,
 #                                                              _quarto.yml (freeze: true)
 #
-#   01_mock_py  Jupyter engine, kernel magic-py-gpu-base, in magic-py-gpu-base
+#   01_mock_py  Jupyter engine, kernel magic-py-gpu-base, in magic-py-gpu-base; one cell returns a
+#               DataFrame (an HTML table), so the freeze entry records Quarto's two CDN script tags
 #   02_mock_r   knitr, in magic-r-sc-base
 #
 # Each render runs with HOME, TMPDIR and the XDG folders under hidden names at the render root.
@@ -51,6 +52,9 @@ render() {
 }
 
 render 01_mock_py "$PY_IMG"
+# its HTML table output makes Quarto record the two CDN script tags the assembly must replace
+grep -q 'cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js' "$nb/_freeze/01_mock_py/execute-results/html.json" \
+    || { echo "make_frozen: 01_mock_py: no CDN script tags of an HTML cell output in its freeze entry" >&2; exit 1; }
 render 02_mock_r "$R_IMG"
 
 rm -rf "$skeleton/frozen/_freeze"

@@ -40,7 +40,7 @@ python3 tests/schemas/validate_manifest.py --modules mock_py_gpu,mock_r_anndata 
 
 | Stage | Engine | Reads |
 |---|---|---|
-| `01_mock_py.qmd` | Jupyter, kernel `magic-py-gpu-base` | `../PRJ042.mock_py_gpu` (the `.h5ad`) |
+| `01_mock_py.qmd` | Jupyter, kernel `magic-py-gpu-base` | `../PRJ042.mock_py_gpu` (the `.h5ad`); one cell returns `adata.obs.head()`, an HTML table |
 | `02_mock_r.qmd` | knitr | `../PRJ042.mock_r_anndata` (the table) and `../PRJ042.mock_py_gpu` (the `.h5ad`, with `anndataR`) |
 
 Each has its params file (`<stage>.params.yml`, in the stage module's format: every key and
@@ -51,6 +51,12 @@ from the data and end with an "Extend this analysis" section. Each starts with a
 `execution-marker` (hidden from the page) that writes `EXECUTED_<stage>` into the notebook
 folder as soon as the notebook runs, before anything that could fail: an assembly that executes
 nothing leaves no such file.
+
+Because of its HTML table, the freeze entry of `01_mock_py` holds, as Quarto 1.11.9 writes it,
+an `include-in-header` with two CDN script tags (`require.min.js` of RequireJS 2.3.6 and
+`jquery.min.js` of jQuery 3.5.1 from `cdn.jsdelivr.net`, with `integrity` and `crossorigin`):
+the input that the report assembly replaces with vendored copies. `make_frozen.sh` checks that
+the tags are there.
 
 The notebooks are in the Jupytext-stable normal form; the `kernelspec` `display_name` values are
 `MaGIC Python GPU (magic-py-gpu-base)` and `MaGIC R single-cell (magic-r-sc-base)`. After any
@@ -79,7 +85,7 @@ the notebook, and replaces `frozen/_freeze/`.
 | `bundles/PRJ042.mock_py_gpu/tables/PRJ042.cluster_sizes.tsv` | `5044e89c379369ba35560d46dbb38c5a` |
 | `bundles/PRJ042.mock_r_anndata/manifest.json` | `5eb1d3f950193cc73feae1ec38504b71` |
 | `bundles/PRJ042.mock_r_anndata/tables/PRJ042.cluster_means.tsv` | `548ee0a6408706be5424c2d5f108826d` |
-| `frozen/_freeze/01_mock_py/execute-results/html.json` | `2d5096147eddce751b8315fc558f9d5d` |
+| `frozen/_freeze/01_mock_py/execute-results/html.json` | `6475ec084d9316f78a086aac98803716` |
 | `frozen/_freeze/01_mock_py/figure-html/fig-embedding-output-1.png` | `5ab914d19f27084173ee37be08dc25b2` |
 | `frozen/_freeze/02_mock_r/execute-results/html.json` | `8f7b8b3cb0477d84fcde0c9a6b8ad8bb` |
 | `frozen/_freeze/02_mock_r/figure-html/fig-means-1.png` | `2a5bd24e91171a3cb9ae48838b8ef78b` |
