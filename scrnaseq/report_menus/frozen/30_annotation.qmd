@@ -1,0 +1,50 @@
+---
+title: Annotation
+engine: knitr
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+  kernelspec:
+    display_name: MaGIC R single-cell (magic-r-sc-base)
+    language: R
+    name: magic-r-sc-base
+---
+
+A synthetic page of a single-cell report.
+
+```{=html}
+<div class="magic-tabs" data-magic-nav="cell_type" data-magic-dropdown-above="6" data-magic-nav-label="Cell type">
+<ul class="nav nav-pills magic-nav" role="tablist">
+<li class="nav-item" role="presentation"><a class="nav-link active" id="ann-ct-01-tab" href="#ann-ct-01" data-bs-toggle="tab" role="tab" aria-controls="ann-ct-01" aria-selected="true" data-magic-key="b_cell">B cell</a></li>
+<li class="nav-item" role="presentation"><a class="nav-link" id="ann-ct-02-tab" href="#ann-ct-02" data-bs-toggle="tab" role="tab" aria-controls="ann-ct-02" aria-selected="false" data-magic-key="NK_cell">NK cell</a></li>
+<li class="nav-item" role="presentation"><a class="nav-link" id="ann-ct-03-tab" href="#ann-ct-03" data-bs-toggle="tab" role="tab" aria-controls="ann-ct-03" aria-selected="false" data-magic-key="t_cell">T cell</a></li>
+</ul>
+<div class="tab-content magic-tab-content">
+<div class="tab-pane fade show active" id="ann-ct-01" role="tabpanel" aria-labelledby="ann-ct-01-tab">
+<p data-magic-test-pane="ann-b_cell">Annotation B cell</p>
+</div>
+<div class="tab-pane fade" id="ann-ct-02" role="tabpanel" aria-labelledby="ann-ct-02-tab">
+<p data-magic-test-pane="ann-NK_cell">Annotation NK cell</p>
+</div>
+<div class="tab-pane fade" id="ann-ct-03" role="tabpanel" aria-labelledby="ann-ct-03-tab">
+<p data-magic-test-pane="ann-t_cell">Annotation T cell</p>
+</div>
+</div>
+</div>
+<ul class="magic-test-links">
+<li><a data-magic-test="query-fragment" href="./50_pseudobulk_de.html?view=table#results">Pseudobulk results table</a></li>
+<li><a data-magic-test="plain" href="./40_composition.html">Composition</a></li>
+<li><a data-magic-test="bare" href="55_pseudobulk_pathways.html">Pathways</a></li>
+<li><a data-magic-test="fragment" href="./30_annotation.html#markers">Markers</a></li>
+<li><a data-magic-test="external" href="https://example.org/guide.html">Guide</a></li>
+<li><a data-magic-test="folder" href="../tables/summary.html">Tables</a></li>
+<li><a data-magic-test="self" href="#top">Top</a></li>
+</ul>
+```
+
+```{r}
+#| label: page
+cat("MAGIC-PAGE 30_annotation", "\n")
+```

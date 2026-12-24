@@ -1,0 +1,3 @@
+pool_id,sample,demux_type,barcode_id
+PRJ042_P03,PRJ042_S21,parse_well,A1-A6__A1:H6
+PRJ042_P03,PRJ042_S22,parse_well,A1-A6__A7:H12

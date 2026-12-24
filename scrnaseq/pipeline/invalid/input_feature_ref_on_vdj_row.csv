@@ -1,0 +1,3 @@
+sample,fastq_1,fastq_2,modality,chemistry,feature_ref
+PRJ042_S03_gex,fastq/PRJ042_S03_gex_S3_L001_R1_001.fastq.gz,fastq/PRJ042_S03_gex_S3_L001_R2_001.fastq.gz,gex,auto,
+PRJ042_S03_vdjt,fastq/PRJ042_S03_vdjt_S5_L001_R1_001.fastq.gz,fastq/PRJ042_S03_vdjt_S5_L001_R2_001.fastq.gz,vdj_t,auto,reference/feature_reference_override.csv

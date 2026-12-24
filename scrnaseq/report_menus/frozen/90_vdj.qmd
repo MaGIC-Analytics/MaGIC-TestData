@@ -1,0 +1,20 @@
+---
+title: Immune repertoire
+engine: knitr
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+  kernelspec:
+    display_name: MaGIC R single-cell (magic-r-sc-base)
+    language: R
+    name: magic-r-sc-base
+---
+
+A synthetic page of a single-cell report.
+
+```{r}
+#| label: page
+cat("MAGIC-PAGE 90_vdj", "\n")
+```

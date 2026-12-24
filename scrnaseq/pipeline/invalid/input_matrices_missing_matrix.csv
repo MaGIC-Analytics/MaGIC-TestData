@@ -1,0 +1,2 @@
+sample,format,filtered_matrix
+PRJ042_S01,10x_h5,matrices/PRJ042_S09.filtered_feature_bc_matrix.h5

@@ -1,0 +1,15 @@
+{
+  "hash": "5c6c0c9867db9e08b5da68679a591bf7",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: Subsets\nengine: knitr\njupyter:\n  jupytext:\n    text_representation:\n      extension: .qmd\n      format_name: quarto\n  kernelspec:\n    display_name: MaGIC R single-cell (magic-r-sc-base)\n    language: R\n    name: magic-r-sc-base\n---\n\nA synthetic page of a single-cell report.\n\n\n::: {.cell}\n\n```{.r .cell-code}\ncat(\"MAGIC-PAGE 95_subsets\", \"\\n\")\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\nMAGIC-PAGE 95_subsets \n```\n\n\n:::\n:::\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

@@ -1,0 +1,3 @@
+sample,fastq_1,fastq_2
+PRJ042_S01,fastq/PRJ042_S01_S1_L001_R1_001.fastq.gz,fastq/PRJ042_S01_S1_L001_R2_001.fastq.gz
+PRJ042_S02,fastq/PRJ042_S01_S1_L001_R1_001.fastq.gz,fastq/PRJ042_S02_S2_L001_R2_001.fastq.gz

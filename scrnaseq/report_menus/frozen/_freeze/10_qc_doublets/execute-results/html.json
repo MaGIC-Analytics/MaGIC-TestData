@@ -1,0 +1,15 @@
+{
+  "hash": "d3709f7dbbb2b9ab6a42675ea2ca8b96",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: QC and doublets\nengine: knitr\njupyter:\n  jupytext:\n    text_representation:\n      extension: .qmd\n      format_name: quarto\n  kernelspec:\n    display_name: MaGIC R single-cell (magic-r-sc-base)\n    language: R\n    name: magic-r-sc-base\n---\n\nA synthetic page of a single-cell report.\n\n```{=html}\n<ul class=\"magic-test-links\">\n<li><a data-magic-test=\"query-fragment\" href=\"./50_pseudobulk_de.html?view=table#results\">Pseudobulk results table</a></li>\n<li><a data-magic-test=\"plain\" href=\"./40_composition.html\">Composition</a></li>\n<li><a data-magic-test=\"bare\" href=\"55_pseudobulk_pathways.html\">Pathways</a></li>\n<li><a data-magic-test=\"fragment\" href=\"./30_annotation.html#markers\">Markers</a></li>\n<li><a data-magic-test=\"external\" href=\"https://example.org/guide.html\">Guide</a></li>\n<li><a data-magic-test=\"folder\" href=\"../tables/summary.html\">Tables</a></li>\n<li><a data-magic-test=\"self\" href=\"#top\">Top</a></li>\n</ul>\n```\n\n\n::: {.cell}\n\n```{.r .cell-code}\ncat(\"MAGIC-PAGE 10_qc_doublets\", \"\\n\")\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\nMAGIC-PAGE 10_qc_doublets \n```\n\n\n:::\n:::\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

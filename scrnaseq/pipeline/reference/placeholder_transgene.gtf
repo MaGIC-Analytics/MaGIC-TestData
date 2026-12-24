@@ -1,0 +1,3 @@
+placeholder_transgene	placeholder	gene	1	720	.	+	.	gene_id "PHTG0001"; gene_name "TRANSGENE1"; gene_biotype "protein_coding";
+placeholder_transgene	placeholder	transcript	1	720	.	+	.	gene_id "PHTG0001"; transcript_id "PHTGT0001"; gene_name "TRANSGENE1"; gene_biotype "protein_coding"; transcript_biotype "protein_coding";
+placeholder_transgene	placeholder	exon	1	720	.	+	.	gene_id "PHTG0001"; transcript_id "PHTGT0001"; gene_name "TRANSGENE1"; gene_biotype "protein_coding"; transcript_biotype "protein_coding"; exon_number "1";

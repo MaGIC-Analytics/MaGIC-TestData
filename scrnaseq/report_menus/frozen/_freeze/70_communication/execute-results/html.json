@@ -1,0 +1,15 @@
+{
+  "hash": "3501fc78f13282e7c7697245b144e8d1",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: Communication\nengine: knitr\njupyter:\n  jupytext:\n    text_representation:\n      extension: .qmd\n      format_name: quarto\n  kernelspec:\n    display_name: MaGIC R single-cell (magic-r-sc-base)\n    language: R\n    name: magic-r-sc-base\n---\n\nA synthetic page of a single-cell report.\n\n\n::: {.cell}\n\n```{.r .cell-code}\ncat(\"MAGIC-PAGE 70_communication\", \"\\n\")\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\nMAGIC-PAGE 70_communication \n```\n\n\n:::\n:::\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

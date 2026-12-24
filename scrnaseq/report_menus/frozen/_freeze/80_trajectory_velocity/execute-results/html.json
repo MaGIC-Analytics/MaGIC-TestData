@@ -1,0 +1,15 @@
+{
+  "hash": "95396416e1c7c860db919b0d6bd3333b",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: Trajectory and velocity\nengine: knitr\njupyter:\n  jupytext:\n    text_representation:\n      extension: .qmd\n      format_name: quarto\n  kernelspec:\n    display_name: MaGIC R single-cell (magic-r-sc-base)\n    language: R\n    name: magic-r-sc-base\n---\n\nA synthetic page of a single-cell report.\n\n\n::: {.cell}\n\n```{.r .cell-code}\ncat(\"MAGIC-PAGE 80_trajectory_velocity\", \"\\n\")\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\nMAGIC-PAGE 80_trajectory_velocity \n```\n\n\n:::\n:::\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

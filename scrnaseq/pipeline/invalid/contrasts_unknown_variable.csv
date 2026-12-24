@@ -1,0 +1,2 @@
+contrast_id,variable,reference,target,formula,comparison
+mutant_vs_wildtype,genotype,wildtype,mutant,,

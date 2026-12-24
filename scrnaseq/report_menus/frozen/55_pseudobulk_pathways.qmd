@@ -1,0 +1,71 @@
+---
+title: Pseudobulk pathways
+engine: knitr
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+  kernelspec:
+    display_name: MaGIC R single-cell (magic-r-sc-base)
+    language: R
+    name: magic-r-sc-base
+---
+
+A synthetic page of a single-cell report.
+
+```{=html}
+<div class="magic-tabs" data-magic-nav="cell_type" data-magic-dropdown-above="6" data-magic-nav-label="Cell type">
+<ul class="nav nav-pills magic-nav" role="tablist">
+<li class="nav-item" role="presentation"><a class="nav-link active" id="pw-ct-01-tab" href="#pw-ct-01" data-bs-toggle="tab" role="tab" aria-controls="pw-ct-01" aria-selected="true" data-magic-key="b_cell">B cell</a></li>
+<li class="nav-item" role="presentation"><a class="nav-link" id="pw-ct-02-tab" href="#pw-ct-02" data-bs-toggle="tab" role="tab" aria-controls="pw-ct-02" aria-selected="false" data-magic-key="NK_cell">NK cell</a></li>
+<li class="nav-item" role="presentation"><a class="nav-link" id="pw-ct-03-tab" href="#pw-ct-03" data-bs-toggle="tab" role="tab" aria-controls="pw-ct-03" aria-selected="false" data-magic-key="t_cell">T cell</a></li>
+<li class="nav-item" role="presentation"><a class="nav-link" id="pw-ct-04-tab" href="#pw-ct-04" data-bs-toggle="tab" role="tab" aria-controls="pw-ct-04" aria-selected="false" data-magic-key="monocyte">Monocyte</a></li>
+<li class="nav-item" role="presentation"><a class="nav-link" id="pw-ct-05-tab" href="#pw-ct-05" data-bs-toggle="tab" role="tab" aria-controls="pw-ct-05" aria-selected="false" data-magic-key="dendritic_cell">Dendritic cell</a></li>
+<li class="nav-item" role="presentation"><a class="nav-link" id="pw-ct-06-tab" href="#pw-ct-06" data-bs-toggle="tab" role="tab" aria-controls="pw-ct-06" aria-selected="false" data-magic-key="plasma_cell">Plasma cell</a></li>
+<li class="nav-item" role="presentation"><a class="nav-link" id="pw-ct-07-tab" href="#pw-ct-07" data-bs-toggle="tab" role="tab" aria-controls="pw-ct-07" aria-selected="false" data-magic-key="platelet">Platelet</a></li>
+</ul>
+<div class="tab-content magic-tab-content">
+<div class="tab-pane fade show active" id="pw-ct-01" role="tabpanel" aria-labelledby="pw-ct-01-tab">
+<p data-magic-test-pane="pw-b_cell">Pathways B cell</p>
+</div>
+<div class="tab-pane fade" id="pw-ct-02" role="tabpanel" aria-labelledby="pw-ct-02-tab">
+<p data-magic-test-pane="pw-NK_cell">Pathways NK cell</p>
+</div>
+<div class="tab-pane fade" id="pw-ct-03" role="tabpanel" aria-labelledby="pw-ct-03-tab">
+<p data-magic-test-pane="pw-t_cell">Pathways T cell</p>
+</div>
+<div class="tab-pane fade" id="pw-ct-04" role="tabpanel" aria-labelledby="pw-ct-04-tab">
+<p data-magic-test-pane="pw-monocyte">Pathways monocyte</p>
+</div>
+<div class="tab-pane fade" id="pw-ct-05" role="tabpanel" aria-labelledby="pw-ct-05-tab">
+<p data-magic-test-pane="pw-dendritic_cell">Pathways dendritic cell</p>
+</div>
+<div class="tab-pane fade" id="pw-ct-06" role="tabpanel" aria-labelledby="pw-ct-06-tab">
+<p data-magic-test-pane="pw-plasma_cell">Pathways plasma cell</p>
+</div>
+<div class="tab-pane fade" id="pw-ct-07" role="tabpanel" aria-labelledby="pw-ct-07-tab">
+<p data-magic-test-pane="pw-platelet">Pathways platelet</p>
+</div>
+</div>
+</div>
+<div class="magic-tabs" data-magic-nav="contrast" data-magic-dropdown-above="6" data-magic-nav-label="Contrast">
+<ul class="nav nav-pills magic-nav" role="tablist">
+<li class="nav-item" role="presentation"><a class="nav-link active" id="pw-contrast-01-tab" href="#pw-contrast-01" data-bs-toggle="tab" role="tab" aria-controls="pw-contrast-01" aria-selected="true" data-magic-key="A_vs_B">A vs B</a></li>
+<li class="nav-item" role="presentation"><a class="nav-link" id="pw-contrast-02-tab" href="#pw-contrast-02" data-bs-toggle="tab" role="tab" aria-controls="pw-contrast-02" aria-selected="false" data-magic-key="C_vs_B">C vs B</a></li>
+</ul>
+<div class="tab-content magic-tab-content">
+<div class="tab-pane fade show active" id="pw-contrast-01" role="tabpanel" aria-labelledby="pw-contrast-01-tab">
+<p data-magic-test-pane="pw-contrast-A_vs_B">Contrast A vs B</p>
+</div>
+<div class="tab-pane fade" id="pw-contrast-02" role="tabpanel" aria-labelledby="pw-contrast-02-tab">
+<p data-magic-test-pane="pw-contrast-C_vs_B">Contrast C vs B</p>
+</div>
+</div>
+</div>
+```
+
+```{r}
+#| label: page
+cat("MAGIC-PAGE 55_pseudobulk_pathways", "\n")
+```

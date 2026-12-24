@@ -1,0 +1,13 @@
+bc_wells,sample,species,gene_count,tscp_count,mread_count,bc1_wind,bc2_wind,bc3_wind,bc1_well,bc2_well,bc3_well
+01_26_27,PRJ042_S21,placeholder,5,14,15,1,26,27,A1,C2,C3
+02_25_48,PRJ042_S21,placeholder,5,11,12,2,25,48,A2,C1,D12
+02_92_31,PRJ042_S21,placeholder,6,10,11,2,92,31,A2,H8,C7
+03_43_16,PRJ042_S21,placeholder,7,10,11,3,43,16,A3,D7,B4
+03_63_41,PRJ042_S21,placeholder,4,7,8,3,63,41,A3,F3,D5
+03_77_93,PRJ042_S21,placeholder,3,6,7,3,77,93,A3,G5,H9
+04_06_89,PRJ042_S21,placeholder,3,3,4,4,6,89,A4,A6,H5
+05_17_36,PRJ042_S21,placeholder,7,17,18,5,17,36,A5,B5,C12
+06_26_75,PRJ042_S21,placeholder,7,17,18,6,26,75,A6,C2,G3
+06_49_56,PRJ042_S21,placeholder,5,8,9,6,49,56,A6,E1,E8
+06_81_45,PRJ042_S21,placeholder,5,10,11,6,81,45,A6,G9,D9
+06_84_33,PRJ042_S21,placeholder,4,7,8,6,84,33,A6,G12,C9

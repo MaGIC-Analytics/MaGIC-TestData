@@ -1,0 +1,32 @@
+---
+title: QC and doublets
+engine: knitr
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+  kernelspec:
+    display_name: MaGIC R single-cell (magic-r-sc-base)
+    language: R
+    name: magic-r-sc-base
+---
+
+A synthetic page of a single-cell report.
+
+```{=html}
+<ul class="magic-test-links">
+<li><a data-magic-test="query-fragment" href="./50_pseudobulk_de.html?view=table#results">Pseudobulk results table</a></li>
+<li><a data-magic-test="plain" href="./40_composition.html">Composition</a></li>
+<li><a data-magic-test="bare" href="55_pseudobulk_pathways.html">Pathways</a></li>
+<li><a data-magic-test="fragment" href="./30_annotation.html#markers">Markers</a></li>
+<li><a data-magic-test="external" href="https://example.org/guide.html">Guide</a></li>
+<li><a data-magic-test="folder" href="../tables/summary.html">Tables</a></li>
+<li><a data-magic-test="self" href="#top">Top</a></li>
+</ul>
+```
+
+```{r}
+#| label: page
+cat("MAGIC-PAGE 10_qc_doublets", "\n")
+```

@@ -1,0 +1,2 @@
+subset_id,obs_col,include_values,reintegrate,run_pseudobulk,run_trajectory
+T_NK_subset_012345678901234567890123456789012345678901234567,cell_type_consensus,T cell;NK cell,true,true,false

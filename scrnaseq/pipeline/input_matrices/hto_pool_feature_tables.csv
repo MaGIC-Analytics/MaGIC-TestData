@@ -1,0 +1,2 @@
+sample,format,filtered_matrix,adt_matrix,hto_matrix,assignments,chemistry
+PRJ042_P01,10x_mtx,matrices/PRJ042_P01_filtered_feature_bc_matrix,matrices/PRJ042_P01.adt_counts.tsv.gz,matrices/PRJ042_P01.hto_counts.csv.gz,matrices/PRJ042_P01.assignment_confidence_table.csv,10x_3p

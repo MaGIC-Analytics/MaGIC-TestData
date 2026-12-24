@@ -1,0 +1,2 @@
+sample,format,filtered_matrix,chemistry
+PRJ042_S01,10x_h5,matrices/PRJ042_S01.filtered_feature_bc_matrix.h5,10x_3p_v5

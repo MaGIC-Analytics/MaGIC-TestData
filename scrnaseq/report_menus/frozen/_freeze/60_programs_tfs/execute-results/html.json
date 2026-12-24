@@ -1,0 +1,15 @@
+{
+  "hash": "ba8da5ed8ae22db503bd3460db25fc9b",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: Programs and TFs\nengine: knitr\njupyter:\n  jupytext:\n    text_representation:\n      extension: .qmd\n      format_name: quarto\n  kernelspec:\n    display_name: MaGIC R single-cell (magic-r-sc-base)\n    language: R\n    name: magic-r-sc-base\n---\n\nA synthetic page of a single-cell report.\n\n\n::: {.cell}\n\n```{.r .cell-code}\ncat(\"MAGIC-PAGE 60_programs_tfs\", \"\\n\")\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\nMAGIC-PAGE 60_programs_tfs \n```\n\n\n:::\n:::\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

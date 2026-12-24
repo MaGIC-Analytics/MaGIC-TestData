@@ -1,0 +1,4 @@
+pool_id,sample,demux_type,barcode_id
+PRJ042_P02,PRJ042_S01,flex_probe,BC001
+PRJ042_P02,PRJ042_S01,flex_probe,BC002
+PRJ042_P02,PRJ042_S02,flex_probe,BC003

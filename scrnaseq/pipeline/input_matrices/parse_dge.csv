@@ -1,0 +1,2 @@
+sample,format,filtered_matrix,chemistry
+PRJ042_S21,parse_dge,matrices/PRJ042_S21/DGE_filtered,parse_v3

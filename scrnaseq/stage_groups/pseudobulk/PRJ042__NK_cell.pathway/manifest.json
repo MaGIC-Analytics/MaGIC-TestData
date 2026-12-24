@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.1",
+  "module": "pathway",
+  "analysis_id": "PRJ042__NK_cell",
+  "status": "ok",
+  "status_reason": null,
+  "params": {
+    "seed": 42
+  },
+  "artifacts": [
+    {
+      "id": "pathway.summary",
+      "type": "table",
+      "format": "tsv",
+      "path": "tables/PRJ042__NK_cell.summary.tsv",
+      "section": "single_cell",
+      "kind": "summary",
+      "contrast_id": null,
+      "title": "Summary of NK_cell",
+      "caption": "Synthetic values."
+    }
+  ],
+  "metrics": {
+    "n_genes_tested": 1200
+  },
+  "warnings": []
+}

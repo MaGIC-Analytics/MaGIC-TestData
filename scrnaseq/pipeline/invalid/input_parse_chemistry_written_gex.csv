@@ -1,0 +1,2 @@
+sample,fastq_1,fastq_2,modality,chemistry
+PRJ042_P03,fastq/PRJ042_P03_S12_L001_R1_001.fastq.gz,fastq/PRJ042_P03_S12_L001_R2_001.fastq.gz,gex,parse_v3

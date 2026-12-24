@@ -1,0 +1,46 @@
+---
+title: Summary
+engine: knitr
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+  kernelspec:
+    display_name: MaGIC R single-cell (magic-r-sc-base)
+    language: R
+    name: magic-r-sc-base
+---
+
+A synthetic page of a single-cell report.
+
+```{=html}
+<div class="magic-tabs" data-magic-nav="contrast" data-magic-dropdown-above="6" data-magic-nav-label="Contrast">
+<ul class="nav nav-pills magic-nav" role="tablist">
+<li class="nav-item" role="presentation"><a class="nav-link active" id="sum-contrast-01-tab" href="#sum-contrast-01" data-bs-toggle="tab" role="tab" aria-controls="sum-contrast-01" aria-selected="true" data-magic-key="A_vs_B">A vs B</a></li>
+<li class="nav-item" role="presentation"><a class="nav-link" id="sum-contrast-02-tab" href="#sum-contrast-02" data-bs-toggle="tab" role="tab" aria-controls="sum-contrast-02" aria-selected="false" data-magic-key="C_vs_B">C vs B</a></li>
+</ul>
+<div class="tab-content magic-tab-content">
+<div class="tab-pane fade show active" id="sum-contrast-01" role="tabpanel" aria-labelledby="sum-contrast-01-tab">
+<p data-magic-test-pane="sum-contrast-A_vs_B">Contrast A vs B</p>
+</div>
+<div class="tab-pane fade" id="sum-contrast-02" role="tabpanel" aria-labelledby="sum-contrast-02-tab">
+<p data-magic-test-pane="sum-contrast-C_vs_B">Contrast C vs B</p>
+</div>
+</div>
+</div>
+<ul class="magic-test-links">
+<li><a data-magic-test="query-fragment" href="./50_pseudobulk_de.html?view=table#results">Pseudobulk results table</a></li>
+<li><a data-magic-test="plain" href="./40_composition.html">Composition</a></li>
+<li><a data-magic-test="bare" href="55_pseudobulk_pathways.html">Pathways</a></li>
+<li><a data-magic-test="fragment" href="./30_annotation.html#markers">Markers</a></li>
+<li><a data-magic-test="external" href="https://example.org/guide.html">Guide</a></li>
+<li><a data-magic-test="folder" href="../tables/summary.html">Tables</a></li>
+<li><a data-magic-test="self" href="#top">Top</a></li>
+</ul>
+```
+
+```{r}
+#| label: page
+cat("MAGIC-PAGE 00_summary", "\n")
+```

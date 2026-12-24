@@ -1,0 +1,3 @@
+id,name,read,pattern,sequence,feature_type
+CSP_D,CSP_D,R2,5PNNNNNNNNNN(BC),GCTGGTGACTCCATT,Antibody Capture
+CSP_E,CSP_E,R2,5PNNNNNNNNNN(BC),TTTTAGAGTAAGCTT,Antibody Capture

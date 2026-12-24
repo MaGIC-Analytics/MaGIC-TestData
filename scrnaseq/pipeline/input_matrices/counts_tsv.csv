@@ -1,0 +1,2 @@
+sample,format,filtered_matrix
+PRJ042_S05,counts_tsv,matrices/PRJ042_S05.counts.tsv.gz
