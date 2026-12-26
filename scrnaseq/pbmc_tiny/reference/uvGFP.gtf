@@ -1,0 +1,3 @@
+uvGFP	synthetic	gene	1	720	.	+	.	gene_id "uvGFP"; gene_name "uvGFP"; gene_type "protein_coding";
+uvGFP	synthetic	transcript	1	720	.	+	.	gene_id "uvGFP"; transcript_id "uvGFP-T1"; gene_type "protein_coding"; gene_name "uvGFP"; transcript_type "protein_coding"; transcript_name "uvGFP-T1";
+uvGFP	synthetic	exon	1	720	.	+	.	gene_id "uvGFP"; transcript_id "uvGFP-T1"; gene_type "protein_coding"; gene_name "uvGFP"; transcript_type "protein_coding"; transcript_name "uvGFP-T1"; exon_number 1;

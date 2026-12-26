@@ -1,0 +1,5 @@
+sample,fastq_1,fastq_2,modality,chemistry
+PRJ043_S01,fastq/PRJ043_S01_S1_L001_R1_001.fastq.gz,fastq/PRJ043_S01_S1_L001_R2_001.fastq.gz,gex,10x_3p_v3
+PRJ043_S01,fastq/PRJ043_S01_S1_L002_R1_001.fastq.gz,fastq/PRJ043_S01_S1_L002_R2_001.fastq.gz,gex,10x_3p_v3
+PRJ043_S02,fastq/PRJ043_S02_S2_L001_R1_001.fastq.gz,fastq/PRJ043_S02_S2_L001_R2_001.fastq.gz,gex,10x_3p_v3
+PRJ043_S02,fastq/PRJ043_S02_S2_L002_R1_001.fastq.gz,fastq/PRJ043_S02_S2_L002_R2_001.fastq.gz,gex,10x_3p_v3

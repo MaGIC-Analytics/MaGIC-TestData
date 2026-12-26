@@ -1,0 +1,11 @@
+                                        noUnmapped           3943
+                                       noNoFeature          40437
+                                      MultiFeature             52
+                       subMultiFeatureMultiGenomic             12
+                                noTooManyWLmatches              0
+                              noMMtoWLwithoutExact              0
+                                        yesWLmatch          83604
+                                yessubWLmatchExact          83604
+                       yessubWLmatch_UniqueFeature          83604
+                                   yesCellBarcodes           2000
+                                           yesUMIs          76490
