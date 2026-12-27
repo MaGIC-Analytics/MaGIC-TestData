@@ -1,0 +1,26 @@
+Category,Library Type,Grouped By,Group Name,Metric Name,Metric Value
+Cells,Gene Expression,,,Cells,200
+Cells,Gene Expression,,,Confidently mapped reads in cells,0.9775226702681844
+Cells,Gene Expression,,,Median UMI counts per cell,389
+Cells,Gene Expression,,,Median genes per cell,34
+Cells,Gene Expression,,,Total genes detected,69
+Library,Gene Expression,Fastq ID,PRJ043_S02_gex,Number of reads analyzed,130549
+Library,Gene Expression,Fastq ID,PRJ043_S02_gex,Number of short reads skipped,0
+Library,Gene Expression,Fastq ID,PRJ043_S02_gex,Q30 RNA read,0.9301427289404377
+Library,Gene Expression,Fastq ID,PRJ043_S02_gex,Q30 UMI,0.9364709231737537
+Library,Gene Expression,Fastq ID,PRJ043_S02_gex,Q30 barcodes,0.9506583734842856
+Library,Gene Expression,Physical library ID,GEX_1,Cells,200
+Library,Gene Expression,Physical library ID,GEX_1,Confidently mapped antisense,0.1273161801315981
+Library,Gene Expression,Physical library ID,GEX_1,Confidently mapped reads in cells,0.9775226702681844
+Library,Gene Expression,Physical library ID,GEX_1,Confidently mapped to exonic regions,0.679254532780795
+Library,Gene Expression,Physical library ID,GEX_1,Confidently mapped to genome,0.8814927728285931
+Library,Gene Expression,Physical library ID,GEX_1,Confidently mapped to intergenic regions,0.03386467916261327
+Library,Gene Expression,Physical library ID,GEX_1,Confidently mapped to intronic regions,0.16837356088518488
+Library,Gene Expression,Physical library ID,GEX_1,Confidently mapped to transcriptome,0.715830837463328
+Library,Gene Expression,Physical library ID,GEX_1,Mapped to genome,0.9667327976468606
+Library,Gene Expression,Physical library ID,GEX_1,Mean reads per cell,653
+Library,Gene Expression,Physical library ID,GEX_1,Number of reads,130549
+Library,Gene Expression,Physical library ID,GEX_1,Number of reads in the library,130549
+Library,Gene Expression,Physical library ID,GEX_1,Sequencing saturation,0.0875726198898107
+Library,Gene Expression,Physical library ID,GEX_1,Valid UMI Sequences,0.9998544607771794
+Library,Gene Expression,Physical library ID,GEX_1,Valid barcodes,1

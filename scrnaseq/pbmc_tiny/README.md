@@ -23,6 +23,7 @@ scrnaseq/pbmc_tiny/
                  miniature whitelist, STARsolo cell-filter numbers
   input/         --input tables (STARsolo, Cell Ranger) and a --metadata table
   expected/      STARsolo output per sample (Solo.out) and truth/ tables
+  cellranger_outs/  Cell Ranger matrices and metrics summary per sample
   scripts/       derivation from the public archive, rebuild of expected/, check
 ```
 
@@ -185,8 +186,9 @@ lncRNA and IG/TR genes):
 - Pseudogenes: `RPL32P29` (processed, inside `RPS29`), `GPR160P1` (processed, beside
   `GNLY`), `RHOQP1` (processed), `ENSG00000278009` (unprocessed), `IFT122P1` (transcribed
   unprocessed), `RNA5SP384` (rRNA pseudogene).
-- A readthrough gene: `ENSG00000289809` (`gene_type` `protein_coding`, its 12 transcripts
-  tagged `readthrough_transcript`), which spans `RPL32` on the other strand.
+- A readthrough gene: `ENSG00000289809` (`gene_type` `protein_coding`, 2 transcripts, one
+  of them tagged `readthrough_transcript` in its 12 records), which spans `RPL32` on the
+  other strand.
 - Small RNA genes: snoRNA (6), misc_RNA (6), snRNA, miRNA, sRNA, ribozyme, TEC (1 each),
   and the 22 `Mt_tRNA` and 2 `Mt_rRNA` genes of `chrM`.
 
@@ -262,6 +264,22 @@ For the other two tools, per sample (not run on this fixture):
   `transgene_read_pairs` and `starsolo_umis` (the `uvGFP` count in
   `GeneFull_Ex50pAS/raw`, equal to `transgene_umis` in every row).
 
+**Cell Ranger outputs (`cellranger_outs/<sample>/`).** For each sample, Cell Ranger
+11.0.0's capture-level `raw_feature_bc_matrix.h5` (all 2,000 barcodes with counts) and
+`filtered_feature_bc_matrix.h5`, and its `metrics_summary.csv`, under Cell Ranger's own file
+names; no web summary and no BAM. Made with the `cellranger/buildref` and `cellranger/count`
+modules of MaGIC-Modules, offline: the reference is `genome.fa.gz` with `uvGFP.fa` appended
+and `genes.gtf.gz` with `uvGFP.gtf` appended (**no biotype filter**, as for `expected/`),
+built with `cellranger buildref gex --ref-version pbmc_tiny_1`; each sample's two lanes are
+counted with `cellranger count`, chemistry left to detection (detected: Single Cell 3' v3
+(polyA)), `expect-cells,200`, `create-bam,false`, `skip-cell-annotation,true` and Cell
+Ranger's other defaults (introns included). Cell Ranger calls exactly the 200 cells of each
+sample in `expected/truth/barcodes.tsv` and no background barcode (median 385 and 389 UMIs
+per cell), and counts `uvGFP` in exactly the spiked cells, each with its spiked number of
+molecules (459 and 351). Barcodes keep Cell Ranger's `-1` suffix. A rerun gives the same
+matrices and metrics but not the same bytes: the matrix files record a hash of the run's
+configuration, which holds the run's absolute paths.
+
 ## Scripts
 
 Run from this folder. Every random choice is seeded with 42; every container runs offline.
@@ -303,6 +321,12 @@ Every file but this README, with its size in bytes and its sha256.
 
 | File | Bytes | sha256 |
 |---|---|---|
+| `cellranger_outs/PRJ043_S01/filtered_feature_bc_matrix.h5` | 62,381 | `1ae58d13ed3685bc80c00473c42750ce224f04728ec8571cf6250da352c51123` |
+| `cellranger_outs/PRJ043_S01/metrics_summary.csv` | 2,084 | `a726e57fcde99c258330e4dade2a118c0bed2f069fd88deadccbf015da79f988` |
+| `cellranger_outs/PRJ043_S01/raw_feature_bc_matrix.h5` | 69,861 | `8b030e166902de3ed4761c8f537cdcda0d7dfa418cf47aab288e0408b8bfcfb6` |
+| `cellranger_outs/PRJ043_S02/filtered_feature_bc_matrix.h5` | 62,372 | `d60007df842f65b79dd8369d6580adf52bbd83767def8d2749cf4598b594a42a` |
+| `cellranger_outs/PRJ043_S02/metrics_summary.csv` | 2,083 | `dc77bff9fb98f85ae01cc930e1bb927681abd1b45ab15058f67ca9e5a096863c` |
+| `cellranger_outs/PRJ043_S02/raw_feature_bc_matrix.h5` | 69,871 | `1f4228fb2561f99dacd1402435e2d932d5dc652aff675b4989be997d7b644f08` |
 | `expected/PRJ043_S01/Solo.out/Barcodes.stats` | 792 | `32250dfabf3c73110d4dadc8132c7c3fed9c5941703ff3245bc49e16a15af356` |
 | `expected/PRJ043_S01/Solo.out/Gene/Features.stats` | 726 | `d4d053d349d55f2e47a42a00950701fe151e259472bc03009209f2b103025239` |
 | `expected/PRJ043_S01/Solo.out/Gene/Summary.csv` | 632 | `82a7b8037c16493e5df71dad11e58c19a588892525df2f0acad0bbe921b6f81c` |
