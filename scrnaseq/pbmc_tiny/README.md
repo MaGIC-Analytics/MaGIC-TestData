@@ -246,12 +246,14 @@ configurations only.
 | FDR | 0.01 | 0.01 | unchanged |
 | simN | 10000 | 10000 | unchanged |
 
-For the other two tools, per sample (not run on this fixture):
+For the other two tools, per sample:
 
-- **CellBender:** `--expected-cells 200`, `--total-droplets-included 1000` (the 200 cells
-  and about 800 background droplets; the remaining 1,000 background droplets stay beyond
-  it as surely empty). The background droplets hold 1 to 4 UMIs, so a caller must also set
-  CellBender's low-count threshold below its default, or they are left out of its model.
+- **CellBender:** `--expected-cells 200`, `--total-droplets-included 300` and
+  `--low-count-threshold 1`. The background droplets hold 1 to 4 UMIs, so the low-count
+  threshold must be below its default of 5, or they are left out of its model. Only 411
+  and 407 barcodes of the two samples hold more than 1 UMI, so the total must stay well
+  below that number: with 1,000 CellBender finds no droplet between the threshold and the
+  level of the empty droplets and stops with an error.
 - **Cell Ranger:** `expect-cells 200`.
 
 `expected/truth/` (from `scripts/make_truth.py`):
